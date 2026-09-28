@@ -1,0 +1,780 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+متخصص‌ها | پنل مدیریت MyFit
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="admin-page">
+
+    <div class="container">
+
+        <!-- ================= HEADER ================= -->
+
+        <div class="admin-page-header">
+
+            <div>
+
+                <div class="admin-breadcrumb">
+                    پنل مدیریت
+                    <span>/</span>
+                    متخصص‌ها
+                </div>
+
+                <h1 class="admin-page-title">
+                    مدیریت متخصص‌ها
+                </h1>
+
+                <p class="admin-page-description">
+                    تمامی متخصص‌های ثبت‌شده، وضعیت تأیید و اطلاعات حرفه‌ای آن‌ها را مدیریت کن.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'first:admin_dashboard' %}"
+                class="admin-back-btn"
+            >
+                <i class="fa-solid fa-arrow-right"></i>
+                بازگشت به داشبورد
+            </a>
+
+        </div>
+
+
+        <!-- ================= STATS ================= -->
+
+        <div class="admin-mini-stats">
+
+            <div class="admin-mini-stat">
+
+                <div class="admin-mini-stat-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div>
+                    <strong>
+                        {{ total_experts }}
+                    </strong>
+
+                    <span>
+                        کل متخصص‌ها
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="admin-mini-stat">
+
+                <div class="admin-mini-stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <strong>
+                        {{ approved_experts }}
+                    </strong>
+
+                    <span>
+                        تأیید شده
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="admin-mini-stat">
+
+                <div class="admin-mini-stat-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div>
+                    <strong>
+                        {{ pending_experts }}
+                    </strong>
+
+                    <span>
+                        در انتظار بررسی
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="admin-mini-stat">
+
+                <div class="admin-mini-stat-icon">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <div>
+                    <strong>
+                        {{ featured_experts }}
+                    </strong>
+
+                    <span>
+                        متخصص ویژه
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="admin-mini-stat">
+
+                <div class="admin-mini-stat-icon">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </div>
+
+                <div>
+                    <strong>
+                        {{ rejected_experts }}
+                    </strong>
+
+                    <span>
+                        رد شده
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= FILTER PANEL ================= -->
+
+        <div class="admin-filter-panel">
+
+            <form method="get">
+
+                <div class="admin-filter-grid">
+
+                    <div class="admin-search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            name="q"
+                            value="{{ query }}"
+                            placeholder="جستجوی نام، نام کاربری، ایمیل یا توضیحات..."
+                        >
+
+                    </div>
+
+
+                    <select name="type" class="admin-select">
+
+                        <option value="">
+                            همه تخصص‌ها
+                        </option>
+
+                        {% for value, label in expert_types %}
+
+                            <option
+                                value="{{ value }}"
+                                {% if active_type == value %}selected{% endif %}
+                            >
+                                {{ label }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+
+                    <select name="status" class="admin-select">
+
+                        <option value="">
+                            همه وضعیت‌ها
+                        </option>
+
+                        <option
+                            value="approved"
+                            {% if active_status == 'approved' %}selected{% endif %}
+                        >
+                            تأیید شده
+                        </option>
+
+                        <option
+                            value="pending"
+                            {% if active_status == 'pending' %}selected{% endif %}
+                        >
+                            در انتظار
+                        </option>
+
+                        <option
+                            value="rejected"
+                            {% if active_status == 'rejected' %}selected{% endif %}
+                        >
+                            رد شده
+                        </option>
+
+                        <option
+                            value="none"
+                            {% if active_status == 'none' %}selected{% endif %}
+                        >
+                            بدون درخواست
+                        </option>
+
+                    </select>
+
+
+                    <select name="featured" class="admin-select">
+
+                        <option value="">
+                            همه
+                        </option>
+
+                        <option
+                            value="1"
+                            {% if active_featured == '1' %}selected{% endif %}
+                        >
+                            فقط ویژه‌ها
+                        </option>
+
+                        <option
+                            value="0"
+                            {% if active_featured == '0' %}selected{% endif %}
+                        >
+                            غیر ویژه
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        type="submit"
+                        class="admin-filter-btn"
+                    >
+                        <i class="fa-solid fa-sliders"></i>
+                        اعمال فیلتر
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- ================= RESULTS HEADER ================= -->
+
+        <div class="admin-results-head">
+
+            <div>
+
+                <span>
+                    لیست متخصص‌ها
+                </span>
+
+                <small>
+                    {{ experts|length }} مورد
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= DESKTOP TABLE ================= -->
+
+        <div class="admin-table-wrap">
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            متخصص
+                        </th>
+
+                        <th>
+                            تخصص
+                        </th>
+
+                        <th>
+                            تجربه
+                        </th>
+
+                        <th>
+                            امتیاز
+                        </th>
+
+                        <th>
+                            وضعیت
+                        </th>
+
+                        <th>
+                            ویژه
+                        </th>
+
+                        <th>
+                            عملیات
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for expert in experts %}
+
+                    <tr>
+
+                        <!-- EXPERT -->
+
+                        <td>
+
+                            <div class="admin-person">
+
+                                <div class="admin-person-avatar">
+
+                                    {% if expert.profile_image %}
+
+                                        <img
+                                            src="{{ expert.profile_image.url }}"
+                                            alt="{{ expert.user.get_full_name }}"
+                                        >
+
+                                    {% elif expert.user.profile.avatar %}
+
+                                        <img
+                                            src="{{ expert.user.profile.avatar.url }}"
+                                            alt="{{ expert.user.get_full_name }}"
+                                        >
+
+                                    {% else %}
+
+                                        <i class="fa-solid fa-user-tie"></i>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div class="admin-person-info">
+
+                                    <strong>
+                                        {{ expert.user.get_full_name|default:expert.user.username }}
+                                    </strong>
+
+                                    <span>
+                                        @{{ expert.user.username }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- TYPE -->
+
+                        <td>
+
+                            <span class="admin-type-pill">
+
+                                {{ expert.get_expert_type_display }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- EXPERIENCE -->
+
+                        <td>
+
+                            {% if expert.experience_years %}
+
+                                <span class="admin-value-main">
+                                    {{ expert.experience_years }}
+                                </span>
+
+                                <span class="admin-value-muted">
+                                    سال
+                                </span>
+
+                            {% else %}
+
+                                <span class="admin-value-muted">
+                                    ثبت نشده
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- RATING -->
+
+                        <td>
+
+                            <div class="admin-rating">
+
+                                <i class="fa-solid fa-star"></i>
+
+                                <strong>
+                                    {{ expert.rating|default:"0" }}
+                                </strong>
+
+                                <span>
+                                    ({{ expert.review_count|default:"0" }})
+                                </span>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- VERIFICATION -->
+
+                        <td>
+
+                            {% if expert.user.expert_verification %}
+
+                                {% if expert.user.expert_verification.status == 'approved' %}
+
+                                    <span class="admin-status approved">
+                                        <i class="fa-solid fa-check"></i>
+                                        تأیید شده
+                                    </span>
+
+                                {% elif expert.user.expert_verification.status == 'pending' %}
+
+                                    <span class="admin-status pending">
+                                        <i class="fa-solid fa-clock"></i>
+                                        در انتظار
+                                    </span>
+
+                                {% elif expert.user.expert_verification.status == 'rejected' %}
+
+                                    <span class="admin-status rejected">
+                                        <i class="fa-solid fa-xmark"></i>
+                                        رد شده
+                                    </span>
+
+                                {% endif %}
+
+                            {% else %}
+
+                                <span class="admin-status neutral">
+                                    بدون درخواست
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- FEATURED -->
+
+                        <td>
+
+                            {% if expert.is_featured %}
+
+                                <span class="admin-featured-badge active">
+                                    <i class="fa-solid fa-star"></i>
+                                    ویژه
+                                </span>
+
+                            {% else %}
+
+                                <span class="admin-featured-badge">
+                                    عادی
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="admin-table-actions">
+
+                                {% if expert.user.expert_verification %}
+
+                                    <a
+                                        href="{% url 'first:admin_expert_verification' expert.id %}"
+                                        class="admin-action-btn primary"
+                                        title="بررسی مدارک"
+                                    >
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                    </a>
+
+                                {% endif %}
+
+
+                                <form
+                                    method="post"
+                                    action="{% url 'first:toggle_expert_featured' expert.id %}"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="admin-action-btn"
+                                        title="تغییر وضعیت ویژه"
+                                    >
+
+                                        <i
+                                            class="fa-solid fa-star"
+                                        ></i>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="admin-empty-row"
+                        >
+
+                            <div>
+
+                                <i class="fa-solid fa-user-tie"></i>
+
+                                <strong>
+                                    متخصصی پیدا نشد
+                                </strong>
+
+                                <span>
+                                    فیلترها یا عبارت جستجو را تغییر بده.
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- ================= MOBILE CARDS ================= -->
+
+        <div class="admin-mobile-list">
+
+            {% for expert in experts %}
+
+            <article class="admin-expert-card">
+
+                <div class="admin-expert-card-top">
+
+                    <div class="admin-person">
+
+                        <div class="admin-person-avatar">
+
+                            {% if expert.profile_image %}
+
+                                <img
+                                    src="{{ expert.profile_image.url }}"
+                                    alt="{{ expert.user.get_full_name }}"
+                                >
+
+                            {% elif expert.user.profile.avatar %}
+
+                                <img
+                                    src="{{ expert.user.profile.avatar.url }}"
+                                    alt="{{ expert.user.get_full_name }}"
+                                >
+
+                            {% else %}
+
+                                <i class="fa-solid fa-user-tie"></i>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="admin-person-info">
+
+                            <strong>
+                                {{ expert.user.get_full_name|default:expert.user.username }}
+                            </strong>
+
+                            <span>
+                                {{ expert.get_expert_type_display }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if expert.is_featured %}
+
+                        <span class="admin-featured-badge active">
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="admin-expert-card-metrics">
+
+                    <div>
+                        <span>
+                            تجربه
+                        </span>
+
+                        <strong>
+                            {% if expert.experience_years %}
+                                {{ expert.experience_years }} سال
+                            {% else %}
+                                —
+                            {% endif %}
+                        </strong>
+                    </div>
+
+
+                    <div>
+                        <span>
+                            امتیاز
+                        </span>
+
+                        <strong>
+                            ★ {{ expert.rating|default:"0" }}
+                        </strong>
+                    </div>
+
+
+                    <div>
+                        <span>
+                            مراجع
+                        </span>
+
+                        <strong>
+                            {{ expert.client_count|default:"0" }}
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="admin-expert-card-bottom">
+
+                    {% if expert.user.expert_verification %}
+
+                        {% if expert.user.expert_verification.status == 'approved' %}
+
+                            <span class="admin-status approved">
+                                <i class="fa-solid fa-check"></i>
+                                تأیید شده
+                            </span>
+
+                        {% elif expert.user.expert_verification.status == 'pending' %}
+
+                            <span class="admin-status pending">
+                                <i class="fa-solid fa-clock"></i>
+                                در انتظار
+                            </span>
+
+                        {% elif expert.user.expert_verification.status == 'rejected' %}
+
+                            <span class="admin-status rejected">
+                                <i class="fa-solid fa-xmark"></i>
+                                رد شده
+                            </span>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <span class="admin-status neutral">
+                            بدون درخواست
+                        </span>
+
+                    {% endif %}
+
+
+                    <div class="admin-table-actions">
+
+                        {% if expert.user.expert_verification %}
+
+                            <a
+                                href="{% url 'first:admin_expert_verification' expert.id %}"
+                                class="admin-action-btn primary"
+                            >
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </a>
+
+                        {% endif %}
+
+
+                        <form
+                            method="post"
+                            action="{% url 'first:toggle_expert_featured' expert.id %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="admin-action-btn"
+                            >
+                                <i class="fa-solid fa-star"></i>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block footer %}
+{% endblock %}

@@ -1,0 +1,263 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مدیریت پیشرفته ظاهر سایت | داشبورد ادمین</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { display: flex; flex-direction: column; height: 100vh; font-family: Tahoma, sans-serif; background: #1a1a27; color: #fff; overflow: hidden; }
+
+        /* نوار بالای صفحه (Top Action Bar) */
+        .top-navbar {
+            height: 60px;
+            background: #1e1e2d;
+            border-bottom: 1px solid #2d2d3f;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+        }
+
+        .nav-controls { display: flex; align-items: center; gap: 10px; }
+        
+        .device-btn {
+            background: #2b2b40;
+            color: #a2a3b7;
+            border: 1px solid #32324a;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .device-btn.active, .device-btn:hover { background: #3699ff; color: #fff; border-color: #3699ff; }
+
+        .action-btns { display: flex; align-items: center; gap: 10px; }
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-save { background: #1bc5bd; color: #fff; }
+        .btn-save:hover { background: #14a39d; }
+        .btn-reset { background: #f64e60; color: #fff; }
+        .btn-reset:hover { background: #ee2d41; }
+        .btn-exit { background: #2b2b40; color: #a2a3b7; border: 1px solid #32324a; }
+        .btn-exit:hover { background: #32324a; color: #fff; }
+
+        /* بدنه اصلی */
+        .main-container { display: flex; flex: 1; height: calc(100vh - 60px); }
+
+        /* سایدبار تنظیمات پیشرفته */
+        .customizer-panel {
+            width: 350px;
+            background: #212130;
+            padding: 20px;
+            border-left: 1px solid #2d2d3f;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        .panel-section { border-bottom: 1px solid #2d2d3f; padding-bottom: 15px; }
+        .panel-section h3 { font-size: 14px; color: #3699ff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+        .form-group label { font-size: 12px; color: #a2a3b7; }
+        .form-group input[type="text"], .form-group select, .form-group input[type="number"] {
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #2d2d3f;
+            background: #1a1a27;
+            color: #fff;
+            font-size: 13px;
+        }
+        .color-picker-wrapper { display: flex; align-items: center; gap: 10px; }
+        .color-picker-wrapper input[type="color"] { border: none; width: 35px; height: 35px; border-radius: 6px; cursor: pointer; background: transparent; }
+
+        /* بخش پیش‌نمایش */
+        .preview-wrapper { flex: 1; background: #151521; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        iframe { width: 100%; height: 100%; border: none; border-radius: 8px; background: #fff; transition: all 0.3s ease; }
+        iframe.mobile { width: 375px; height: 667px; }
+        iframe.tablet { width: 768px; height: 1024px; }
+        iframe.desktop { width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+
+    <!-- نوار ابزار بالا -->
+    <header class="top-navbar">
+        <div class="nav-controls">
+            <button class="device-btn active" onclick="setDevice('desktop', this)"><i class="fa-solid fa-desktop"></i> دسکتاپ</button>
+            <button class="device-btn" onclick="setDevice('tablet', this)"><i class="fa-solid fa-tablet-screen-button"></i> تبلت</button>
+            <button class="device-btn" onclick="setDevice('mobile', this)"><i class="fa-solid fa-mobile-screen-button"></i> موبایل</button>
+        </div>
+
+        <div class="action-btns">
+            <button class="btn btn-reset" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> لغو تغییرات</button>
+            <button class="btn btn-save" id="saveBtn"><i class="fa-solid fa-floppy-disk"></i> ذخیره و اعمال نهایی</button>
+            <a href="{% url 'first:admin_dashboard' %}" class="btn btn-exit"><i class="fa-solid fa-right-from-bracket"></i> خروج</a>
+        </div>
+    </header>
+
+    <div class="main-container">
+    <aside class="customizer-panel">
+
+        <div class="panel-section">
+            <h3><i class="fa-solid fa-wand-magic-sparkles"></i> انتخاب پوسته کلی (تم)</h3>
+            <div class="form-group">
+                <label for="presetThemeSelect">پوسته آماده:</label>
+                <select id="presetThemeSelect">
+                    <option value="custom">-- سفارشی (دستی) --</option>
+                    <option value="default" selected>آبی مدرن (پیش‌فرض)</option>
+                    <option value="emerald">زمردی تاریک (Emerald Dark)</option>
+                    <option value="sunset">غروب گرم (Warm Sunset)</option>
+                    <option value="minimal-light">مینیمال روشن (Minimal Light)</option>
+                    <option value="cyberpunk">بنفش نئون (Cyberpunk)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ۲. بخش رنگ‌بندی کلی پوسته -->
+        <div class="panel-section">
+            <h3><i class="fa-solid fa-palette"></i> رنگ‌بندی پوسته</h3>
+            <div class="form-group">
+                <label for="primaryColor">رنگ اصلی (Primary):</label>
+                <div class="color-picker-wrapper">
+                    <input type="color" id="primaryColor" value="#3699ff">
+                    <span id="primaryColorHex">#3699ff</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="headerBg">رنگ پس‌زمینه هدر:</label>
+                <div class="color-picker-wrapper">
+                    <input type="color" id="headerBg" value="#1e1e2d">
+                    <span id="headerBgHex">#1e1e2d</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="themeMode">حالت تم پیش‌فرض:</label>
+                <select id="themeMode">
+                    <option value="light">روشن (Light)</option>
+                    <option value="dark" selected>تاریک (Dark)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ۳. بخش تایپوگرافی و فونت -->
+        <div class="panel-section">
+            <h3><i class="fa-solid fa-font"></i> تایپوگرافی</h3>
+            <div class="form-group">
+                <label for="fontFamily">فونت اصلی سایت:</label>
+                <select id="fontFamily">
+                    <option value="Tahoma, sans-serif">تاهما (Tahoma)</option>
+                    <option value="'Vazirmatn', sans-serif" selected>وزیرمتن (Vazirmatn)</option>
+                    <option value="'IRANSans', sans-serif">ایران‌سنس (IRANSans)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="baseFontSize">اندازه فونت پایه (px):</label>
+                <input type="number" id="baseFontSize" value="16" min="12" max="22">
+            </div>
+        </div>
+
+        <!-- ۴. بخش استایل عناصر و دکمه‌ها -->
+        <div class="panel-section">
+            <h3><i class="fa-solid fa-shapes"></i> انحنا و دکمه‌ها</h3>
+            <div class="form-group">
+                <label for="borderRadius">شعاع انحنای دکمه‌ها (Border Radius):</label>
+                <select id="borderRadius">
+                    <option value="0px">تیز (0px)</option>
+                    <option value="6px" selected>کمی گرد (6px)</option>
+                    <option value="12px">خیلی گرد (12px)</option>
+                    <option value="30px">بیضی / کپسولی (30px)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ۵. بخش انتخاب و ویرایش بصری المان -->
+        <div class="panel-section">
+            <h3><i class="fa-solid fa-hand-pointer"></i> انتخاب و ویرایش بصری</h3>
+            
+            <button id="toggleInspectBtn" type="button" class="btn btn-exit" style="width: 100%; margin-bottom: 12px;">
+                <i class="fa-solid fa-arrow-pointer"></i> فعال‌سازی حالت انتخاب المان
+            </button>
+
+            <div id="elementEditor" style="display: none; background: #1a1a27; padding: 12px; border-radius: 6px; border: 1px solid #2d2d3f;">
+                <p style="font-size: 11px; color: #3699ff; margin-bottom: 10px;">المان انتخاب شد: <strong id="selectedTagName">-</strong></p>
+
+                <!-- تغییر متن المان -->
+                <div class="form-group">
+                    <label for="elementTextInput">تغییر متن المان:</label>
+                    <input type="text" id="elementTextInput" placeholder="متن جدید را وارد کنید...">
+                </div>
+
+                <!-- تغییر رنگ متن المان -->
+                <div class="form-group">
+                    <label for="elementTextColor">رنگ متن المان:</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="elementTextColor" value="#ffffff">
+                        <span id="elementTextColorHex">#ffffff</span>
+                    </div>
+                </div>
+
+                <!-- تغییر رنگ پس‌زمینه المان -->
+                <div class="form-group">
+                    <label for="elementBgColor">رنگ پس‌زمینه المان:</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="elementBgColor" value="#ffffff">
+                        <span id="elementBgColorHex">#ffffff</span>
+                    </div>
+                </div>
+
+                <!-- جابه‌جایی المان -->
+                <div class="form-group">
+                    <label>جابه‌جایی المان:</label>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="btn btn-exit" id="moveUpBtn" style="flex: 1;"><i class="fa-solid fa-arrow-up"></i> بالا</button>
+                        <button type="button" class="btn btn-exit" id="moveDownBtn" style="flex: 1;"><i class="fa-solid fa-arrow-down"></i> پایین</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ۶. دکمه‌های عملیاتی (ذخیره و لغو تغییرات) -->
+        <div class="panel-section action-buttons" style="display: flex; gap: 8px; margin-top: 15px;">
+            <button type="button" id="saveBtn" class="btn btn-primary" style="flex: 1; background: #3699ff; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer;">
+                <i class="fa-solid fa-floppy-disk"></i> ذخیره تغییرات
+            </button>
+            <button type="button" id="resetBtn" class="btn btn-danger" style="flex: 1; background: #f64e60; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer;">
+                <i class="fa-solid fa-rotate-left"></i> لغو تغییرات
+            </button>
+        </div>
+
+    </aside>
+        <!-- پیش‌نمایش سایت -->
+        <main class="preview-wrapper">
+            <iframe id="previewFrame" class="desktop" src="{% url 'first:home' %}"></iframe>
+        </main>
+    </div>
+
+    <script>
+        function setDevice(device, btn) {
+            const frame = document.getElementById('previewFrame');
+            document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            frame.className = device;
+        }
+    </script>
+    <script src="{% static 'js/page-customizer.js' %}"></script>
+</body>
+</html>

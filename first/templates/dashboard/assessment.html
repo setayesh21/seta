@@ -1,0 +1,495 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    ارزیابی MyFit
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/assessment.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="assess-hero">
+
+    <canvas id="assessmentParticles" class="assessment-particles"></canvas>
+
+
+    <!-- =========================================
+         HERO CONTENT
+         ========================================= -->
+<div class="assess-hero-content">
+
+        <span class="assess-hero-label">
+            <!-- MYFIT ASSESSMENT -->
+        </span>
+
+        <h1>
+            <!-- MyFit -->
+            <span></span>
+        </h1>
+
+        <p class="assess-hero-tagline">
+            <!-- بدن فعلی تو، نقطه شروع توئه. -->
+        </p>
+
+        <p class="assess-hero-desc">
+            <!-- با چند سوال ساده، وضعیت جسمانی، هدف و شرایط تمرینی
+            خودت رو مشخص کن تا بهترین برنامه رو برای رسیدن
+            به اهدافت دریافت کنی. -->
+        </p>
+
+
+        <!-- Features -->
+        <div class="assess-features">
+
+            <div class="assess-feature">
+                <!-- <div class="assess-feature-icon"> -->
+                    <!-- <i class="fa-solid fa-bullseye"></i> -->
+                </div>
+                <span>
+                    <!-- برنامه شخصی‌سازی‌شده -->
+                </span>
+            </div>
+
+            <div class="assess-feature">
+                <!-- <div class="assess-feature-icon"> -->
+                    <!-- <i class="fa-solid fa-chart-line"></i> -->
+                </div>
+                <span>
+                    <!-- تحلیل دقیق شرایط بدنی -->
+                </span>
+            </div>
+
+            <div class="assess-feature">
+                <!-- <div class="assess-feature-icon"> -->
+                    <!-- <i class="fa-solid fa-bolt"></i> -->
+                </div>
+                <span>
+                    <!-- پیشنهاد تمرین و تغذیه -->
+                </span>
+            </div>
+
+            <div class="assess-feature">
+                <!-- <div class="assess-feature-icon"> -->
+                    <!-- <i class="fa-solid fa-heart-pulse"></i> -->
+                </div>
+                <span>
+                    <!-- پیگیری پیشرفت -->
+                </span>
+            </div>
+
+        </div>
+
+
+        <!-- Signature -->
+        <p class="assess-signature">
+            <!-- Better You<br>
+            Stronger Tomorrow
+        </p> -->
+
+    </div>
+
+
+    <!-- =========================================
+         SIDE CAPTION
+         ========================================= -->
+    <div class="assess-side-caption">
+        <span>YOUR GOALS</span>
+        <span>OUR PLAN</span>
+    </div>
+
+
+    <!-- =========================================
+         HERO FOOTER
+         ========================================= -->
+    <div class="assess-hero-footer">
+        <span></span>
+        <!-- <span>
+            FITNESS &bull; NUTRITION &bull; HEALTH
+        </span> -->
+    </div>
+
+
+    <!-- =========================================
+         SCROLL HINT
+         ========================================= -->
+    <div class="assess-scroll-hint">
+        <i class="fa-solid fa-computer-mouse"></i>
+        <span></span>
+    </div>
+
+</section>
+
+
+<section class="assess-panel-wrap">
+
+    <div class="assess-card">
+
+        <div class="assess-card-top">
+
+            <div class="assess-ring-title">
+
+                <div class="assess-ring" id="assessRing" style="--percent: 12.5;">
+                    <span id="assessRingLabel">1<small>/8</small></span>
+                </div>
+
+                <div>
+                    <h2 id="assessStepTitle">اطلاعات پایه</h2>
+                    <p id="assessStepDesc">لطفاً اطلاعات اولیه خود را وارد کنید.</p>
+                </div>
+
+            </div>
+
+            <div class="assess-step-badge">
+                <i class="fa-solid fa-bullseye"></i>
+                <span id="assessStepBadge">مرحله ۱ از ۸</span>
+            </div>
+
+        </div>
+
+        <div class="assess-stepper">
+            {% for n in "12345678" %}
+                <div class="assess-step-dot" data-step="{{ forloop.counter }}">{{ forloop.counter }}</div>
+                {% if not forloop.last %}<div class="assess-step-line"></div>{% endif %}
+            {% endfor %}
+        </div>
+
+        <form id="assessForm" method="post" action="{% url 'first:submit_assessment' %}">
+            {% csrf_token %}
+
+            <!-- ============ STEP 1: اطلاعات پایه ============ -->
+            <div class="assess-step" data-step="1">
+                <div class="assess-input-grid">
+
+                    <div class="assess-input-card">
+                        <div class="assess-input-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                        <label>سن</label>
+                        <div class="assess-input-row">
+                            <input type="number" name="age" min="10" max="90" required>
+                            <span>سال</span>
+                        </div>
+                    </div>
+
+                    <div class="assess-input-card">
+                        <div class="assess-input-icon"><i class="fa-solid fa-venus-mars"></i></div>
+                        <label>جنسیت</label>
+                        <div class="assess-toggle" data-name="gender">
+                            <button type="button" class="assess-toggle-btn active" data-value="female">زن <i class="fa-solid fa-venus"></i></button>
+                            <button type="button" class="assess-toggle-btn" data-value="male">مرد <i class="fa-solid fa-mars"></i></button>
+                        </div>
+                        <input type="hidden" name="gender" value="female">
+                    </div>
+
+                    <div class="assess-input-card">
+                        <div class="assess-input-icon"><i class="fa-solid fa-ruler-vertical"></i></div>
+                        <label>قد</label>
+                        <div class="assess-input-row">
+                            <input type="number" name="height" min="100" max="250" required>
+                            <span>سانتی‌متر</span>
+                        </div>
+                    </div>
+
+                    <div class="assess-input-card">
+                        <div class="assess-input-icon"><i class="fa-solid fa-weight-scale"></i></div>
+                        <label>وزن</label>
+                        <div class="assess-input-row">
+                            <input type="number" name="weight" min="30" max="250" required>
+                            <span>کیلوگرم</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ============ STEP 2: هدف اصلی ============ -->
+            <div class="assess-step" data-step="2" style="display:none;">
+                <div class="assess-goal-grid" data-name="goal">
+
+                    <div class="assess-goal-card" data-value="fat_loss">
+                        <div class="assess-goal-icon"><i class="fa-solid fa-fire"></i></div>
+                        <h4>چربی‌سوزی</h4>
+                        <p>کاهش وزن و سوزاندن چربی بدن</p>
+                        <span class="assess-radio-dot"></span>
+                    </div>
+
+                    <div class="assess-goal-card selected" data-value="muscle_gain">
+                        <div class="assess-goal-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                        <h4>عضله‌سازی</h4>
+                        <p>افزایش حجم و رشد عضلات</p>
+                        <span class="assess-radio-dot checked"></span>
+                        <span class="assess-check-badge"><i class="fa-solid fa-check"></i></span>
+                    </div>
+
+                    <div class="assess-goal-card" data-value="strength">
+                        <div class="assess-goal-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h4>افزایش قدرت</h4>
+                        <p>افزایش توان و قدرت بدنی</p>
+                        <span class="assess-radio-dot"></span>
+                    </div>
+
+                    <div class="assess-goal-card" data-value="bulk">
+                        <div class="assess-goal-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <h4>افزایش حجم</h4>
+                        <p>افزایش حجم عضلات و وزن بدن</p>
+                        <span class="assess-radio-dot"></span>
+                    </div>
+
+                    <div class="assess-goal-card" data-value="endurance">
+                        <div class="assess-goal-icon"><i class="fa-solid fa-person-running"></i></div>
+                        <h4>افزایش استقامت</h4>
+                        <p>بهبود عملکرد قلبی و تنفسی</p>
+                        <span class="assess-radio-dot"></span>
+                    </div>
+
+                    <div class="assess-goal-card" data-value="beginner_start">
+                        <div class="assess-goal-icon"><i class="fa-solid fa-seedling"></i></div>
+                        <h4>شروع از صفر</h4>
+                        <p>آغاز مسیر تناسب اندام و سلامتی</p>
+                        <span class="assess-radio-dot"></span>
+                    </div>
+
+                </div>
+                <input type="hidden" name="goal" value="muscle_gain">
+            </div>
+
+            <!-- ============ STEP 3: سطح فعلی ============ -->
+            <div class="assess-step" data-step="3" style="display:none;">
+                <div class="assess-goal-grid assess-goal-grid-3" data-name="level">
+
+                    <div class="assess-goal-card" data-value="beginner">
+                        <div class="assess-goal-icon"><i class="fa-solid fa-seedling"></i></div>
+                        <h4>مبتدی</h4>
+                        <p>تازه‌کار یا کم‌تجربه</p>
+                        <span class="assess-radio-dot"></span>
+                    </div>
+
+                    <div class="assess-goal-card" data-value="intermediate">
+                        <div class="assess-goal-icon"><i class="fa-solid fa-chart-simple"></i></div>
+                        <h4>متوسط</h4>
+                        <p>تجربه منظم چند ماهه</p>
+                        <span class="assess-radio-dot"></span>
+                    </div>
+
+                    <div class="assess-goal-card" data-value="advanced">
+                        <div class="assess-goal-icon"><i class="fa-solid fa-medal"></i></div>
+                        <h4>پیشرفته</h4>
+                        <p>سابقه تمرینی چند ساله</p>
+                        <span class="assess-radio-dot"></span>
+                    </div>
+
+                </div>
+                <input type="hidden" name="level" value="">
+            </div>
+
+            <!-- ============ STEP 4: سابقه تمرینی ============ -->
+            <div class="assess-step" data-step="4" style="display:none;">
+                <div class="assess-input-grid assess-input-grid-2">
+
+                    <div class="assess-input-card">
+                        <div class="assess-input-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <label>سابقه تمرینی</label>
+                        <div class="assess-input-row">
+                            <input type="number" name="experience_months" min="0" max="600">
+                            <span>ماه</span>
+                        </div>
+                    </div>
+
+                    <div class="assess-input-card">
+                        <div class="assess-input-icon"><i class="fa-solid fa-calendar-week"></i></div>
+                        <label>تعداد جلسات در هفته</label>
+                        <div class="assess-input-row">
+                            <input type="number" name="sessions_per_week" min="0" max="14">
+                            <span>جلسه</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ============ STEP 5: شرایط تمرین ============ -->
+<div class="assess-step" data-step="5" style="display:none;">
+
+    <div class="assess-input-card" style="margin-bottom:16px;">
+        <div class="assess-input-icon"><i class="fa-solid fa-house-chimney"></i></div>
+        <label>محل تمرین</label>
+        <div class="assess-toggle" data-name="training_location">
+            <button type="button" class="assess-toggle-btn active" data-value="gym">باشگاه <i class="fa-solid fa-dumbbell"></i></button>
+            <button type="button" class="assess-toggle-btn" data-value="home">خانه <i class="fa-solid fa-house"></i></button>
+        </div>
+        <input type="hidden" name="training_location" value="gym">
+    </div>
+
+    <!-- فیلد جدید تجهیزات به‌صورت کلاسی/کارت‌های انتخابی -->
+    <div style="margin-bottom:16px;">
+            <label style="display:block; margin-bottom:8px; font-weight:700;">تجهیزات در دسترس</label>
+            <div class="assess-goal-grid assess-goal-grid-3" data-name="available_equipment">
+                <div class="assess-goal-card" data-value="none">
+                    <div class="assess-goal-icon"><i class="fa-solid fa-person"></i></div>
+                    <h4>بدون وسیله</h4>
+                    <p>وزن بدن (کالیستنیکس)</p>
+                    <span class="assess-radio-dot"></span>
+                </div>
+                <div class="assess-goal-card" data-value="dumbbells">
+                    <div class="assess-goal-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                    <h4>دمبل / کش</h4>
+                    <p>تجهیزات خانگی پایه</p>
+                    <span class="assess-radio-dot"></span>
+                </div>
+                <div class="assess-goal-card" data-value="full_gym">
+                    <div class="assess-goal-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h4>باشگاه کامل</h4>
+                    <p>دستگاه‌ها و هالبر</p>
+                    <span class="assess-radio-dot"></span>
+                </div>
+            </div>
+            <input type="hidden" name="available_equipment" value="dumbbells">
+        </div>
+
+        <div class="assess-input-card">
+            <div class="assess-input-icon"><i class="fa-solid fa-clock"></i></div>
+            <label>زمان هر جلسه</label>
+            <div class="assess-input-row">
+                <input type="number" name="session_minutes" min="10" max="180" value="45">
+                <span>دقیقه</span>
+            </div>
+        </div>
+
+    </div>
+
+            <!-- ============ STEP 6: محدودیت‌ها ============ -->
+            <div class="assess-step" data-step="6" style="display:none;">
+
+                <div class="assess-input-card" style="margin-bottom:16px;">
+                    <div class="assess-input-icon"><i class="fa-solid fa-bone"></i></div>
+                    <label>آسیب‌دیدگی یا محدودیت حرکتی؟</label>
+                    <div class="assess-toggle" data-name="has_injury">
+                        <button type="button" class="assess-toggle-btn" data-value="true">دارم</button>
+                        <button type="button" class="assess-toggle-btn active" data-value="false">ندارم</button>
+                    </div>
+                    <input type="hidden" name="has_injury" value="false">
+                </div>
+
+                <div class="assess-input-card" style="margin-bottom:16px;">
+                    <label>توضیح آسیب‌دیدگی یا درد (اختیاری)</label>
+                    <textarea name="injury_description" class="assess-text-input" rows="3" placeholder="مثلاً درد زانو هنگام اسکات"></textarea>
+                </div>
+
+                <div class="assess-input-card">
+                    <label>ناحیه‌ای که باید بیشتر مورد توجه باشد</label>
+                    <input type="text" name="focus_area" class="assess-text-input" placeholder="مثلاً شکم، باسن، بازو">
+                </div>
+
+            </div>
+
+            <!-- ============ STEP 7: سبک زندگی ============ -->
+             <div class="assess-step" data-step="7" style="display:none;">
+
+                <div style="margin-bottom:16px;">
+                    <label style="display:block; margin-bottom:8px; font-weight:700;">میزان تحرک در طول روز</label>
+                    <div class="assess-goal-grid assess-goal-grid-3" data-name="daily_activity">
+                        <div class="assess-goal-card" data-value="low">
+                            <div class="assess-goal-icon"><i class="fa-solid fa-couch"></i></div>
+                            <h4>کم‌تحرک</h4>
+                            <p>بیشتر روز نشسته‌ام</p>
+                            <span class="assess-radio-dot"></span>
+                        </div>
+                        <div class="assess-goal-card" data-value="medium">
+                            <div class="assess-goal-icon"><i class="fa-solid fa-person-walking"></i></div>
+                            <h4>متوسط</h4>
+                            <p>پیاده‌روی و تحرک معمولی</p>
+                            <span class="assess-radio-dot"></span>
+                        </div>
+                        <div class="assess-goal-card" data-value="high">
+                            <div class="assess-goal-icon"><i class="fa-solid fa-person-running"></i></div>
+                            <h4>زیاد</h4>
+                            <p>ایستاده یا کار فیزیکی سنگین</p>
+                            <span class="assess-radio-dot"></span>
+                        </div>
+                    </div>
+                    <input type="hidden" name="daily_activity" value="medium">
+                </div>
+
+                <div style="margin-bottom:16px;">
+                    <label style="display:block; margin-bottom:8px; font-weight:700;">نوع شغل و فعالیت کاری</label>
+                    <div class="assess-goal-grid assess-goal-grid-3" data-name="job_mobility">
+                        <div class="assess-goal-card" data-value="desk_job">
+                            <div class="assess-goal-icon"><i class="fa-solid fa-laptop"></i></div>
+                            <h4>پشت‌میزی / اداری</h4>
+                            <span class="assess-radio-dot"></span>
+                        </div>
+                        <div class="assess-goal-card" data-value="standing_job">
+                            <div class="assess-goal-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                            <h4>ایستاده / فروشندگی/پرستاری</h4>
+                            <span class="assess-radio-dot"></span>
+                        </div>
+                        <div class="assess-goal-card" data-value="physical_job">
+                            <div class="assess-goal-icon"><i class="fa-solid fa-person-digging"></i></div>
+                            <h4>کار یدی و فیزیکی</h4>
+                            <span class="assess-radio-dot"></span>
+                        </div>
+                    </div>
+                    <input type="hidden" name="job_mobility" value="desk_job">
+                </div>
+
+                <div class="assess-input-card" style="margin-bottom:16px;">
+                    <div class="assess-input-icon"><i class="fa-solid fa-bed"></i></div>
+                    <label>میانگین ساعت خواب</label>
+                    <div class="assess-input-row">
+                        <input type="number" name="sleep_hours" min="0" max="16" value="7">
+                        <span>ساعت</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label style="display:block; margin-bottom:8px; font-weight:700;">سطح استرس روزانه</label>
+                    <div class="assess-goal-grid assess-goal-grid-3" data-name="stress_level">
+                        <div class="assess-goal-card" data-value="low">
+                            <h4>استرس کم</h4>
+                            <span class="assess-radio-dot"></span>
+                        </div>
+                        <div class="assess-goal-card" data-value="medium">
+                            <h4>استرس متوسط</h4>
+                            <span class="assess-radio-dot"></span>
+                        </div>
+                        <div class="assess-goal-card" data-value="high">
+                            <h4>استرس زیاد</h4>
+                            <span class="assess-radio-dot"></span>
+                        </div>
+                    </div>
+                    <input type="hidden" name="stress_level" value="medium">
+                </div>
+
+            </div>
+            <!-- ============ STEP 8: نتیجه ============ -->
+            <div class="assess-step" data-step="8" style="display:none;">
+                <div class="assess-result">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h3>ارزیابی تو کامل شد!</h3>
+                    <p>بر اساس پاسخ‌هات، MyFit یه برنامه اولیه متناسب باهات آماده می‌کنه.</p>
+                </div>
+            </div>
+
+            <div class="assess-nav">
+                <button type="button" id="assessPrev" class="assess-btn-outline">
+                    <i class="fa-solid fa-arrow-right"></i> مرحله قبل
+                </button>
+                <button type="button" id="assessNext" class="assess-btn-fill">
+                    مرحله بعد <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/assessment.js' %}"></script>
+{% endblock %}
+{% block footer %}
+{% endblock %}

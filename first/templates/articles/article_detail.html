@@ -1,0 +1,404 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}مقالات آموزشی | MyFit{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/article_detail.css' %}">
+<style>
+  /* اسکرول نرم هنگام کلیک روی لینک‌های دارای ID */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .single-article-wrapper {
+    padding-bottom: 60px;
+    margin-bottom: 60px;
+    border-bottom: 2px dashed var(--border-color, rgba(255, 255, 255, 0.15));
+    scroll-margin-top: 100px; /* فاصله از بالای صفحه برای نوار منو */
+  }
+
+  .single-article-wrapper:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  /* ==========================================
+     HERO BANNER STYLES (DAY & NIGHT)
+     ========================================== */
+  .article-hero-banner {
+    position: relative;
+    width: 100%;
+    min-height: 380px;
+    display: flex;
+    align-items: flex-end;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  .article-hero-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transition: opacity 0.4s ease;
+  }
+
+  .article-hero-night {
+    display: none;
+  }
+
+  body.dark-theme .article-hero-day,
+  [data-theme="dark"] .article-hero-day {
+    display: none;
+  }
+
+  body.dark-theme .article-hero-night,
+  [data-theme="dark"] .article-hero-night {
+    display: block;
+  }
+
+  .article-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.85) 100%);
+    z-index: 2;
+  }
+
+  .article-hero-content {
+    position: relative;
+    z-index: 3;
+    color: #ffffff;
+    max-width: 750px;
+  }
+
+  .article-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .article-hero-content h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .article-hero-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  /* ==========================================
+     BODY & LAYOUT STYLES
+     ========================================== */
+  .article-single-page {
+    padding: 40px 0 80px 0;
+    max-width: 850px;
+    margin: 0 auto;
+    direction: rtl;
+  }
+
+  .article-body {
+    line-height: 1.9;
+    font-size: 1.1rem;
+  }
+
+  .article-body h2 {
+    font-size: 1.5rem;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    color: var(--primary-color, #7BAE3F);
+  }
+
+  .article-body ul, .article-body ol {
+    margin-right: 25px;
+    margin-bottom: 25px;
+  }
+
+  .article-body li {
+    margin-bottom: 10px;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+    color: var(--primary-color, #7BAE3F);
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+  }
+
+  .back-btn:hover {
+    transform: translateX(5px);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container article-single-page">
+
+    <!-- دکمه بازگشت کلی -->
+    <a href="{% url 'first:articles' %}" class="back-btn">
+        <i class="fa-solid fa-arrow-right"></i>
+        بازگشت به همه مقالات
+    </a>
+
+    <!-- =========================================================
+         ARTICLE 00: مقاله ویژه (عضله‌سازی)
+         ========================================================= -->
+    <article id="article-00" class="single-article-wrapper">
+        <div class="article-hero-banner">
+            <img
+                src="{% static 'images/articles/article-00-day.webp' %}"
+                alt="برای عضله‌سازی واقعاً چه چیزهایی باید بخوریم؟"
+                class="article-hero-img article-hero-day"
+            >
+            <img
+                src="{% static 'images/articles/article-00-night.webp' %}"
+                alt="برای عضله‌سازی واقعاً چه چیزهایی باید بخوریم؟"
+                class="article-hero-img article-hero-night"
+            >
+            <div class="article-hero-overlay"></div>
+            <div class="article-hero-content">
+                <span class="article-hero-badge">
+                    <i class="fa-solid fa-star"></i>
+                    پیشنهاد MyFit | تغذیه
+                </span>
+                <h1>برای عضله‌سازی واقعاً چه چیزهایی باید بخوریم؟</h1>
+                <div class="article-hero-meta">
+                    <span><i class="fa-regular fa-clock"></i> ۷ دقیقه مطالعه</span>
+                    <span><i class="fa-regular fa-calendar"></i> مقاله ویژه</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="article-body">
+            <p class="lead">
+                عضله‌سازی فقط به تمرین سنگین و وزنه‌زدن در باشگاه وابسته نیست. انتخاب درست مواد غذایی، مقدار پروتئین، زمان‌بندی وعده‌ها و میزان کالری دریافتی نقش ۵۰ درصدی در ساخت بافت‌های عضلانی جدید ایفا می‌کنند. در این مقاله تغذیه‌ای تمام ابعاد یک رژیم عضله‌ساز علمی را بررسی می‌کنیم.
+            </p>
+
+            <h2>۱. اصل اول: مازاد کالری کنترل‌شده (Caloric Surplus)</h2>
+            <p>
+                بدن برای ساخت بافت جدید عضلانی نیاز به انرژی مازاد دارد. شما نمی‌توانید در حالت کمبود شدید کالری، انتظار رشد عضلانی چشمگیر داشته باشید. میزان کالری مصرفی روزانه شما باید بین ۲۰۰ تا ۵۰۰ کالری بیشتر از میزان کالری نگهداری (Maintenance) بدنتان باشد.
+            </p>
+
+            <h2>۲. پروتئین؛ سوخت اصلی ساخت و ترمیم عضله</h2>
+            <p>
+                پروتئین‌ها پپتیدها و اسیدهای آمینه‌ای را تامین می‌کنند که ساختار اصلی فیبرهای عضلانی را می‌سازند. بهترین منابع برای هایپرتروفی عضلانی عبارتند از:
+            </p>
+            <ul>
+                <li><strong>گوشت‌های سفید کم‌چرب:</strong> سینه مرغ و بوقلمون با دوز بالای لوسین.</li>
+                <li><strong>تخم‌مرغ کامل:</strong> حاوی پروتئین کامل به همراه چربی‌های مفید برای تنظیم هورمون تستوسترون.</li>
+                <li><strong>ماهی‌های چرب:</strong> مانند سالمون برای تامین پروتئین و کاهش التهاب‌های مفصلی با امگا ۳.</li>
+                <li><strong>لبنیات کم‌چرب:</strong> به ویژه پنیر کوتاژ (Cottage) و ماست یونانی که دارای پروتئین دیرجذب کازئین هستند.</li>
+            </ul>
+
+            <h2>۳. کربوهیدرات‌ها؛ سوخت سوخت‌رسانی به تمرینات سنگین</h2>
+            <p>
+                کربوهیدرات‌ها دشمن عضله‌سازی نیستند، بلکه دوست آن هستند! مصرف کربوهیدرات باعث پر شدن ذخایر گلیکوژن عضلات شده و توان شما را در ست‌های سنگین بالا می‌برد. همچنین ترشح انسولین بعد از تمرین به انتقال بهتر پروتئین به درون سلول‌های عضلانی کمک می‌کند.
+            </p>
+            <ul>
+                <li><strong>کربوهیدرات‌های پیچیده (قبل تمرین):</strong> برنج قهوه‌ای، جو پرک، سیب‌زمینی شیرین و نان سبوس‌دار.</li>
+                <li><strong>کربوهیدرات‌های سریع‌الجذب (بعد تمرین):</strong> برنج سفید، موز یا فیبرهای سبک.</li>
+            </ul>
+
+            <h2>۴. چربی‌های سالم و نقش آن‌ها در هورمون‌سازی</h2>
+            <p>
+                حذف کامل چربی‌ها از رژیم غذایی باعث افت شدید سطح هورمون‌های سازنده از جمله تستوسترون می‌شود. حداقل ۱۵ تا ۲۵ درصد از کالری روزانه شما باید از چربی‌های سالم مانند روغن زیتون بکر، آووکادو، مغزها (بادام و گردو) و دانه چیانو تامین شود.
+            </p>
+
+            <h2>۵. زمان‌بندی وعده‌ها (Nutrient Timing)</h2>
+            <p>
+                اگرچه میزان کل پروتئین و کالری روزانه مهم‌ترین اصل است، اما تقسیم آن در ۴ تا ۵ وعده با فاصله زمانی ۳ تا ۴ ساعت، میزان سنتز پروتئین عضلانی (MPS) را در طول شبانه‌روز در بالاترین حد ممکن نگه می‌دارد.
+            </p>
+
+            <h2>نتیجه‌گیری</h2>
+            <p>
+                برای رسیدن به حجمی باکیفیت و بدون چربی اضافه، صبور باشید. ترکیب مازاد کالری ملایم، دریافت ۱.۶ تا ۲.۲ گرم پروتئین به ازای هر کیلوگرم وزن بدن و تمرینات با وزنه منظم، مسیر قطعی شما برای رسیدن به بدنی ایده‌آل خواهد بود.
+            </p>
+        </div>
+    </article>
+
+
+    <!-- =========================================================
+         ARTICLE 01: مقاله خواب و ریکاوری
+         ========================================================= -->
+    <article id="article-01" class="single-article-wrapper">
+        <div class="article-hero-banner">
+            <img
+                src="{% static 'images/articles/article-01-day.webp' %}"
+                alt="چرا خواب برای پیشرفت ورزشی اینقدر مهم است؟"
+                class="article-hero-img article-hero-day"
+            >
+            <img
+                src="{% static 'images/articles/article-01-night.webp' %}"
+                alt="چرا خواب برای پیشرفت ورزشی اینقدر مهم است؟"
+                class="article-hero-img article-hero-night"
+            >
+            <div class="article-hero-overlay"></div>
+            <div class="article-hero-content">
+                <span class="article-hero-badge">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    سبک زندگی
+                </span>
+                <h1>چرا خواب برای پیشرفت ورزشی اینقدر مهم است؟</h1>
+                <div class="article-hero-meta">
+                    <span><i class="fa-regular fa-clock"></i> ۵ دقیقه مطالعه</span>
+                    <span><i class="fa-regular fa-calendar"></i> آخرین به‌روزرسانی</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="article-body">
+            <p class="lead">
+                خیلی از ورزشکاران تصور می‌کنند کلید اصلی رشد عضلانی و پیشرفت ورزشی، ساعات طولانی تمرین در باشگاه است. اما حقیقت این است که تمرین فقط محرک رشد است؛ رشد و ترمیم اصلی زمانی اتفاق می‌افتد که شما در خواب عمیق هستید. اگر به خواب خود اهمیت ندهید، تمام زحماتتان در باشگاه به هدر خواهد رفت.
+            </p>
+
+            <h2>۱. ترشح هورمون رشد (GH) در خواب عمیق</h2>
+            <p>
+                یکی از مهم‌ترین دلایلی که خواب را به عنصر اصلی ریکاوری تبدیل می‌کند، ترشح هورمون رشد انسان (HGH) است. بیش از ۷۰٪ از کل هورمون رشد روزانه بدن در مرحله خواب عمیق (Deep Sleep) آزاد می‌شود. این هورمون مسئول اصلی ترمیم بافت‌های عضلانی آسیب‌دیده در اثر تمرینات سنگین، سنتز پروتئین و بازسازی استخوان‌هاست.
+            </p>
+
+            <h2>۲. خواب و پر شدن مجدد ذخایر گلیکوژن</h2>
+            <p>
+                انرژی عضلات شما از کربوهیدرات‌های ذخیره‌شده به نام گلیکوژن تأمین می‌شود. خواب بی‌کیفیت و کم، توانایی بدن در ذخیره‌سازی و پردازش کربوهیدرات‌ها را کاهش می‌دهد. بدون خواب کافی، در جلسه تمرینی بعدی حس کمبود انرژی، خستگی زودرس و افت توان خواهید داشت.
+            </p>
+
+            <h2>۳. کاهش هورمون استرس (کورتیزول)</h2>
+            <p>
+                کم‌خوابی باعث افزایش سطح هورمون کورتیزول در بدن می‌شود. کورتیزول یک هورمون کاتابولیک (تخریب‌کننده) است که می‌تواند منجر به:
+            </p>
+            <ul>
+                <li>تحلیل رفتن بافت‌های عضلانی</li>
+                <li>افزایش ذخیره‌سازی چربی به‌خصوص در ناحیه شکم</li>
+                <li>کاهش سرعت ریکاوری و افزایش التهاب در بدن</li>
+            </ul>
+
+            <h2>۴. تمرکز ذهنی و کاهش خطر آسیب‌دیدگی</h2>
+            <p>
+                پیشرفت ورزشی تنها جنبه فیزیکی ندارد؛ تمرکز ذهنی و ارتباط ذهن و عضله (Mind-Muscle Connection) نقش تعیین‌کننده‌ای دارد. خواب ناکافی باعث کاهش دقت، کند شدن زمان واکنش و در نهایت افزایش احتمال حرکت نادرست و آسیب‌دیدگی‌های شدید مفصلی و عضلانی می‌شود.
+            </p>
+
+            <h2>چند راهکار ساده برای بهبود کیفیت خواب ورزشکاران:</h2>
+            <ol>
+                <li><strong>ثبات در زمان خواب:</strong> هر روز (حتی روزهای تعطیل) در یک ساعت مشخص بخوابید و بیدار شوید.</li>
+                <li><strong>محیط خواب تاریک و خنک:</strong> دمای اتاق را کمی خنک نگه دارید و نورهای مصنوعی را قطع کنید.</li>
+                <li><strong>قطع کافئین در عصر:</strong> حداقل ۶ ساعت قبل از خواب از مصرف قهوه و مکمل‌های پمپ/پری‌ورک‌اوت خودداری کنید.</li>
+                <li><strong>دور کردن صفحات نمایش:</strong> حداقل ۳۰ دقیقه قبل از خواب، گوشی و تلویزیون را کنار بگذارید.</li>
+            </ol>
+
+            <h2>نتیجه‌گیری</h2>
+            <p>
+                خواب را به عنوان بخشی غیرقابل حذف از برنامه تمرینی خود ببینید، نه یک بخش اختیاری. اگر به دنبال افزایش حجم عضلانی، چربی‌سوزی بهتر و رکوردهای سنگین‌تر هستید، ۷ تا ۹ ساعت خواب باکیفیت شبانه را در اولویت اول زندگی ورزشی خود قرار دهید.
+            </p>
+        </div>
+    </article>
+
+
+    <!-- =========================================================
+         ARTICLE 02: مقاله تأمین پروتئین
+         ========================================================= -->
+    <article id="article-02" class="single-article-wrapper">
+        <div class="article-hero-banner">
+            <img
+                src="{% static 'images/articles/article-02-day.webp' %}"
+                alt="چطور پروتئین مورد نیاز بدنمان را تأمین کنیم؟"
+                class="article-hero-img article-hero-day"
+            >
+            <img
+                src="{% static 'images/articles/article-02-night.webp' %}"
+                alt="چطور پروتئین مورد نیاز بدنمان را تأمین کنیم؟"
+                class="article-hero-img article-hero-night"
+            >
+            <div class="article-hero-overlay"></div>
+            <div class="article-hero-content">
+                <span class="article-hero-badge">
+                    <i class="fa-solid fa-utensils"></i>
+                    تغذیه
+                </span>
+                <h1>چطور پروتئین مورد نیاز بدنمان را تأمین کنیم؟</h1>
+                <div class="article-hero-meta">
+                    <span><i class="fa-regular fa-clock"></i> ۶ دقیقه مطالعه</span>
+                    <span><i class="fa-regular fa-calendar"></i> آخرین به‌روزرسانی</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="article-body">
+            <p class="lead">
+                پروتئین یکی از سه درشت‌مغذی اصلی است که نقش بلوک‌های ساختمانی بدن را ایفا می‌کند. چه هدف شما عضله‌سازی باشد، چه چربی‌سوزی و حفظ سلامت عمومی، دریافت میزان کافی پروتئین در طول روز حیاتی است. اما چطور می‌توان بدون سردرگمی این نیاز روزانه را تأمین کرد؟
+            </p>
+
+            <h2>۱. به چه میزان پروتئین در روز نیاز داریم؟</h2>
+            <p>
+                میزان نیاز روزانه به هدف و سطح فعالیت شما بستگی دارد:
+            </p>
+            <ul>
+                <li><strong>افراد کم‌تحرک:</strong> حدود ۰.۸ گرم به ازای هر کیلوگرم وزن بدن.</li>
+                <li><strong>ورزشکاران و افراد فعال:</strong> بین ۱.۶ تا ۲.۲ گرم به ازای هر کیلوگرم وزن بدن. برای مثال، یک فرد ۷۰ کیلوگرمی به حدود ۱۱۲ تا ۱۵۴ گرم پروتئین در روز نیاز دارد.</li>
+            </ul>
+
+            <h2>۲. بهترین منابع پروتئین حیوانی</h2>
+            <p>
+                پروتئین‌های حیوانی تمام اسیدهای آمینه ضروری بدن را دارا هستند و ارزش بیولوژیکی بالایی دارند:
+            </p>
+            <ul>
+                <li><strong>سینه مرغ و بوقلمون:</strong> کم‌چربی و بسیار غنی از پروتئین (حدود ۳۱ گرم پروتئین در ۱۰۰ گرم).</li>
+                <li><strong>تخم‌مرغ:</strong> طلایه‌دار کیفیت پروتئین که دارای چربی‌های مفید و ویتامین‌هاست.</li>
+                <li><strong>گوشت قرمز کم‌چرب:</strong> علاوه بر پروتئین، منبع عالی آهن و کراتین طبیعی است.</li>
+                <li><strong>ماهی و آبزیان:</strong> مانند سالمون و تن ماهی که سرشار از اسیدهای چرب امگا ۳ هستند.</li>
+            </ul>
+
+            <h2>۳. منابع پروتئین گیاهی عالی</h2>
+            <p>
+                اگر گیاه‌خوار هستید یا می‌خواهید تنوع غذایی داشته باشید، این منابع فوق‌العاده هستند:
+            </p>
+            <ul>
+                <li><strong>حبوبات:</strong> عدس، نخود و لوبیا منابع ارزان و غنی از پروتئین و فیبر هستند.</li>
+                <li><strong>سویا و فرآورده‌های آن:</strong> یکی از کامل‌ترین پروتئین‌های گیاهی.</li>
+                <li><strong>دانه چیانو و مغزها:</strong> بادام، گردو و تخمه کدو همزمان پروتئین و چربی‌های سالم تامین می‌کنند.</li>
+            </ul>
+
+            <h2>۴. تقسیم پروتئین در طول وعده‌های روزانه</h2>
+            <p>
+                به جای مصرف تمام پروتئین روزانه در یک وعده سنگین، بهتر است آن را در ۳ تا ۵ وعده در طول روز تقسیم کنید (حدود ۲۰ تا ۴۰ گرم در هر وعده). این کار باعث بهینه‌سازی سنتز پروتئین در عضلات می‌شود.
+            </p>
+
+            <h2>۵. آیا مکمل‌های پروتئینی (وی) ضروری هستند؟</h2>
+            <p>
+                مکمل وی (Whey) یا پروتئین‌های پودری، ضروری نیستند اما ابزارهای بسیار سریع و راحتی برای زمانی هستند که وقت کافی برای پخت‌وپز ندارید یا دسترسی به غذای کامل دشوار است.
+            </p>
+
+            <h2>نتیجه‌گیری</h2>
+            <p>
+                تأمین پروتئین روزانه اصلاً کار پیچیده‌ای نیست. کافی است با برنامه‌ریزی ساده، در هر وعده اصلی غذایی خود حداقل یک منبع پروتئینی باکیفیت گنجانده و بر اساس اهدافتان آن را تثبیت کنید.
+            </p>
+        </div>
+    </article>
+
+</div>
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

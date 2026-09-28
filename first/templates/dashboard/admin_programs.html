@@ -1,0 +1,577 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    برنامه‌ها | پنل مدیریت MyFit
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-list-page">
+
+    <div class="admin-list-container">
+
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="admin-list-header">
+
+            <div>
+
+                <span>
+                    MYFIT ADMIN / PROGRAMS
+                </span>
+
+                <h1>
+                    برنامه‌ها
+                </h1>
+
+                <p>
+                    مدیریت تمام برنامه‌های ثبت‌شده در MyFit
+                </p>
+
+            </div>
+
+
+            <div class="admin-list-count">
+
+                {{ all_programs_count }}
+
+                برنامه
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= MINI STATS ================= -->
+
+        <section class="admin-program-overview">
+
+            <div class="admin-program-overview-card">
+
+                <span>
+                    همه برنامه‌ها
+                </span>
+
+                <strong>
+                    {{ all_programs_count }}
+                </strong>
+
+            </div>
+
+
+            <div class="admin-program-overview-card active">
+
+                <span>
+                    برنامه فعال
+                </span>
+
+                <strong>
+                    {{ active_programs_count }}
+                </strong>
+
+            </div>
+
+
+            <div class="admin-program-overview-card">
+
+                <span>
+                    غیرفعال
+                </span>
+
+                <strong>
+                    {{ inactive_programs_count }}
+                </strong>
+
+            </div>
+
+
+            <div class="admin-program-overview-card">
+
+                <span>
+                    برنامه هوشمند
+                </span>
+
+                <strong>
+                    {{ smart_programs_count }}
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FILTERS ================= -->
+
+        <section class="admin-filter-panel">
+
+            <form method="get">
+
+                <div class="admin-search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ query }}"
+                        placeholder="جستجوی عنوان، ورزشکار یا متخصص..."
+                    >
+
+                </div>
+
+
+                <select name="type">
+
+                    <option value="">
+                        همه انواع
+                    </option>
+
+                    {% for value, label in program_types %}
+
+                        <option
+                            value="{{ value }}"
+                            {% if selected_type == value %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ label }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <select name="status">
+
+                    <option value="">
+                        همه وضعیت‌ها
+                    </option>
+
+                    <option
+                        value="active"
+                        {% if selected_status == 'active' %}
+                            selected
+                        {% endif %}
+                    >
+                        فعال
+                    </option>
+
+                    <option
+                        value="inactive"
+                        {% if selected_status == 'inactive' %}
+                            selected
+                        {% endif %}
+                    >
+                        غیرفعال
+                    </option>
+
+                </select>
+
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-filter"></i>
+
+                    اعمال فیلتر
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= MESSAGES ================= -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="admin-message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- ================= PROGRAM TABLE ================= -->
+
+        <section class="admin-table-panel admin-program-table-panel">
+
+            <div class="admin-subsection-title">
+
+                <div>
+
+                    <span>
+                        LIBRARY
+                    </span>
+
+                    <h2>
+                        لیست کامل برنامه‌ها
+                    </h2>
+
+                </div>
+
+                <span class="admin-results-label">
+                    {{ programs|length }} نتیجه
+                </span>
+
+            </div>
+
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table admin-program-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                برنامه
+                            </th>
+
+                            <th>
+                                ورزشکار
+                            </th>
+
+                            <th>
+                                متخصص
+                            </th>
+
+                            <th>
+                                نوع
+                            </th>
+
+                            <th>
+                                مدت
+                            </th>
+
+                            <th>
+                                جلسات
+                            </th>
+
+                            <th>
+                                روز تمرین
+                            </th>
+
+                            <th>
+                                وضعیت
+                            </th>
+
+                            <th>
+                                عملیات
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for program in programs %}
+
+                            <tr>
+
+                                <!-- PROGRAM -->
+
+                                <td data-label="برنامه">
+
+                                    <div class="program-admin-name">
+
+                                        <div class="program-admin-icon">
+
+                                            <i class="fa-solid fa-dumbbell"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                {{ program.title }}
+                                            </strong>
+
+                                            <span>
+                                                #{{ program.id }}
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- ATHLETE -->
+
+                                <td data-label="ورزشکار">
+
+                                    <div class="admin-table-person">
+
+                                        <div class="admin-table-person-icon">
+
+                                            <i class="fa-solid fa-person-running"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+
+                                                {{ program.athlete.get_full_name|default:program.athlete.username }}
+
+                                            </strong>
+
+                                            <span>
+                                                @{{ program.athlete.username }}
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- EXPERT -->
+
+                                <td data-label="متخصص">
+
+                                    {% if program.expert %}
+
+                                        <div class="admin-table-person">
+
+                                            <div class="admin-table-person-icon">
+
+                                                <i class="fa-solid fa-user-tie"></i>
+
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+
+                                                    {{ program.expert.get_full_name|default:program.expert.username }}
+
+                                                </strong>
+
+                                            </div>
+
+                                        </div>
+
+                                    {% else %}
+
+                                        <span class="admin-no-expert">
+                                            بدون متخصص
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- TYPE -->
+
+                                <td data-label="نوع">
+
+                                    {% if program.program_type == 'smart' %}
+
+                                        <span class="admin-program-type smart">
+
+                                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                                            هوشمند
+
+                                        </span>
+
+                                    {% elif program.program_type == 'expert' %}
+
+                                        <span class="admin-program-type expert">
+
+                                            <i class="fa-solid fa-user-tie"></i>
+
+                                            متخصص
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="admin-program-type manual">
+
+                                            <i class="fa-solid fa-sliders"></i>
+
+                                            دستی
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- DURATION -->
+
+                                <td data-label="مدت">
+
+                                    <span class="admin-program-meta">
+
+                                        {{ program.duration_weeks }}
+
+                                        هفته
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- SESSIONS -->
+
+                                <td data-label="جلسات">
+
+                                    <span class="admin-program-meta">
+
+                                        {{ program.sessions_per_week }}
+
+                                        جلسه
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- DAYS -->
+
+                                <td data-label="روز تمرین">
+
+                                    <span class="admin-program-meta">
+
+                                        {{ program.workout_day_count }}
+
+                                        روز
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- STATUS -->
+
+                                <td data-label="وضعیت">
+
+                                    {% if program.is_active %}
+
+                                        <span class="admin-status-badge active">
+                                            فعال
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="admin-status-badge inactive">
+                                            غیرفعال
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- ACTION -->
+
+                                <td data-label="عملیات">
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'first:toggle_program_active' program.id %}"
+                                    >
+
+                                        {% csrf_token %}
+
+                                        {% if program.is_active %}
+
+                                            <button
+                                                type="submit"
+                                                class="admin-table-action danger"
+                                            >
+
+                                                <i class="fa-solid fa-pause"></i>
+
+                                                غیرفعال کردن
+
+                                            </button>
+
+                                        {% else %}
+
+                                            <button
+                                                type="submit"
+                                                class="admin-table-action success"
+                                            >
+
+                                                <i class="fa-solid fa-play"></i>
+
+                                                فعال کردن
+
+                                            </button>
+
+                                        {% endif %}
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td
+                                    colspan="9"
+                                    class="admin-table-empty"
+                                >
+
+                                    <div class="admin-no-results-icon">
+
+                                        <i class="fa-solid fa-dumbbell"></i>
+
+                                    </div>
+
+                                    <strong>
+                                        برنامه‌ای پیدا نشد
+                                    </strong>
+
+                                    <span>
+                                        با تغییر فیلتر یا عبارت جستجو دوباره امتحان کن.
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

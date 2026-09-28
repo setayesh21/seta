@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    متخصصان | MyFit
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/experts_page.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="ep-hero">
+
+    <!-- Day -->
+    <img
+        src="{% static 'images/experts/experts-hero-day.webp' %}"
+        alt="متخصصان MyFit"
+        class="ep-hero-img ep-hero-day"
+    >
+
+    <!-- Night -->
+    <img
+        src="{% static 'images/experts/experts-hero-night.webp' %}"
+        alt="متخصصان MyFit"
+        class="ep-hero-img ep-hero-night"
+    >
+
+    <div class="ep-hero-overlay"></div>
+
+    <div class="ep-hero-content">
+        <h1>متخصص <span>مناسب خودت</span><br>رو پیدا کن</h1>
+        <p>مربی، متخصص تغذیه و مربی یوگا، همه در یک‌جا.</p>
+    </div>
+
+</section>
+
+<!-- ================= EXPERTS FILTER ================= -->
+<section class="ep-filters-section">
+
+    <div class="container">
+
+        <div class="ep-filters-bar">
+
+            <!-- ================= CATEGORY PILLS ================= -->
+            <div class="ep-category-pills">
+
+                <a
+                    href="?{% if query %}q={{ query }}{% endif %}"
+                    class="ep-pill {% if not active_type %}active{% endif %}"
+                >
+                    <i class="fa-solid fa-grip"></i>
+                    <span>همه متخصصان</span>
+                </a>
+
+                {% for value, label in expert_types %}
+
+                    <a
+                        href="?type={{ value }}{% if query %}&q={{ query }}{% endif %}"
+                        class="ep-pill {% if active_type == value %}active{% endif %}"
+                    >
+                        <span>{{ label }}</span>
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- ================= SEARCH + FILTERS ================= -->
+            <div class="ep-search-filter">
+
+                <!-- Search -->
+                <form method="get" class="ep-search-bar">
+
+                    {% if active_type %}
+                        <input
+                            type="hidden"
+                            name="type"
+                            value="{{ active_type }}"
+                        >
+                    {% endif %}
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ query }}"
+                        placeholder="نام متخصص، تخصص یا حوزه فعالیت..."
+                        autocomplete="off"
+                    >
+
+                    <button type="submit" class="ep-search-btn">
+                        جستجو
+                    </button>
+
+                </form>
+
+
+                <!-- Small Filters -->
+                <div class="ep-small-filters">
+
+                    <button type="button" class="ep-small-filter">
+                        <span>تخصص</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <button type="button" class="ep-small-filter">
+                        <span>امتیاز</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <button type="button" class="ep-small-filter">
+                        <span>سطح تجربه</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <button type="button" class="ep-small-filter">
+                        <span>نوع خدمات</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURED ================= -->
+{% if featured_experts %}
+<section class="ep-section">
+    <div class="container">
+
+        <div class="ep-section-heading">
+            <h2><i class="fa-solid fa-crown"></i> متخصصان منتخب MyFit</h2>
+        </div>
+
+        <div class="ep-featured-grid">
+
+            {% for expert in featured_experts %}
+                <div class="ep-featured-card">
+
+                    <div class="ep-card-image">
+                        {% if expert.profile_image %}
+                            <img src="{{ expert.profile_image.url }}" alt="{{ expert.user.first_name }}">
+                        {% else %}
+                            <div class="ep-card-image-placeholder"><i class="fa-solid fa-user-tie"></i></div>
+                        {% endif %}
+                        <span class="ep-card-badge">{{ expert.get_expert_type_display }}</span>
+                    </div>
+
+                    <div class="ep-card-body">
+
+                        <div class="ep-card-name-row">
+                            <strong>{{ expert.user.first_name|default:expert.user.username }}</strong>
+                            <span class="ep-rating">
+                                <i class="fa-solid fa-star"></i>
+                                {% if expert.review_count > 0 %}{{ expert.rating }} ({{ expert.review_count }}){% else %}جدید{% endif %}
+                            </span>
+                        </div>
+
+                        <div class="ep-card-meta">
+                            <span><i class="fa-solid fa-briefcase"></i> {{ expert.experience_years|default:0 }} سال تجربه</span>
+                            <span><i class="fa-solid fa-users"></i> {{ expert.client_count }} مراجع</span>
+                        </div>
+
+                        <p>{{ expert.bio|default:"—"|truncatewords:12 }}</p>
+
+                        <a href="{% url 'first:expert_detail' expert.user.id %}" class="ep-btn">
+                            مشاهده پروفایل <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+
+<!-- ================= ALL EXPERTS ================= -->
+<section class="ep-section">
+    <div class="container">
+
+        <div class="ep-section-heading">
+            <h2>همه متخصصان <span class="ep-count">{{ total_count }} متخصص</span></h2>
+        </div>
+
+        <div class="ep-all-grid">
+
+            {% for expert in all_experts %}
+                <a href="{% url 'first:expert_detail' expert.user.id %}" class="ep-simple-card">
+
+                    <div class="ep-card-image">
+                        {% if expert.profile_image %}
+                            <img src="{{ expert.profile_image.url }}" alt="{{ expert.user.first_name }}">
+                        {% else %}
+                            <div class="ep-card-image-placeholder"><i class="fa-solid fa-user-tie"></i></div>
+                        {% endif %}
+                        <span class="ep-card-badge">{{ expert.get_expert_type_display }}</span>
+                    </div>
+
+                    <div class="ep-card-body">
+                        <strong>{{ expert.user.first_name|default:expert.user.username }}</strong>
+                        <span class="ep-rating">
+                            <i class="fa-solid fa-star"></i>
+                            {% if expert.review_count > 0 %}{{ expert.rating }} ({{ expert.review_count }}){% else %}جدید{% endif %}
+                        </span>
+                        <span class="ep-card-meta-small">
+                            <i class="fa-solid fa-briefcase"></i> {{ expert.experience_years|default:0 }} سال تجربه
+                        </span>
+                    </div>
+
+                </a>
+            {% empty %}
+                <p class="dashboard-empty">متخصصی با این مشخصات پیدا نشد.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= CTA BANNER ================= -->
+<section class="ep-cta">
+
+    <!-- Day -->
+    <img
+        src="{% static 'images/experts/experts-cta-day.webp' %}"
+        alt="پیدا کردن متخصص مناسب"
+        class="ep-cta-img ep-cta-day"
+    >
+
+    <!-- Night -->
+    <img
+        src="{% static 'images/experts/experts-cta-night.webp' %}"
+        alt="پیدا کردن متخصص مناسب"
+        class="ep-cta-img ep-cta-night"
+    >
+
+    <div class="ep-cta-content">
+
+        <div class="ep-cta-text">
+            <h3>نمی‌دونی کدوم متخصص برای تو مناسبه؟</h3>
+
+            <p>
+                چند سؤال کوتاه جواب بده تا بهترین پیشنهاد رو از MyFit بگیری.
+            </p>
+        </div>
+
+        <a href="{% url 'first:assessment' %}" class="ep-btn">
+            پیدا کردن متخصص مناسب من
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

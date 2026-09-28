@@ -1,0 +1,901 @@
+/* =========================================================
+   ASSESSMENT WIZARD (theme-aware)
+========================================================= */
+
+.assess-hero {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+}
+
+.assess-hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.assess-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+}
+
+.assess-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0.35) 0%, var(--bg) 85%);
+    opacity: 0.9;
+}
+
+.assess-glow-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.assess-glow-lines path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    opacity: 0.35;
+}
+
+
+/* ---- Hero content ---- */
+
+.assess-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    padding: 100px 6% 60px;
+}
+
+.assess-hero-label {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+.assess-hero-content h1 {
+    margin: 0 0 18px;
+    color: var(--text);
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 800;
+}
+
+.assess-hero-content h1 span {
+    color: var(--accent);
+}
+
+.assess-hero-tagline {
+    margin: 0 0 14px;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.assess-hero-desc {
+    margin: 0 0 30px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 460px;
+}
+
+.assess-features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+    max-width: 460px;
+}
+
+.assess-feature {
+    text-align: center;
+}
+
+.assess-feature-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    border: 1px solid rgba(155, 203, 85, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 17px;
+}
+
+.assess-feature span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.assess-signature {
+    font-family: cursive;
+    color: var(--accent);
+    font-size: 20px;
+    line-height: 1.4;
+    opacity: 0.85;
+}
+
+.assess-hero-footer {
+    position: absolute;
+    bottom: 24px;
+    left: 6%;
+    z-index: 1;
+    display: flex;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.assess-side-caption {
+    position: absolute;
+    top: 130px;
+    left: 4%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.assess-scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 4%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 12px;
+}
+
+
+/* ---- Panel / card ---- */
+
+.assess-panel-wrap {
+    position: absolute;
+    top: 100px;
+    right: 6%;
+    z-index: 2;
+    width: min(700px, 42vw);
+}
+
+@media (max-width: 1200px) {
+    .assess-panel-wrap {
+        position: relative;
+        top: 0;
+        right: 0;
+        width: 92%;
+        margin: 0 auto;
+        padding: 40px 0;
+    }
+    .assess-hero {
+        min-height: auto;
+        padding-bottom: 40px;
+        flex-direction: column;
+    }
+}
+
+.assess-card {
+    background: var(--surface);
+    border: 1px solid rgba(155, 203, 85, 0.25);
+    border-radius: 24px;
+    padding: 32px;
+}
+
+.assess-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.assess-ring-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.assess-ring {
+    --percent: 12.5;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: conic-gradient(var(--accent) calc(var(--percent) * 3.6deg), var(--accent-light) 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.assess-ring span {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.assess-ring span small {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.assess-ring-title h2 {
+    margin: 0 0 4px;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.assess-ring-title p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.assess-step-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .assess-step-badge {
+    background: rgba(155, 203, 85, 0.15);
+    color: var(--accent);
+}
+
+
+/* ---- Stepper (forced ltr so 1 sits left, 8 sits right — matches reference) ---- */
+
+.assess-stepper {
+    display: flex;
+    align-items: center;
+    margin-bottom: 28px;
+    direction: ltr;
+}
+
+.assess-step-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(128,128,128,0.15);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.assess-step-dot.done,
+.assess-step-dot.current {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.assess-step-line {
+    flex: 1;
+    height: 2px;
+    background: rgba(128,128,128,0.2);
+    margin: 0 4px;
+}
+
+.assess-step-line.done {
+    background: var(--accent);
+}
+
+
+/* ---- Input cards ---- */
+
+.assess-input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.assess-input-grid-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.assess-input-card {
+    background: var(--bg);
+    border: 1px solid rgba(128,128,128,0.15);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.assess-input-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.assess-input-card label {
+    display: block;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.assess-input-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.assess-input-row input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+    width: 60%;
+    font-family: inherit;
+}
+
+.assess-input-row span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.assess-text-input {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--surface);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    resize: vertical;
+}
+
+.assess-text-input::placeholder {
+    color: var(--muted);
+}
+
+
+/* ---- Toggle buttons ---- */
+
+.assess-toggle {
+    display: flex;
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.assess-toggle-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 0;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.assess-toggle-btn.active {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+
+/* ---- Selection cards ---- */
+
+.assess-goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.assess-goal-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.assess-goal-card {
+    position: relative;
+    background: var(--bg);
+    border: 1.5px solid rgba(128,128,128,0.15);
+    border-radius: 16px;
+    padding: 20px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.assess-goal-card:hover {
+    border-color: var(--accent);
+}
+
+.assess-goal-card.selected {
+    border-color: var(--accent);
+    background: var(--accent-light);
+}
+
+.assess-goal-icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.assess-goal-card.selected .assess-goal-icon {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.assess-goal-card h4 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.assess-goal-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.assess-radio-dot {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-top: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--muted);
+}
+
+.assess-radio-dot.checked {
+    border-color: var(--accent);
+    background: radial-gradient(circle, var(--accent) 40%, transparent 44%);
+}
+
+.assess-check-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+
+/* ---- Result step ---- */
+
+.assess-result {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.assess-result i {
+    font-size: 48px;
+    color: var(--accent);
+    margin-bottom: 16px;
+}
+
+.assess-result h3 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 20px;
+}
+
+.assess-result p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ---- Nav buttons ---- */
+
+.assess-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 28px;
+}
+
+.assess-btn-outline,
+.assess-btn-fill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+}
+
+.assess-btn-outline {
+    background: transparent;
+    border: 1.5px solid rgba(128,128,128,0.2);
+    color: var(--muted);
+}
+
+.assess-btn-fill {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.assess-btn-outline:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+
+/* ---- Responsive ---- */
+
+@media (max-width: 700px) {
+    .assess-input-grid,
+    .assess-input-grid-2,
+    .assess-goal-grid,
+    .assess-goal-grid-3 {
+        grid-template-columns: 1fr 1fr;
+    }
+    .assess-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .assess-side-caption,
+    .assess-scroll-hint,
+    .assess-hero-footer {
+        display: none;
+    }
+}
+
+/* =========================================================
+   MYFIT ASSESSMENT
+   INTERACTIVE PARTICLE FIELD
+   ========================================================= */
+
+.assess-hero {
+    position: relative !important;
+    min-height: 100vh;
+    overflow: hidden !important;
+    isolation: isolate;
+    background: #101412;
+}
+
+
+/* ---------------------------------------------------------
+   BACKGROUND
+   --------------------------------------------------------- */
+
+.assess-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(
+            circle at 25% 50%,
+            rgba(155, 203, 85, .08),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 70% 15%,
+            rgba(155, 203, 85, .025),
+            transparent 30%
+        ),
+        #101412;
+}
+
+.assess-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.018) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.018) 1px,
+            transparent 1px
+        );
+    background-size: 60px 60px;
+    opacity: .45;
+    mask-image:
+        linear-gradient(
+            90deg,
+            black 0%,
+            transparent 62%
+        );
+}
+
+
+/* ---------------------------------------------------------
+   REMOVE OLD IMAGE
+   --------------------------------------------------------- */
+
+.assess-hero-image,
+.assess-hero-overlay,
+.assess-glow-lines {
+    display: none !important;
+}
+
+
+/* ---------------------------------------------------------
+   PARTICLE CANVAS & DUMBBELL
+   --------------------------------------------------------- */
+
+.assessment-particles {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 60%;
+    height: 100%;
+    z-index: 3;
+    display: block;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------
+   LEFT CONTENT
+   --------------------------------------------------------- */
+
+.assess-hero-content {
+    position: absolute !important;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(400px, 28vw);
+    z-index: 8 !important;
+    padding: 0 !important;
+}
+
+
+/* ---------------------------------------------------------
+   FORM
+   --------------------------------------------------------- */
+
+.assess-panel-wrap {
+    position: absolute !important;
+    right: 5% !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+    width: min(690px, 44vw);
+    z-index: 20 !important;
+}
+
+
+/* ---------------------------------------------------------
+   FORM CARD
+   --------------------------------------------------------- */
+
+.assess-card {
+    position: relative;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25,32,28,.97),
+            rgba(17,22,19,.97)
+        ) !important;
+    border: 1px solid rgba(155,203,85,.15);
+    border-radius: 26px;
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.42),
+        0 0 0 1px rgba(255,255,255,.015),
+        inset 0 1px 0 rgba(255,255,255,.035);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    overflow-y: auto !important; 
+}
+
+.assess-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(155,203,85,.5),
+            transparent
+        );
+    opacity: .6;
+}
+
+
+/* =========================================================
+   DARK MODE / LIGHT MODE
+   ========================================================= */
+
+[data-theme="dark"] .assessment-particles {
+    filter:
+        drop-shadow(0 0 5px rgba(155,203,85,.25))
+        drop-shadow(0 0 20px rgba(155,203,85,.08));
+}
+
+[data-theme="light"] .assess-hero {
+    background: #DCECC8;
+}
+
+[data-theme="light"] .assessment-particles {
+    filter:
+        drop-shadow(0 0 4px rgba(63,102,34,.20))
+        drop-shadow(0 0 18px rgba(63,102,34,.08));
+}
+
+[data-theme="light"] .assess-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.98),
+            rgba(248,250,247,.98)
+        ) !important;
+    border-color: rgba(123,174,63,.17);
+    box-shadow:
+        0 25px 70px rgba(23,33,29,.11),
+        inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+
+/* =========================================================
+   TABLET RESPONSIVE (MAX-WIDTH: 1200PX)
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .assessment-particles {
+        width: 100%;
+        height: 430px;
+    }
+
+    .assess-hero-content {
+        position: relative !important;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 92%;
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 80px 0 35px !important;
+    }
+
+    .assess-panel-wrap {
+        position: relative !important;
+        right: auto !important;
+        top: auto !important;
+        transform: none;
+        width: 92%;
+        margin: 0 auto;
+        padding-bottom: 60px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE & FORM FIX (MAX-WIDTH: 768PX)
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* ۱. حذف انیمیشن کانواس و المان‌های اضافه پس‌زمینه */
+    #assessmentParticles,
+    .assessment-particles,
+    .assess-hero::before,
+    .assess-hero::after {
+        display: none !important;
+    }
+
+    /* ۲. تغییر حالت Hero به بلاک عادی بدون ارتفاع اضافی */
+    .assess-hero {
+        position: relative !important;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 10px 0 20px 0 !important;
+        display: block !important;
+    }
+
+    /* ۳. خارج کردن متن/توضیحات از حالت Absolute */
+    .assess-hero-content {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: 92% !important;
+        margin: 0 auto 10px auto !important;
+        padding: 0 !important;
+    }
+
+    /* ۴. خارج کردن فرم از حالت شناور/Absolute و چسباندن به بالای صفحه */
+    .assess-panel-wrap {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        transform: none !important;
+        width: 95% !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+    }
+
+    /* ۵. پدینگ استاندارد کارت فرم در گوشی */
+    .assess-card {
+        padding: 20px 16px !important;
+        border-radius: 20px !important;
+    }
+}

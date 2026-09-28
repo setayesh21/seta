@@ -1,0 +1,62 @@
+from django.urls import path
+# from django.contrib.auth.views import LoginView
+from first import views
+
+app_name = 'first'
+
+urlpatterns = [
+    # عمومی و احراز هویت
+    path('', views.home, name='home'),
+    path('signup/', views.signup_view, name='signup'),
+    path('login/',views.login_view,name='login'),    
+    path('logout/', views.logout_view, name='logout'),
+    path('show-all/<str:category>/', views.show_all, name='show_all'),
+    path('profile-setup/', views.profile_setup_view, name='profile_setup'),
+    path('forgot-password/', views.forgot_password_view, name='forgot_password'),
+    path('reset-password/', views.reset_password_view, name='reset_password'),
+    path('profile/edit/', views.profile_edit_view, name='profile_edit'),
+
+    # داشبوردها و متخصصان
+    path('dashboard/', views.athlete_dashboard_view, name='athlete_dashboard'),
+    path('expert-dashboard/', views.expert_dashboard_view, name='expert_dashboard'),
+    path('expert/verification/', views.expert_verification_status_view, name='expert_verification_status'),
+    path('experts/', views.experts_list_view, name='experts_list'),
+    path('request-coaching/<int:expert_id>/', views.request_coaching_view, name='request_coaching'),
+    path('programs/', views.programs_view, name='programs'),
+    path('experts-page/', views.experts_page_view, name='experts_page'),
+    path('experts-page/<int:expert_id>/', views.expert_detail_view, name='expert_detail'),
+
+    # ارزیابی
+    path('assessment/', views.assessment_view, name='assessment'),
+    path('assessment/submit/', views.submit_assessment_view, name='submit_assessment'),
+    path('assessment/result/', views.assessment_result_view, name='assessment_result'),
+
+    # مقالات
+    path('articles/', views.articles_view, name='articles'),
+    path('articles/detail/', views.article_detail_view, name='article_detail_general'),
+    path('articles/detail/<str:article_id>/', views.article_detail_view, name='article_detail_by_id'),
+    path('articles/<slug:slug>/', views.article_detail_view, name='article_detail_by_slug'),
+
+    # ادمین
+    path('dashboard/admin/', views.admin_dashboard_view, name='admin_dashboard'),
+    path('admin/expert/<int:verification_id>/approve/', views.approve_expert_view, name='approve_expert'),
+    path('admin/expert/<int:verification_id>/reject/', views.reject_expert_view, name='reject_expert'),
+    path('admin/users/', views.admin_users_view, name='admin_users'),
+    path('admin/users/<int:user_id>/toggle/', views.toggle_user_active_view, name='toggle_user_active'),
+    path('admin/management/', views.admin_management_view, name='admin_management'),
+    path('admin/management/<int:user_id>/toggle/', views.toggle_admin_view, name='toggle_admin'),
+    path('customizer/', views.customizer_view, name='customizer'),
+    path('dashboard/admin/users/',views.admin_users_view,name='admin_users'),
+    path('dashboard/admin/users/<int:user_id>/toggle/',views.toggle_user_active_view, name='toggle_user_active'),
+    path('dashboard/admin/admins/', views.admin_management_view,name='admin_management'),
+    path('dashboard/admin/admins/<int:user_id>/toggle/',views.toggle_admin_view,name='toggle_admin'),
+    path('dashboard/admin/programs/',views.admin_programs_view,name='admin_programs'),
+    path('dashboard/admin/programs/<int:program_id>/toggle/', views.toggle_program_active_view, name='toggle_program_active'),
+    path('dashboard/admin/experts/',views.admin_experts_view,name='admin_experts'),
+    path('dashboard/admin/experts/<int:expert_id>/featured/',views.toggle_expert_featured_view,name='toggle_expert_featured'),
+    path('dashboard/admin/experts/<int:expert_id>/verification/',views.admin_expert_verification_view,name='admin_expert_verification'),
+    path('dashboard/admin/expert-verifications/<int:verification_id>/action/',views.admin_expert_verification_action_view,name='admin_expert_verification_action'),
+    path('dashboard/admin/coaching-requests/',views.admin_coaching_requests_view,name='admin_coaching_requests'),
+    path('dashboard/admin/coaching-requests/<int:request_id>/action/',views.admin_coaching_request_action_view,name='admin_coaching_request_action'),
+    path('dashboard/admin/expert-verifications/<int:verification_id>/action/',views.admin_expert_verification_action_view,name='admin_expert_verification_action'),
+]

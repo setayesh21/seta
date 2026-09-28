@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    متخصصان | MyFit
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="experts-section" style="padding: 50px 0 88px;">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">متخصصان MyFit</span>
+            <h2>متخصص مناسب خودت رو پیدا کن</h2>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="form-errors" style="background: rgba(155,203,85,0.1); color: var(--accent); margin-bottom: 20px;">
+                    <p>{{ message }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="experts-grid">
+
+            {% for expert in experts %}
+
+                <div class="expert-card">
+
+                    <div class="expert-content">
+
+                        <span class="expert-type">
+                            {{ expert.get_expert_type_display }}
+                        </span>
+
+                        <h3>{{ expert.user.first_name|default:expert.user.username }}</h3>
+
+                        <p>{{ expert.bio|default:"بدون بیوگرافی"|truncatewords:20 }}</p>
+
+                        <div class="expert-meta">
+                            <span><i class="fa-solid fa-briefcase"></i> {{ expert.experience_years|default:"—" }} سال سابقه</span>
+                        </div>
+
+                        {% if user.is_authenticated and user.profile.role == 'athlete' %}
+
+                            {% if expert.user.id in requested_expert_ids %}
+                                <button class="dashboard-btn" disabled style="opacity:0.6; cursor:default;">
+                                    درخواست ارسال‌شده
+                                </button>
+                            {% else %}
+                                <a href="{% url 'first:request_coaching' expert.user.id %}" class="dashboard-btn">
+                                    درخواست همکاری
+                                </a>
+                            {% endif %}
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p class="dashboard-empty">هنوز متخصصی ثبت‌نام نکرده.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+{% block footer %}
+{% endblock %}

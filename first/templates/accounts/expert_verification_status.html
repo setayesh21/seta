@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    وضعیت درخواست متخصص | MyFit
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div
+            class="dashboard-card"
+            style="max-width:760px;margin:60px auto;text-align:center;"
+        >
+
+            <i
+                class="fa-solid fa-shield-halved"
+                style="
+                    font-size:48px;
+                    color:var(--accent);
+                    margin-bottom:20px;
+                "
+            ></i>
+
+
+            <h1>
+                وضعیت درخواست همکاری
+            </h1>
+
+
+            {% if verification.status == 'pending' %}
+
+                <h3>
+                    درخواستت در حال بررسی است
+                </h3>
+
+                <p class="dashboard-empty">
+                    مدارکت با موفقیت دریافت شده.
+                    بعد از بررسی ادمین نتیجه بهت اعلام می‌شود.
+                </p>
+
+                <div class="dashboard-stat-card">
+                    <strong>
+                        در انتظار بررسی
+                    </strong>
+                </div>
+
+
+            {% elif verification.status == 'approved' %}
+
+                <h3>
+                    درخواستت تأیید شد 🎉
+                </h3>
+
+                <p class="dashboard-empty">
+                    حالا به عنوان متخصص تأییدشده MyFit فعالیت می‌کنی.
+                </p>
+
+                <a
+                    href="{% url 'first:expert_dashboard' %}"
+                    class="dashboard-btn"
+                >
+                    ورود به داشبورد متخصص
+                </a>
+
+
+            {% elif verification.status == 'rejected' %}
+
+                <h3>
+                    درخواست نیاز به اصلاح دارد
+                </h3>
+
+                <p class="dashboard-empty">
+                    ادمین درخواستت را تأیید نکرده است.
+                </p>
+
+
+                {% if verification.rejection_reason %}
+
+                    <div
+                        class="form-errors"
+                        style="margin:24px 0;"
+                    >
+
+                        <strong>
+                            دلیل رد درخواست:
+                        </strong>
+
+                        <p>
+                            {{ verification.rejection_reason }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <a
+                    href="{% url 'first:profile_setup' %}"
+                    class="dashboard-btn"
+                >
+                    اصلاح و ارسال دوباره
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

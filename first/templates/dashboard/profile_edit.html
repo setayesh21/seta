@@ -1,0 +1,101 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+    ویرایش پروفایل | MyFit
+{% endblock %}
+
+{% block dashboard_extra_css %}
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="dashboard-greeting">
+    <h1>ویرایش پروفایل</h1>
+    <p>اطلاعاتت رو به‌روز نگه دار (نام کاربری، ایمیل و نقش قابل تغییر نیستن).</p>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="form-errors" style="background: rgba(155,203,85,0.1); color: var(--accent); margin-bottom: 20px;">
+            <p>{{ message }}</p>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="dashboard-card" style="max-width: 560px;">
+
+    <form method="post" enctype="multipart/form-data" class="auth-form" novalidate>
+        {% csrf_token %}
+
+        <!-- ================= AVATAR ================= -->
+
+        <div class="form-group" style="text-align: center;">
+
+            <div class="dashboard-avatar" style="width: 90px; height: 90px; margin: 0 auto 14px; font-size: 34px;">
+                {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" alt="عکس پروفایل">
+                {% else %}
+                    <i class="fa-solid fa-user"></i>
+                {% endif %}
+            </div>
+
+            <label for="id_avatar" style="display:inline-block; cursor:pointer; color: var(--accent); font-size: 13px; font-weight: 700;">
+                تغییر عکس پروفایل
+            </label>
+            <input type="file" name="avatar" id="id_avatar" accept="image/*" style="display:block; margin: 8px auto 0;">
+
+        </div>
+
+
+        <!-- ================= NAME ================= -->
+
+        <div class="form-group">
+            <label for="id_first_name">نام</label>
+            <input
+                type="text"
+                name="first_name"
+                id="id_first_name"
+                value="{{ user.first_name }}"
+                placeholder="نامت رو وارد کن"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="id_last_name">نام خانوادگی</label>
+            <input
+                type="text"
+                name="last_name"
+                id="id_last_name"
+                value="{{ user.last_name }}"
+                placeholder="نام خانوادگیت رو وارد کن"
+            >
+        </div>
+
+
+        <!-- ================= ROLE-SPECIFIC FIELDS ================= -->
+
+        {% for field in role_form %}
+
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="field-error">{{ field.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+        {% endfor %}
+
+
+        <button type="submit" class="auth-submit">
+            ذخیره تغییرات
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

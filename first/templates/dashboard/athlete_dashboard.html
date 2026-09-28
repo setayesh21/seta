@@ -1,0 +1,200 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+    داشبورد | MyFit
+{% endblock %}
+
+{% block dashboard_content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <!-- ================= GREETING ================= -->
+
+        <div class="dashboard-greeting">
+            <h1>سلام {{ user.first_name|default:user.username }} 👋</h1>
+            <p>بیا ببینیم امروز چه کاری در انتظارته.</p>
+        </div>
+
+
+        <!-- ================= STATUS SUMMARY ================= -->
+
+        <div class="dashboard-stats-grid">
+
+            <div class="dashboard-stat-card">
+                <i class="fa-solid fa-dumbbell"></i>
+                <strong>{% if active_program %}{{ active_program.title }}{% else %}—{% endif %}</strong>
+                <span>برنامه فعال</span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <i class="fa-solid fa-check-circle"></i>
+                <strong>{{ completed_count }}</strong>
+                <span>تمرین انجام‌شده</span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <i class="fa-solid fa-fire"></i>
+                <strong>{{ streak }}</strong>
+                <span>روز متوالی</span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <i class="fa-solid fa-weight-scale"></i>
+                <strong>
+                    {% if latest_weight %}{{ latest_weight }} کیلو{% else %}—{% endif %}
+                </strong>
+                <span>آخرین وزن ثبت‌شده</span>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+            <!-- ================= TODAY'S WORKOUT ================= -->
+
+            <div class="dashboard-card" id="today-workout">
+
+                <h3 class="dashboard-card-title">امروز چه تمرینی دارم؟</h3>
+
+                {% if today_workout %}
+
+                    <div class="today-workout-meta">
+                        <span><i class="fa-solid fa-bullseye"></i> {{ today_workout.muscle_group }}</span>
+                        <span><i class="fa-solid fa-list"></i> {{ exercises.count }} حرکت</span>
+                    </div>
+
+                    <ul class="exercise-list">
+                        {% for exercise in exercises %}
+                            <li>
+                                <span>{{ exercise.name }}</span>
+                                <span class="exercise-sets">{{ exercise.sets }} ست × {{ exercise.reps }} تکرار</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+
+                    <a href="#" class="dashboard-btn">
+                        شروع تمرین
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                {% else %}
+
+                    <p class="dashboard-empty">امروز برات تمرینی تعریف نشده. یه روز استراحته! 💤</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ================= MY EXPERT ================= -->
+
+            <div class="dashboard-card" id="expert">
+
+                <h3 class="dashboard-card-title">متخصص من</h3>
+
+                {% if expert %}
+
+                    <div class="expert-mini-card">
+                        <div class="expert-mini-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <strong>{{ expert.first_name|default:expert.username }}</strong>
+                            <span>{{ expert.expert_profile.get_expert_type_display }}</span>
+                        </div>
+                    </div>
+
+                {% else %}
+
+                    <p class="dashboard-empty">هنوز زیر نظر مربی خاصی نیستی.</p>
+                    <a href="{% url 'first:experts_list' %}" class="dashboard-btn">
+                        پیدا کردن متخصص
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= PROGRESS (reusing the ring design) ================= -->
+
+        <div class="progress-card" id="progress" style="margin-top: 24px;">
+
+            <h3 class="progress-title">پیشرفت من</h3>
+
+            <div class="progress-body">
+
+                <div class="progress-ring-wrap">
+                    <div class="progress-ring" style="--percent: {{ weekly_progress_percent }};">
+                        <span>{{ weekly_progress_percent }}٪</span>
+                    </div>
+                    <p class="progress-goal">پیشرفت این هفته</p>
+                </div>
+
+                <div class="progress-stats-row">
+
+                    <div class="progress-stat">
+                        <i class="fa-solid fa-weight-scale"></i>
+                        <strong>{% if latest_weight %}{{ latest_weight }}{% else %}—{% endif %}</strong>
+                        <span>وزن فعلی (کیلو)</span>
+                    </div>
+
+                    <div class="progress-stat">
+                        <i class="fa-solid fa-arrow-trend-{% if weight_change and weight_change < 0 %}down{% else %}up{% endif %}"></i>
+                        <strong>{% if weight_change %}{{ weight_change }}{% else %}—{% endif %}</strong>
+                        <span>تغییر وزن</span>
+                    </div>
+
+                    <div class="progress-stat">
+                        <i class="fa-solid fa-fire"></i>
+                        <strong>{{ streak }}</strong>
+                        <span>روز متوالی</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= QUICK ACCESS ================= -->
+
+        <div class="dashboard-quick-access">
+
+            <a href="{% url 'first:programs' %}">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>برنامه‌ها</span>
+            </a>
+
+            <a href="{% url 'first:experts_list' %}">
+                <i class="fa-solid fa-user-group"></i>
+                <span>متخصصان</span>
+            </a>
+
+            <a href="{% url 'first:show_all' 'articles' %}">
+                <i class="fa-solid fa-newspaper"></i>
+                <span>مقالات</span>
+            </a>
+
+            <a href="{% url 'first:profile_edit' %}">
+                <i class="fa-solid fa-user"></i>
+                <span>پروفایل</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+{% block footer %}
+{% endblock %}

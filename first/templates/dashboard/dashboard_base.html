@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% block dashboard_extra_css %}{% endblock %}
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    <button type="button" class="dashboard-hamburger" id="dashboardHamburger" aria-label="باز کردن منو">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="dashboard-sidebar-overlay" id="dashboardOverlay"></div>
+
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+        <div class="dashboard-sidebar-header">
+            <div class="dashboard-avatar">
+                {% if user.profile.avatar %}
+                    <img src="{{ user.profile.avatar.url }}" alt="{{ user.username }}">
+                {% else %}
+                    <i class="fa-solid fa-user"></i>
+                {% endif %}
+            </div>
+            <strong>{{ user.first_name|default:user.username }}</strong>
+        </div>
+
+        <nav class="dashboard-sidebar-nav">
+
+            {% if user.profile.role == 'athlete' %}
+
+                <a href="{% url 'first:athlete_dashboard' %}" class="{% if active_section == 'overview' %}active{% endif %}">
+                    <i class="fa-solid fa-gauge"></i> خلاصه وضعیت
+                </a>
+
+                <a href="{% url 'first:athlete_dashboard' %}#today-workout" class="{% if active_section == 'workout' %}active{% endif %}">
+                    <i class="fa-solid fa-dumbbell"></i> برنامه تمرینی من
+                </a>
+
+                <a href="{% url 'first:athlete_dashboard' %}#progress" class="{% if active_section == 'progress' %}active{% endif %}">
+                    <i class="fa-solid fa-chart-line"></i> پیشرفت من
+                </a>
+
+                <a href="{% url 'first:athlete_dashboard' %}#expert" class="{% if active_section == 'expert' %}active{% endif %}">
+                    <i class="fa-solid fa-user-tie"></i> متخصص من
+                </a>
+
+            {% elif user.profile.role == 'expert' %}
+
+                <a href="{% url 'first:expert_dashboard' %}" class="{% if active_section == 'overview' %}active{% endif %}">
+                    <i class="fa-solid fa-gauge"></i> خلاصه وضعیت
+                </a>
+
+                <a href="{% url 'first:expert_dashboard' %}#requests" class="{% if active_section == 'requests' %}active{% endif %}">
+                    <i class="fa-solid fa-bell"></i> درخواست‌ها
+                </a>
+
+                <a href="{% url 'first:expert_dashboard' %}#athletes" class="{% if active_section == 'athletes' %}active{% endif %}">
+                    <i class="fa-solid fa-user-group"></i> ورزشکاران من
+                </a>
+
+            {% endif %}
+
+            <a href="{% url 'first:profile_edit' %}" class="{% if active_section == 'profile' %}active{% endif %}">
+                <i class="fa-solid fa-user-pen"></i> پروفایل
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="dashboard-main">
+        {% block dashboard_content %}{% endblock %}
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const sidebar = document.getElementById('dashboardSidebar');
+    const hamburger = document.getElementById('dashboardHamburger');
+    const overlay = document.getElementById('dashboardOverlay');
+
+    function toggleSidebar() {
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('show');
+    }
+
+    hamburger.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', toggleSidebar);
+
+});
+</script>
+
+{% block dashboard_extra_js %}{% endblock %}
+{% endblock %}
+{% block footer %}
+{% endblock %}

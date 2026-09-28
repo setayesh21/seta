@@ -1,0 +1,656 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    داشبورد ادمین | MyFit
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-dashboard">
+
+    <!-- ================= SIDEBAR TOGGLE ================= -->
+
+    <input
+        type="checkbox"
+        id="admin-menu-toggle"
+        class="admin-menu-toggle"
+    >
+
+    <label
+        for="admin-menu-toggle"
+        class="admin-menu-overlay"
+    ></label>
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="admin-sidebar">
+
+        <div class="admin-sidebar-top">
+
+            <div class="admin-brand">
+
+                <div class="admin-brand-icon">
+                    <i class="fa-solid fa-dumbbell"></i>
+                </div>
+
+                <div class="admin-brand-text">
+                    <strong>MyFit</strong>
+                    <span>پنل مدیریت</span>
+                </div>
+
+            </div>
+
+
+            <!-- <label
+                for="admin-menu-toggle"
+                class="admin-sidebar-toggle"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </label> -->
+
+        </div>
+
+
+        <nav class="admin-nav">
+
+            <span class="admin-nav-label">
+                داشبورد
+            </span>
+
+            <a
+                href="{% url 'first:admin_dashboard' %}"
+                class="admin-nav-item active"
+            >
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>نمای کلی</span>
+            </a>
+
+
+            <span class="admin-nav-label">
+                مدیریت
+            </span>
+
+            <a
+                href="{% url 'first:admin_users' %}"
+                class="admin-nav-item"
+            >
+                <i class="fa-solid fa-users"></i>
+                <span>کاربران</span>
+            </a>
+
+            <a
+                href="{% url 'first:admin_experts' %}"
+                class="admin-nav-item"
+            >
+                <i class="fa-solid fa-user-tie"></i>
+                <span>متخصصان</span>
+            </a>
+
+            <a
+                href="{% url 'first:admin_programs' %}"
+                class="admin-nav-item"
+            >
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>برنامه‌ها</span>
+            </a>
+
+            <a
+                href="{% url 'first:admin_management' %}"
+                class="admin-nav-item"
+            >
+                <i class="fa-solid fa-user-shield"></i>
+                <span>مدیران</span>
+            </a>
+
+
+            <span class="admin-nav-label">
+                سایت
+            </span>
+
+            <a
+                href="{% url 'first:home' %}"
+                class="admin-nav-item"
+            >
+                <i class="fa-solid fa-house"></i>
+                <span>مشاهده سایت</span>
+            </a>
+
+            <a
+                href="{% url 'first:customizer' %}"
+                class="admin-nav-item"
+        >
+                <i class="fa-solid fa-palette"></i>
+                <span>سفارشی‌سازی ظاهر</span>
+        </a>
+
+        </nav>
+
+
+        <div class="admin-sidebar-bottom">
+
+            <div class="admin-user-mini">
+
+                <div class="admin-user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="admin-user-info">
+
+                    <strong>
+                        {{ request.user.get_full_name|default:request.user.username }}
+                    </strong>
+
+                    <span>
+                        مدیر سیستم
+                    </span>
+
+                </div>
+
+            </div>
+
+            <a
+                href="{% url 'first:logout' %}"
+                class="admin-logout"
+                title="خروج"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="admin-main">
+
+        <div class="admin-main-inner">
+
+
+            <!-- ================= TOP BAR ================= -->
+
+            <header class="admin-topbar">
+
+                <div>
+
+                    <span class="admin-eyebrow">
+                        MYFIT ADMIN
+                    </span>
+
+                    <h1>
+                        داشبورد مدیریت
+                    </h1>
+
+                    <p>
+                        اینجا می‌تونی وضعیت کلی MyFit رو مدیریت و بررسی کنی.
+                    </p>
+
+                </div>
+
+                <div class="admin-topbar-status">
+
+                    <span></span>
+
+                    سیستم فعال
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= STATS ================= -->
+
+            <section class="admin-stats-grid">
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div class="admin-stat-content">
+
+                        <span>
+                            کل کاربران
+                        </span>
+
+                        <strong>
+                            {{ total_users }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+                        <i class="fa-solid fa-person-running"></i>
+                    </div>
+
+                    <div class="admin-stat-content">
+
+                        <span>
+                            ورزشکاران
+                        </span>
+
+                        <strong>
+                            {{ athlete_count }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+
+                    <div class="admin-stat-content">
+
+                        <span>
+                            متخصصان
+                        </span>
+
+                        <strong>
+                            {{ expert_count }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+
+                    <div class="admin-stat-content">
+
+                        <span>
+                            برنامه‌های فعال
+                        </span>
+
+                        <strong>
+                            {{ active_programs_count }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="admin-stat-card admin-stat-highlight">
+
+                    <div class="admin-stat-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div class="admin-stat-content">
+
+                        <span>
+                            درخواست‌های در انتظار
+                        </span>
+
+                        <strong>
+                            {{ pending_requests_count }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+
+                    <div class="admin-stat-content">
+
+                        <span>
+                            کل درخواست‌ها
+                        </span>
+
+                        <strong>
+                            {{ total_requests_count }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= MAIN GRID ================= -->
+
+            <section class="admin-content-grid">
+
+
+                <!-- ================= VERIFICATION ================= -->
+
+                <div class="admin-panel admin-verification-panel">
+
+                    <div class="admin-panel-header">
+
+                        <div>
+
+                            <span class="admin-panel-kicker">
+                                بررسی متخصصان
+                            </span>
+
+                            <h2>
+                                احراز هویت متخصصان
+                            </h2>
+
+                        </div>
+
+                        <div class="admin-panel-count">
+                            {{ pending_verifications|length }}
+                        </div>
+
+                    </div>
+
+
+                    {% if pending_verifications %}
+
+                        <div class="admin-verification-list">
+
+                            {% for verification in pending_verifications %}
+
+                                <article class="admin-verification-card">
+
+                                    <div class="admin-verification-person">
+
+                                        <div class="admin-person-avatar">
+                                            <i class="fa-solid fa-user-tie"></i>
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                {{ verification.expert.get_full_name|default:verification.expert.username }}
+                                            </strong>
+
+                                            {% if verification.expert.expert_profile %}
+
+                                                <span>
+                                                    {{ verification.expert.expert_profile.get_expert_type_display }}
+                                                </span>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="admin-documents">
+
+                                        {% if verification.certificate %}
+
+                                            <a
+                                                href="{{ verification.certificate.url }}"
+                                                target="_blank"
+                                                class="admin-document"
+                                            >
+                                                <i class="fa-solid fa-certificate"></i>
+                                                <span>مدرک تخصصی</span>
+                                            </a>
+
+                                        {% endif %}
+
+
+                                        {% if verification.identity_document %}
+
+                                            <a
+                                                href="{{ verification.identity_document.url }}"
+                                                target="_blank"
+                                                class="admin-document"
+                                            >
+                                                <i class="fa-solid fa-id-card"></i>
+                                                <span>مدرک شناسایی</span>
+                                            </a>
+
+                                        {% endif %}
+
+
+                                        {% if verification.additional_document %}
+
+                                            <a
+                                                href="{{ verification.additional_document.url }}"
+                                                target="_blank"
+                                                class="admin-document"
+                                            >
+                                                <i class="fa-solid fa-file"></i>
+                                                <span>مدرک تکمیلی</span>
+                                            </a>
+
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <div class="admin-verification-actions">
+
+                                        <form
+                                            method="post"
+                                            action="{% url 'first:approve_expert' verification.id %}"
+                                        >
+
+                                            {% csrf_token %}
+
+                                            <button
+                                                type="submit"
+                                                class="admin-approve-btn"
+                                            >
+                                                <i class="fa-solid fa-check"></i>
+                                                تأیید
+                                            </button>
+
+                                        </form>
+
+
+                                        <form
+                                            method="post"
+                                            action="{% url 'first:reject_expert' verification.id %}"
+                                        >
+
+                                            {% csrf_token %}
+
+                                            <input
+                                                type="text"
+                                                name="rejection_reason"
+                                                placeholder="دلیل رد"
+                                                required
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="admin-reject-btn"
+                                            >
+                                                <i class="fa-solid fa-xmark"></i>
+                                                رد
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </article>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="admin-empty">
+
+                            <div class="admin-empty-icon">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+
+                            <strong>
+                                همه‌چیز مرتب است
+                            </strong>
+
+                            <p>
+                                درخواست احراز هویت جدیدی برای بررسی وجود ندارد.
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ================= QUICK ACTIONS ================= -->
+
+                <div class="admin-panel admin-actions-panel">
+
+                    <div class="admin-panel-header">
+
+                        <div>
+
+                            <span class="admin-panel-kicker">
+                                دسترسی سریع
+                            </span>
+
+                            <h2>
+                                مدیریت سریع
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-actions-grid">
+
+                        <a
+                            href="{% url 'first:admin_users' %}"
+                            class="admin-action-card"
+                        >
+
+                            <div class="admin-action-icon">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+
+                            <div>
+                                <strong>کاربران</strong>
+                                <span>مدیریت کاربران سایت</span>
+                            </div>
+
+                            <i class="fa-solid fa-arrow-left admin-action-arrow"></i>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'first:admin_experts' %}"
+                            class="admin-action-card"
+                        >
+
+                            <div class="admin-action-icon">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+
+                            <div>
+                                <strong>متخصصان</strong>
+                                <span>مشاهده متخصصان</span>
+                            </div>
+
+                            <i class="fa-solid fa-arrow-left admin-action-arrow"></i>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'first:admin_programs' %}"
+                            class="admin-action-card"
+                        >
+
+                            <div class="admin-action-icon">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+
+                            <div>
+                                <strong>برنامه‌ها</strong>
+                                <span>مدیریت برنامه‌ها</span>
+                            </div>
+
+                            <i class="fa-solid fa-arrow-left admin-action-arrow"></i>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'first:admin_management' %}"
+                            class="admin-action-card"
+                        >
+
+                            <div class="admin-action-icon">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+
+                            <div>
+                                <strong>مدیران</strong>
+                                <span>مدیریت دسترسی‌ها</span>
+                            </div>
+
+                            <i class="fa-solid fa-arrow-left admin-action-arrow"></i>
+
+                        </a>
+
+                        <a
+                            href="{% url 'first:admin_coaching_requests' %}"
+                            class="admin-action-card"
+                        >
+
+                            <div class="admin-action-icon">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+
+                            <div>
+                                <strong>درخواست‌های همکاری</strong>
+                                <span>مدیریت درخواست‌های ورزشکاران</span>
+                            </div>
+
+                            <i class="fa-solid fa-arrow-left admin-action-arrow"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

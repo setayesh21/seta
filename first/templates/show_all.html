@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ title }} | MyFit
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/show_all.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="show-all-page">
+    <div class="show-all-shell">
+
+        <header class="show-all-header">
+            <div class="show-all-eyebrow">MYFIT</div>
+            <h1>{{ title }}</h1>
+            {% if description %}
+                <p>{{ description }}</p>
+            {% endif %}
+        </header>
+
+        {% if items %}
+            <div class="show-all-grid" aria-label="{{ title }}">
+                {% for item in items %}
+                    <article class="show-all-card">
+
+                        <div class="show-all-card-image">
+                            {% if item.image %}
+                                <img
+                                    src="{% static item.image %}"
+                                    alt="{{ item.title }}"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <div class="show-all-card-image-fallback">
+                                    <i class="fa-solid fa-image"></i>
+                                </div>
+                            {% endif %}
+
+                            {% if item.category %}
+                                <span class="show-all-badge">{{ item.category }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="show-all-card-content">
+                            <h2>{{ item.title }}</h2>
+
+                            {% if item.description %}
+                                <p>{{ item.description }}</p>
+                            {% endif %}
+
+                            {% if item.duration or item.sessions or item.level %}
+                                <div class="show-all-meta">
+                                    {% if item.duration %}
+                                        <span>
+                                            <i class="fa-regular fa-clock"></i>
+                                            {{ item.duration }}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if item.sessions %}
+                                        <span>
+                                            <i class="fa-solid fa-dumbbell"></i>
+                                            {{ item.sessions }} جلسه
+                                        </span>
+                                    {% endif %}
+
+                                    {% if item.level %}
+                                        <span>
+                                            <i class="fa-solid fa-signal"></i>
+                                            {{ item.level }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+
+                            <div class="show-all-card-footer">
+                                {% if category == 'programs' %}
+                                    <a href="#" class="show-all-card-button">
+                                        مشاهده برنامه
+                                        <i class="fa-solid fa-arrow-left"></i>
+                                    </a>
+                                {% elif category == 'experts' %}
+                                    <a href="#" class="show-all-card-button">
+                                        مشاهده پروفایل
+                                        <i class="fa-solid fa-arrow-left"></i>
+                                    </a>
+                                {% elif category == 'expert-videos' %}
+                                    <a href="#" class="show-all-card-button">
+                                        مشاهده ویدئو
+                                        <i class="fa-solid fa-arrow-left"></i>
+                                    </a>
+                                {% elif category == 'articles' %}
+                                    <a href="#" class="show-all-card-button">
+                                        مطالعه مقاله
+                                        <i class="fa-solid fa-arrow-left"></i>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="show-all-empty">
+                <div class="show-all-empty-icon">
+                    {% if category == 'programs' %}
+                        <i class="fa-solid fa-dumbbell"></i>
+                    {% elif category == 'experts' %}
+                        <i class="fa-solid fa-user-group"></i>
+                    {% elif category == 'expert-videos' %}
+                        <i class="fa-solid fa-video"></i>
+                    {% elif category == 'articles' %}
+                        <i class="fa-solid fa-newspaper"></i>
+                    {% else %}
+                        <i class="fa-solid fa-folder-open"></i>
+                    {% endif %}
+                </div>
+
+                {% if category == 'programs' %}
+                    <h2>هنوز برنامه‌ای وجود ندارد</h2>
+                    <p>به‌زودی برنامه‌های جدید به MyFit اضافه می‌شوند.</p>
+                {% elif category == 'experts' %}
+                    <h2>هنوز متخصصی وجود ندارد</h2>
+                    <p>به‌زودی متخصصان مختلف MyFit را معرفی می‌کنیم.</p>
+                {% elif category == 'expert-videos' %}
+                    <h2>هنوز ویدئویی وجود ندارد</h2>
+                    <p>ویدئوهای متخصصان به‌زودی اینجا قرار می‌گیرند.</p>
+                {% elif category == 'articles' %}
+                    <h2>هنوز مقاله‌ای وجود ندارد</h2>
+                    <p>مقالات جدید به‌زودی منتشر می‌شوند.</p>
+                {% else %}
+                    <h2>محتوایی برای نمایش وجود ندارد</h2>
+                    <p>به صفحه اصلی MyFit برگردید.</p>
+                {% endif %}
+
+                <a href="{% url 'first:home' %}" class="back-home-btn">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    بازگشت به خانه
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

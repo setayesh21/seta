@@ -1,0 +1,865 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}برنامه‌های تمرینی | MyFit{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/programs.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="programs-page">
+
+<!-- =====================================================
+     PROGRAMS HERO
+===================================================== -->
+
+<section class="programs-hero">
+
+    <!-- Day Image -->
+    <div class="programs-hero-image day-image">
+        <img src="{% static 'images/programs/hero-day.webp' %}"
+             alt="برنامه‌های تمرینی">
+    </div>
+
+    <!-- Night Image -->
+    <div class="programs-hero-image night-image">
+        <img src="{% static 'images/programs/hero-night.webp' %}"
+             alt="برنامه‌های تمرینی">
+    </div>
+
+
+    <!-- Overlay -->
+    <div class="programs-hero-overlay"></div>
+
+
+    <!-- Hero Content -->
+    <div class="programs-hero-content">
+
+        <span class="programs-hero-label">
+            <!-- FIND YOUR GOAL -->
+        </span>
+
+        <!-- <h1>
+            هدفت چیه؟
+        </h1>
+
+        <p>
+            با انتخاب هدف، سطح و شرایطت،
+            برنامه مناسب خودت رو پیدا کن.
+        </p> -->
+
+    </div>
+
+
+    <!-- =================================================
+         GOAL CARDS
+    ================================================== -->
+
+    <div class="hero-goals">
+
+        <a href="#" class="hero-goal">
+
+            <div class="hero-goal-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <span>افزایش حجم</span>
+
+        </a>
+
+
+        <a href="#" class="hero-goal">
+
+            <div class="hero-goal-icon">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+            </div>
+
+            <span>چربی‌سوزی</span>
+
+        </a>
+
+
+        <a href="#" class="hero-goal">
+
+            <div class="hero-goal-icon">
+                <i class="fa-solid fa-dumbbell"></i>
+            </div>
+
+            <span>عضله‌سازی</span>
+
+        </a>
+
+
+        <a href="#" class="hero-goal">
+
+            <div class="hero-goal-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <span>افزایش قدرت</span>
+
+        </a>
+
+
+        <a href="#" class="hero-goal">
+
+            <div class="hero-goal-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <span>استقامت</span>
+
+        </a>
+
+
+        <a href="#" class="hero-goal">
+
+            <div class="hero-goal-icon">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+
+            <span>شروع از صفر</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+    <!-- ==================== FEATURED PROGRAM ==================== -->
+    <section class="featured-program section-container">
+
+        <div class="featured-program-box">
+
+            <picture class="featured-image">
+                <img
+                    class="day-image"
+                    src="{% static 'images/programs/featured-day.webp' %}"
+                    alt="برنامه منتخب MyFit"
+                >
+
+                <img
+                    class="night-image"
+                    src="{% static 'images/programs/featured-night.webp' %}"
+                    alt="برنامه منتخب MyFit"
+                >
+            </picture>
+
+            <div class="featured-overlay"></div>
+
+            <div class="featured-content">
+
+                <span class="featured-label">
+                    MYFIT SELECTED
+                </span>
+
+                <h2>
+                    انتخاب ویژه MyFit
+                </h2>
+
+                <p>
+                    یک برنامه تمرینی حرفه‌ای برای کسانی که
+                    می‌خواهند جدی‌تر از همیشه تمرین کنند.
+                </p>
+
+                <div class="featured-meta">
+
+                    <span>
+                        <i class="fa-regular fa-calendar"></i>
+                        ۸ هفته
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-signal"></i>
+                        سطح متوسط
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-dumbbell"></i>
+                        عضله‌سازی
+                    </span>
+
+                </div>
+
+                <a href="#" class="featured-button">
+                    مشاهده برنامه
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================== FINDER ==================== -->
+    <section class="program-finder section-container">
+
+        <div class="finder-box">
+
+            <picture class="finder-image">
+
+                <img
+                    class="day-image"
+                    src="{% static 'images/programs/finder-day.webp' %}"
+                    alt="پیدا کردن برنامه مناسب"
+                >
+
+                <img
+                    class="night-image"
+                    src="{% static 'images/programs/finder-night.webp' %}"
+                    alt="پیدا کردن برنامه مناسب"
+                >
+
+            </picture>
+
+            <div class="finder-overlay"></div>
+
+            <div class="finder-content">
+
+                <span class="finder-label">
+                    NOT SURE?
+                </span>
+
+                <h2>
+                    نمی‌دونی کدوم برنامه برای توئه؟
+                </h2>
+
+                <p>
+                    چند سؤال کوتاه جواب بده تا MyFit
+                    مسیر مناسب تمرینت رو بهت پیشنهاد بده.
+                </p>
+
+                <a href="{% url 'first:assessment' %}" class="finder-button">
+                    شروع ارزیابی
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================== ALL PROGRAMS ==================== -->
+<section class="all-programs section-container" id="all-programs">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                EXPLORE PROGRAMS
+            </span>
+
+            <h2>
+                همه برنامه‌ها
+            </h2>
+
+            <p>
+                برنامه مناسب خودت رو انتخاب کن.
+            </p>
+
+        </div>
+
+
+        <div class="program-filters">
+
+            <button class="filter-btn active" data-filter="all">
+                همه
+            </button>
+
+            <button class="filter-btn" data-filter="muscle">
+                عضله‌سازی
+            </button>
+
+            <button class="filter-btn" data-filter="fat-loss">
+                چربی‌سوزی
+            </button>
+
+            <button class="filter-btn" data-filter="strength">
+                قدرت
+            </button>
+
+            <button class="filter-btn" data-filter="volume">
+                حجم
+            </button>
+
+            <button class="filter-btn" data-filter="endurance">
+                استقامت
+            </button>
+
+            <button class="filter-btn" data-filter="beginner">
+                مبتدی
+            </button>
+
+        </div>
+
+
+        <div class="programs-grid">
+
+
+            <!-- PROGRAM 01 -->
+            <article class="program-card" data-category="muscle">
+
+                <a href="#" class="program-card-image">
+
+                    <img
+                        class="day-image"
+                        src="{% static 'images/programs/cards/program-01-day.webp' %}"
+                        alt="برنامه عضله سازی"
+                    >
+
+                    <img
+                        class="night-image"
+                        src="{% static 'images/programs/cards/program-01-night.webp' %}"
+                        alt="برنامه عضله سازی"
+                    >
+
+                    <span class="program-level intermediate">
+                        متوسط
+                    </span>
+
+                    <button class="favorite-btn" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </a>
+
+                <div class="program-card-content">
+
+                    <span class="program-category">
+                        عضله‌سازی
+                    </span>
+
+                    <h3>
+                        ساخت عضله
+                    </h3>
+
+                    <p>
+                        برنامه کامل برای رشد و تقویت عضلات
+                    </p>
+
+                    <div class="program-info">
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            ۸ هفته
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-dumbbell"></i>
+                            ۴ روز
+                        </span>
+                    </div>
+
+                    <a href="#" class="program-link">
+                        مشاهده برنامه
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROGRAM 02 -->
+            <article class="program-card" data-category="fat-loss">
+
+                <a href="#" class="program-card-image">
+
+                    <img
+                        class="day-image"
+                        src="{% static 'images/programs/cards/program-02-day.webp' %}"
+                        alt="برنامه چربی سوزی"
+                    >
+
+                    <img
+                        class="night-image"
+                        src="{% static 'images/programs/cards/program-02-night.webp' %}"
+                        alt="برنامه چربی سوزی"
+                    >
+
+                    <span class="program-level intermediate">
+                        متوسط
+                    </span>
+
+                    <button class="favorite-btn" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </a>
+
+                <div class="program-card-content">
+
+                    <span class="program-category">
+                        چربی‌سوزی
+                    </span>
+
+                    <h3>
+                        چربی‌سوزی اصولی
+                    </h3>
+
+                    <p>
+                        تمرینات ترکیبی برای افزایش مصرف انرژی
+                    </p>
+
+                    <div class="program-info">
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            ۶ هفته
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-dumbbell"></i>
+                            ۴ روز
+                        </span>
+                    </div>
+
+                    <a href="#" class="program-link">
+                        مشاهده برنامه
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROGRAM 03 -->
+            <article class="program-card" data-category="strength">
+
+                <a href="#" class="program-card-image">
+
+                    <img
+                        class="day-image"
+                        src="{% static 'images/programs/cards/program-03-day.webp' %}"
+                        alt="برنامه افزایش قدرت"
+                    >
+
+                    <img
+                        class="night-image"
+                        src="{% static 'images/programs/cards/program-03-night.webp' %}"
+                        alt="برنامه افزایش قدرت"
+                    >
+
+                    <span class="program-level advanced">
+                        پیشرفته
+                    </span>
+
+                    <button class="favorite-btn" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </a>
+
+                <div class="program-card-content">
+
+                    <span class="program-category">
+                        قدرت
+                    </span>
+
+                    <h3>
+                        قدرت بیشتر
+                    </h3>
+
+                    <p>
+                        تمرکز روی قدرت و عملکرد بهتر
+                    </p>
+
+                    <div class="program-info">
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            ۸ هفته
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-dumbbell"></i>
+                            ۵ روز
+                        </span>
+                    </div>
+
+                    <a href="#" class="program-link">
+                        مشاهده برنامه
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROGRAM 04 -->
+            <article class="program-card" data-category="volume">
+
+                <a href="#" class="program-card-image">
+
+                    <img
+                        class="day-image"
+                        src="{% static 'images/programs/cards/program-04-day.webp' %}"
+                        alt="برنامه افزایش حجم"
+                    >
+
+                    <img
+                        class="night-image"
+                        src="{% static 'images/programs/cards/program-04-night.webp' %}"
+                        alt="برنامه افزایش حجم"
+                    >
+
+                    <span class="program-level intermediate">
+                        متوسط
+                    </span>
+
+                    <button class="favorite-btn" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </a>
+
+                <div class="program-card-content">
+
+                    <span class="program-category">
+                        حجم
+                    </span>
+
+                    <h3>
+                        حجم و فرم
+                    </h3>
+
+                    <p>
+                        برنامه هدفمند برای افزایش حجم عضلات
+                    </p>
+
+                    <div class="program-info">
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            ۱۰ هفته
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-dumbbell"></i>
+                            ۵ روز
+                        </span>
+                    </div>
+
+                    <a href="#" class="program-link">
+                        مشاهده برنامه
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROGRAM 05 -->
+            <article class="program-card" data-category="endurance">
+
+                <a href="#" class="program-card-image">
+
+                    <img
+                        class="day-image"
+                        src="{% static 'images/programs/cards/program-05-day.webp' %}"
+                        alt="برنامه استقامت"
+                    >
+
+                    <img
+                        class="night-image"
+                        src="{% static 'images/programs/cards/program-05-night.webp' %}"
+                        alt="برنامه استقامت"
+                    >
+
+                    <span class="program-level advanced">
+                        پیشرفته
+                    </span>
+
+                    <button class="favorite-btn" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </a>
+
+                <div class="program-card-content">
+
+                    <span class="program-category">
+                        استقامت
+                    </span>
+
+                    <h3>
+                        استقامت و عملکرد
+                    </h3>
+
+                    <p>
+                        برای افزایش توان و استقامت بدنی
+                    </p>
+
+                    <div class="program-info">
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            ۶ هفته
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-dumbbell"></i>
+                            ۳ روز
+                        </span>
+                    </div>
+
+                    <a href="#" class="program-link">
+                        مشاهده برنامه
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROGRAM 06 -->
+            <article class="program-card" data-category="beginner">
+
+                <a href="#" class="program-card-image">
+
+                    <img
+                        class="day-image"
+                        src="{% static 'images/programs/cards/program-06-day.webp' %}"
+                        alt="برنامه مبتدی"
+                    >
+
+                    <img
+                        class="night-image"
+                        src="{% static 'images/programs/cards/program-06-night.webp' %}"
+                        alt="برنامه مبتدی"
+                    >
+
+                    <span class="program-level beginner">
+                        مبتدی
+                    </span>
+
+                    <button class="favorite-btn" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </a>
+
+                <div class="program-card-content">
+
+                    <span class="program-category">
+                        شروع از صفر
+                    </span>
+
+                    <h3>
+                        شروع قدرتمند
+                    </h3>
+
+                    <p>
+                        شروع اصولی برای کسانی که تازه واردند
+                    </p>
+
+                    <div class="program-info">
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            ۴ هفته
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-dumbbell"></i>
+                            ۳ روز
+                        </span>
+                    </div>
+
+                    <a href="#" class="program-link">
+                        مشاهده برنامه
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- PROGRAM 07 -->
+            <article class="program-card" data-category="endurance">
+
+                <div class="program-card-image">
+
+                    <img
+                        class="day-image"
+                        src="{% static 'images/programs/cards/program-07-day.webp' %}"
+                        alt="برنامه افزایش استقامت"
+                    >
+
+                    <img
+                        class="night-image"
+                        src="{% static 'images/programs/cards/program-07-night.webp' %}"
+                        alt="برنامه افزایش استقامت"
+                    >
+
+                    <span class="program-level intermediate">
+                        متوسط
+                    </span>
+
+                    <button class="favorite-btn" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="program-card-content">
+
+                    <span class="program-category">
+                        ویژه بانوان
+                    </span>
+
+                    <h3>
+                        برنامه بانوان
+                    </h3>
+
+                    <p>
+                        برنامه‌ای برای افزایش استقامت و آمادگی بدنی.
+                    </p>
+
+                    <div class="program-info">
+
+                        <span>
+                            <i class="fa-regular fa-clock"></i>
+                            ۸ هفته
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-dumbbell"></i>
+                            ۴ روز
+                        </span>
+
+                    </div>
+
+                    <a href="#" class="program-link">
+                        مشاهده برنامه
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROGRAM 08 -->
+            <article class="program-card" data-category="beginner">
+
+                <div class="program-card-image">
+
+                    <img
+                        class="day-image"
+                        src="{% static 'images/programs/cards/program-08-day.webp' %}"
+                        alt="برنامه شروع از صفر"
+                    >
+
+                    <img
+                        class="night-image"
+                        src="{% static 'images/programs/cards/program-08-night.webp' %}"
+                        alt="برنامه شروع از صفر"
+                    >
+
+                    <span class="program-level beginner">
+                        مبتدی
+                    </span>
+
+                    <button class="favorite-btn" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="program-card-content">
+
+                    <span class="program-category">
+                        ترکیبی
+                    </span>
+
+                    <h3>
+                        برنامه ترکیبی
+                    </h3>
+
+                    <p>
+                        یک برنامه ترکیبی و اصولی برای شروع تمرینات بدنسازی.
+                    </p>
+
+                    <div class="program-info">
+
+                        <span>
+                            <i class="fa-regular fa-clock"></i>
+                            ۶ هفته
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-dumbbell"></i>
+                            ۳ روز
+                        </span>
+
+                    </div>
+
+                    <a href="#" class="program-link">
+                        مشاهده برنامه
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================== BOTTOM CTA ==================== -->
+<section class="programs-bottom-cta section-container">
+
+        <div class="bottom-cta-box">
+
+            <picture class="bottom-cta-image">
+
+                <img
+                    class="day-image"
+                    src="{% static 'images/programs/bottom-day.webp' %}"
+                    alt="شروع تمرین با MyFit"
+                >
+
+                <img
+                    class="night-image"
+                    src="{% static 'images/programs/bottom-night.webp' %}"
+                    alt="شروع تمرین با MyFit"
+                >
+
+            </picture>
+
+            <div class="bottom-cta-overlay"></div>
+
+            <div class="bottom-cta-content">
+
+                <h2>
+                    آماده‌ای شروع کنی؟
+                </h2>
+
+                <p>
+                    هدفت رو انتخاب کن و اولین قدم رو بردار.
+                </p>
+
+                <a href="#all-programs" class="bottom-cta-button">
+                    انتخاب برنامه
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/programs.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,79 @@
+from django.contrib import admin
+
+from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+
+from .models import (
+    User,
+    Profile,
+    AthleteProfile,
+    ExpertProfile,
+    Program,
+    WorkoutDay,
+    Exercise,
+    WorkoutLog,
+    ProgressEntry,
+    PasswordResetCode,
+)
+
+
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+    list_display = ['username', 'email', 'first_name', 'last_name', 'is_staff']
+    fieldsets = UserAdmin.fieldsets + (
+        ('نقش', {'fields': ('role',)}),
+    )
+
+
+class ExerciseInline(admin.TabularInline):
+    model = Exercise
+    extra = 1
+
+
+class WorkoutDayInline(admin.TabularInline):
+    model = WorkoutDay
+    extra = 1
+
+
+@admin.register(Program)
+class ProgramAdmin(admin.ModelAdmin):
+    list_display = ['title', 'athlete', 'expert', 'is_active', 'created_at']
+    list_filter = ['is_active']
+    inlines = [WorkoutDayInline]
+
+
+@admin.register(WorkoutDay)
+class WorkoutDayAdmin(admin.ModelAdmin):
+    list_display = ['program', 'weekday', 'muscle_group']
+    inlines = [ExerciseInline]
+
+
+@admin.register(Exercise)
+class ExerciseAdmin(admin.ModelAdmin):
+    list_display = ['name', 'workout_day', 'sets', 'reps']
+
+
+@admin.register(WorkoutLog)
+class WorkoutLogAdmin(admin.ModelAdmin):
+    list_display = ['athlete', 'workout_day', 'date']
+    list_filter = ['date']
+
+
+@admin.register(ProgressEntry)
+class ProgressEntryAdmin(admin.ModelAdmin):
+    list_display = ['athlete', 'weight', 'date']
+    list_filter = ['date']
+
+
+@admin.register(PasswordResetCode)
+class PasswordResetCodeAdmin(admin.ModelAdmin):
+    list_display = ['user', 'code', 'created_at', 'is_used']
+
+
+admin.site.register(Profile)
+admin.site.register(AthleteProfile)
+admin.site.register(ExpertProfile)
+
+from .models import CoachingRequest
+
+admin.site.register(CoachingRequest)

@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/assessment-result.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/assessment-result.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+
+<main class="smart-result">
+
+    <!-- ================= HERO ================= -->
+    <section class="result-hero">
+        <div class="result-hero-content">
+            <span class="result-eyebrow">MYFIT SMART ENGINE</span>
+            <h1>برنامه‌ات آماده‌ست</h1>
+            <p>
+                MyFit اطلاعات ارزیابیت رو تحلیل کرد و مسیر تمرینی اختصاصی تو رو ساخت.
+            </p>
+        </div>
+        <div class="result-hero-icon">
+            <i class="fa-solid fa-dumbbell"></i>
+        </div>
+    </section>
+
+    <!-- ================= main CONTENT AREA ================= -->
+    {% if program %}
+
+    <!-- ۱. اولویت اول: برنامه تمرینی (بالاترین جایگاه) -->
+    <section class="result-section program-section">
+
+        <div class="section-heading">
+            <span>GENERATED PROGRAM</span>
+            <h2>{{ program.title }}</h2>
+            <p>برنامه‌ای که بر اساس ارزیابی تو تولید شده.</p>
+        </div>
+
+        <div class="program-meta">
+            <div>
+                <i class="fa-regular fa-calendar"></i>
+                <span>مدت برنامه</span>
+                <strong>{{ program.duration_weeks }} هفته</strong>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>تعداد جلسات</span>
+                <strong>{{ program.sessions_per_week }} روز</strong>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-layer-group"></i>
+                <span>تقسیم تمرینی</span>
+                <strong>{{ program.split_type }}</strong>
+            </div>
+        </div>
+
+        <!-- ================= WORKOUT DAYS ================= -->
+        <div class="workout-list">
+            {% for day in program.workout_days.all %}
+            <article class="workout-card">
+
+                <div class="workout-header">
+                    <div class="workout-number">{{ day.order }}</div>
+                    <div class="workout-title">
+                        <span>روز {{ day.order }}</span>
+                        <h3>{{ day.title }}</h3>
+                    </div>
+                    <div class="workout-time">
+                        <i class="fa-regular fa-clock"></i>
+                        {{ day.estimated_minutes }} دقیقه
+                    </div>
+                </div>
+
+                {% if day.focus %}
+                <div class="workout-focus">
+                    <i class="fa-solid fa-bullseye"></i>
+                    تمرکز: {{ day.focus }}
+                </div>
+                {% endif %}
+
+                <div class="exercise-list">
+                    {% for exercise in day.exercises.all %}
+                    <div class="exercise-row">
+                        <div class="exercise-index">{{ forloop.counter }}</div>
+                        <div class="exercise-main">
+                            <strong>{{ exercise.name }}</strong>
+                            {% if exercise.notes %}
+                            <small>{{ exercise.notes }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="exercise-stats">
+                            <span>{{ exercise.sets }} ست</span>
+                            <span>{{ exercise.reps }} تکرار</span>
+                            {% if exercise.rest_seconds %}
+                            <span>{{ exercise.rest_seconds }} ثانیه استراحت</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="empty-exercises">
+                        حرکتی برای این جلسه پیدا نشد.
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </article>
+            {% empty %}
+            <div class="empty-program">
+                هنوز جلسه‌ای برای این برنامه ساخته نشده است.
+            </div>
+            {% endfor %}
+        </div>
+
+    </section>
+
+    {% else %}
+
+    <section class="empty-program">
+        <i class="fa-solid fa-dumbbell"></i>
+        <h2>هنوز برنامه‌ای ساخته نشده</h2>
+        <p>ارزیابی شما ثبت شده، اما برنامه تمرینی هنوز تولید نشده است.</p>
+    </section>
+
+    {% endif %}
+
+
+    <!-- ۲. اولویت دوم: جزئیات تحلیل و پروفایل (زیر برنامه تمرینی) -->
+    {% if fitness_profile %}
+
+    <!-- ================= ANALYSIS & RECOVERY ================= -->
+    <section class="result-analysis">
+
+        <div class="analysis-card">
+            <div class="analysis-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+            <div>
+                <span class="analysis-label">SMART ANALYSIS</span>
+                <h3>تحلیل MyFit</h3>
+                <p>{{ fitness_profile.summary }}</p>
+            </div>
+        </div>
+
+        <div class="recovery-card">
+            <div class="recovery-top">
+                <div>
+                    <span>امتیاز ریکاوری</span>
+                    <strong>{{ fitness_profile.recovery_score }}</strong>
+                </div>
+                <i class="fa-solid fa-battery-three-quarters"></i>
+            </div>
+            <div class="recovery-bar">
+                <span class="recovery-progress" data-score="{{ fitness_profile.recovery_score }}"></span>
+            </div>
+            <small>وضعیت: {{ fitness_profile.recovery_level }}</small>
+        </div>
+
+    </section>
+
+    <!-- ================= PROFILE SUMMARY ================= -->
+    <section class="result-section profile-section-bottom">
+
+        <div class="section-heading">
+            <span>SMART ANALYSIS</span>
+            <h2>پروفایل تمرینی تو</h2>
+            <p>مشخصات محاسبه‌شده بر اساس ارزیابی شما.</p>
+        </div>
+
+        <div class="profile-grid">
+            <article class="profile-card">
+                <div class="profile-card-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <span>هدف</span>
+                <strong>{{ fitness_profile.assessment.get_goal_display }}</strong>
+            </article>
+
+            <article class="profile-card">
+                <div class="profile-card-icon"><i class="fa-solid fa-signal"></i></div>
+                <span>سطح</span>
+                <strong>{{ fitness_profile.assessment.get_level_display }}</strong>
+            </article>
+
+            <article class="profile-card">
+                <div class="profile-card-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                <span>تعداد جلسات</span>
+                <strong>{{ fitness_profile.assessment.sessions_per_week }} جلسه در هفته</strong>
+            </article>
+
+            <article class="profile-card">
+                <div class="profile-card-icon"><i class="fa-regular fa-clock"></i></div>
+                <span>زمان تمرین</span>
+                <strong>{{ fitness_profile.assessment.session_minutes }} دقیقه</strong>
+            </article>
+
+            <article class="profile-card">
+                <div class="profile-card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                <span>ریکاوری</span>
+                <strong>{{ fitness_profile.recovery_score }}/100</strong>
+            </article>
+
+            <article class="profile-card">
+                <div class="profile-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <span>ظرفیت تمرینی</span>
+                <strong>{{ fitness_profile.training_capacity }}</strong>
+            </article>
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- ================= SAFETY ================= -->
+    <section class="result-safety">
+        <div class="result-safety-icon">
+            <i class="fa-solid fa-shield-heart"></i>
+        </div>
+        <div>
+            <strong>نکته مهم</strong>
+            <p>
+                برنامه MyFit بر اساس اطلاعاتی که در ارزیابی وارد کردی تولید شده و جایگزین تشخیص، درمان یا توصیه پزشکی متخصص نیست.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- ================= ACTIONS ================= -->
+    <section class="result-actions">
+        <a href="{% url 'first:athlete_dashboard' %}" class="result-btn primary">
+            رفتن به داشبورد
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <a href="{% url 'first:assessment' %}" class="result-btn secondary">
+            ویرایش ارزیابی
+        </a>
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

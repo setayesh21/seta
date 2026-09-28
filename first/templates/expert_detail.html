@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ expert.user.first_name|default:expert.user.username }} | MyFit
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/experts_page.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="ep-section" style="padding-top: 50px;">
+    <div class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="form-errors" style="background: rgba(155,203,85,0.1); color: var(--accent); margin-bottom: 20px;">
+                    <p>{{ message }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="ep-detail-card">
+
+            <div class="ep-card-image" style="width: 220px; border-radius: 18px;">
+                {% if expert.profile_image %}
+                    <img src="{{ expert.profile_image.url }}" alt="{{ expert.user.first_name }}">
+                {% else %}
+                    <div class="ep-card-image-placeholder"><i class="fa-solid fa-user-tie"></i></div>
+                {% endif %}
+            </div>
+
+            <div>
+                <span class="ep-card-badge" style="position:static; display:inline-block; margin-bottom:10px;">
+                    {{ expert.get_expert_type_display }}
+                </span>
+
+                <h1 style="margin:0 0 10px; color:var(--text);">
+                    {{ expert.user.first_name|default:expert.user.username }}
+                </h1>
+
+                <div class="ep-card-meta" style="margin-bottom: 16px;">
+                    <span><i class="fa-solid fa-star"></i> {% if expert.review_count > 0 %}{{ expert.rating }} ({{ expert.review_count }} نظر){% else %}جدید{% endif %}</span>
+                    <span><i class="fa-solid fa-briefcase"></i> {{ expert.experience_years|default:0 }} سال تجربه</span>
+                    <span><i class="fa-solid fa-users"></i> {{ expert.client_count }} مراجع</span>
+                </div>
+
+                <p style="color: var(--muted); line-height: 1.9;">
+                    {{ expert.bio|default:"این متخصص هنوز بیوگرافی ننوشته." }}
+                </p>
+
+                {% if user.is_authenticated and user.profile.role == 'athlete' %}
+
+                    {% if already_requested %}
+                        <button class="ep-btn" disabled style="opacity:0.6;">درخواست ارسال‌شده</button>
+                    {% else %}
+                        <a href="{% url 'first:request_coaching' expert.user.id %}" class="ep-btn">
+                            درخواست همکاری <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    {% endif %}
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

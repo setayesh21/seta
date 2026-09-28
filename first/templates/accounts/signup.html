@@ -1,0 +1,397 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    ثبت‌نام | MyFit
+{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-bg-blob blob-1"></div>
+    <div class="auth-bg-blob blob-2"></div>
+    <div class="auth-bg-blob blob-3"></div>
+    <div class="auth-bg-blob blob-4"></div>
+    <div class="auth-bg-blob blob-5"></div>
+
+    <div class="auth-container">
+
+
+        <!-- =================================================
+             IMAGE
+        ================================================= -->
+
+        <div class="auth-image">
+
+            <img
+                src="{% static 'images/signup-image.webp' %}"
+                alt="ثبت نام در MyFit"
+            >
+
+        </div>
+
+        <!-- =================================================
+             SIGNUP FORM
+        ================================================= -->
+
+        <div class="auth-form-container">
+
+            <div class="auth-form-header">
+
+                <span class="auth-label">
+                    MYFIT
+                </span>
+
+                <h1>
+                    ساخت حساب کاربری
+                </h1>
+
+                <p>
+                    مسیر پیشرفتت رو از همین‌جا شروع کن.
+                </p>
+
+            </div>
+
+
+            <!-- Form Errors -->
+
+            {% if form.non_field_errors %}
+
+                <div class="form-errors">
+
+                    {% for error in form.non_field_errors %}
+
+                        <p>
+                            {{ error }}
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <form
+                method="post"
+                class="auth-form"
+                novalidate
+            >
+
+                {% csrf_token %}
+
+
+                <!-- ================= NAME ================= -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="{{ form.first_name.id_for_label }}">
+                         نام <span class="required-star">*</span>
+                        </label>
+
+                        {{ form.first_name }}
+
+                        {% if form.first_name.errors %}
+
+                            <div class="field-error">
+                                {{ form.first_name.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.last_name.id_for_label }}">
+                            نام خانوادگی
+                        </label>
+
+                        {{ form.last_name }}
+
+                        {% if form.last_name.errors %}
+
+                            <div class="field-error">
+                                {{ form.last_name.errors.0 }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= USERNAME ================= -->
+
+                <div class="form-group">
+
+                    <label for="{{ form.username.id_for_label }}">
+                        نام کاربری <span class="required-star">*</span>
+                    </label>
+
+                    {{ form.username }}
+
+                    {% if form.username.errors %}
+
+                        <div class="field-error">
+                            {{ form.username.errors.0 }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ================= EMAIL ================= -->
+
+                <div class="form-group">
+
+                    <label for="{{ form.email.id_for_label }}">
+                        ایمیل
+                    </label>
+
+                    {{ form.email }}
+
+                    {% if form.email.errors %}
+
+                        <div class="field-error">
+                            {{ form.email.errors.0 }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ================= ROLE ================= -->
+
+                <div class="form-group role-group">
+
+                    <label>
+                        نقش شما <span class="required-star">*</span>
+                    </label>
+
+
+                    <div class="role-options">
+
+                        {% for radio in form.role %}
+
+                            <label
+                                class="role-option"
+                                for="{{ radio.id_for_label }}"
+                            >
+
+                                {{ radio.tag }}
+
+                                <span>
+                                    {{ radio.choice_label }}
+                                </span>
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    {% if form.role.errors %}
+
+                        <div class="field-error">
+                            {{ form.role.errors.0 }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ================= PASSWORD ================= -->
+
+                <div class="form-group">
+
+                    <label for="{{ form.password1.id_for_label }}">
+                        رمز عبور <span class="required-star">*</span>
+                    </label>
+
+                    <div class="password-field">
+
+                        {{ form.password1 }}
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="{{ form.password1.id_for_label }}"
+                            aria-label="نمایش رمز عبور"
+                        >
+
+                            <i class="fa-regular fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    {% if form.password1.errors %}
+
+                        <div class="field-error">
+
+                            {{ form.password1.errors.0 }}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ================= PASSWORD CONFIRM ================= -->
+
+                <div class="form-group">
+
+                    <label for="{{ form.password2.id_for_label }}">
+                        تکرار رمز عبور <span class="required-star">*</span>
+                    </label>
+
+                    <div class="password-field">
+
+                        {{ form.password2 }}
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="{{ form.password2.id_for_label }}"
+                            aria-label="نمایش رمز عبور"
+                        >
+
+                            <i class="fa-regular fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    {% if form.password2.errors %}
+
+                        <div class="field-error">
+
+                            {{ form.password2.errors.0 }}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ================= SUBMIT ================= -->
+
+                <button
+                    type="submit"
+                    class="auth-submit"
+                >
+
+                    ساخت حساب
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- ================= LOGIN ================= -->
+
+            <div class="auth-switch">
+
+                <span>
+                    قبلاً حساب ساخته‌ای؟
+                </span>
+
+                <a href="{% url 'first:login' %}">
+                    وارد شو
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const toggleButtons =
+        document.querySelectorAll('.password-toggle');
+
+
+    toggleButtons.forEach(function (button) {
+
+        button.addEventListener('click', function () {
+
+            const targetId =
+                button.dataset.target;
+
+            const input =
+                document.getElementById(targetId);
+
+            const icon =
+                button.querySelector('i');
+
+
+            if (input.type === 'password') {
+
+                input.type = 'text';
+
+                icon.classList.remove(
+                    'fa-eye'
+                );
+
+                icon.classList.add(
+                    'fa-eye-slash'
+                );
+
+            } else {
+
+                input.type = 'password';
+
+                icon.classList.remove(
+                    'fa-eye-slash'
+                );
+
+                icon.classList.add(
+                    'fa-eye'
+                );
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}
+{% block footer %}
+{% endblock %}

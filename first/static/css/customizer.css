@@ -1,0 +1,271 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F7F3F0;
+    color: #2A0800;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.coffee-customizer {
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: 1fr 420px;
+
+    align-items: center;
+
+    gap: 60px;
+
+    max-width: 1250px;
+    margin: auto;
+
+    padding: 60px;
+}
+
+
+/* =========================
+   PREVIEW
+========================= */
+
+.coffee-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 650px;
+}
+
+
+/* =========================
+   CUP
+========================= */
+
+.cup {
+    position: relative;
+
+    width: 500px;
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/*
+    تمام لایه‌ها باید دقیقاً
+    روی یک نقطه قرار بگیرند.
+*/
+
+.coffee-layer {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   MILK
+========================= */
+
+.milk-layer {
+    opacity: 0;
+    transform: scaleY(0);
+
+    transform-origin: bottom center;
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.8s cubic-bezier(.22, .61, .36, 1);
+
+    z-index: 3;
+}
+
+
+/* =========================
+   MILK POUR
+========================= */
+
+.milk-pour {
+    position: absolute;
+
+    z-index: 5;
+
+    top: -160px;
+    left: 50%;
+
+    width: 18px;
+    height: 0;
+
+    transform: translateX(-50%);
+
+    background: #fff;
+
+    border-radius: 999px;
+
+    opacity: 0;
+}
+
+
+/* animation */
+
+.milk-pour.active {
+    animation: milkPour 1.1s ease-out forwards;
+}
+
+
+@keyframes milkPour {
+
+    0% {
+        height: 0;
+        opacity: 0;
+    }
+
+    15% {
+        height: 80px;
+        opacity: 1;
+    }
+
+    75% {
+        height: 230px;
+        opacity: 1;
+    }
+
+    100% {
+        height: 0;
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   CONTROLS
+========================= */
+
+.coffee-controls {
+    background: #FFFFFF;
+
+    border-radius: 28px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 20px 60px rgba(42, 8, 0, 0.08);
+}
+
+
+.coffee-controls h1 {
+    font-size: 34px;
+
+    margin-bottom: 12px;
+}
+
+
+.subtitle {
+    color: #775144;
+
+    line-height: 1.8;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   INGREDIENT
+========================= */
+
+.ingredient-section {
+    border-top: 1px solid #EFE3DD;
+
+    padding-top: 25px;
+}
+
+
+.ingredient-section h2 {
+    font-size: 20px;
+
+    margin-bottom: 15px;
+}
+
+
+.ingredient-btn {
+    width: 100%;
+
+    border: none;
+
+    background: #775144;
+    color: white;
+
+    padding: 16px 20px;
+
+    border-radius: 15px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.ingredient-btn:hover {
+    background: #2A0800;
+
+    transform: translateY(-2px);
+}
+
+
+.ingredient-btn span {
+    font-size: 20px;
+
+    margin-left: 8px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 900px) {
+
+    .coffee-customizer {
+        grid-template-columns: 1fr;
+
+        padding: 25px;
+
+        gap: 20px;
+    }
+
+
+    .coffee-preview {
+        min-height: auto;
+    }
+
+
+    .cup {
+        width: min(90vw, 500px);
+    }
+
+
+    .coffee-controls {
+        width: 100%;
+    }
+}

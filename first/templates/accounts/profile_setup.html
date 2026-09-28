@@ -1,0 +1,623 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+تکمیل اطلاعات متخصص | MyFit
+{% endblock %}
+
+{% block extra_css %}
+<!-- <link rel="stylesheet" href="{% static 'css/profile_setup.css' %}"> -->
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+{% endblock %}
+{% block content %}
+
+<div class="profile-setup-page">
+
+    <div class="profile-setup-card">
+
+        <div class="profile-setup-header">
+            <div class="profile-setup-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <h1>تکمیل اطلاعات متخصص</h1>
+
+            <p>
+                اطلاعات حرفه‌ای و مدارک خود را وارد کنید تا درخواست شما
+                برای بررسی ادمین ارسال شود.
+            </p>
+        </div>
+
+
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            <!-- ========================= -->
+            <!-- اطلاعات حرفه‌ای متخصص -->
+            <!-- ========================= -->
+
+            <div class="setup-section">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <div>
+                        <h2>اطلاعات حرفه‌ای</h2>
+                        <span>اطلاعات مربوط به فعالیت تخصصی شما</span>
+                    </div>
+                </div>
+
+
+                {% if profile_form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ profile_form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+
+                {% for field in profile_form %}
+
+                    <div class="form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small class="help-text">
+                                {{ field.help_text }}
+                            </small>
+                        {% endif %}
+
+                        {% if field.errors %}
+                            <div class="field-errors">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- احراز هویت -->
+            <!-- ========================= -->
+
+            <div class="setup-section verification-section">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+                        <h2>احراز صلاحیت متخصص</h2>
+
+                        <span>
+                            مدارک شما فقط برای بررسی و تأیید توسط ادمین استفاده می‌شود.
+                        </span>
+                    </div>
+                </div>
+
+
+                {% if verification_form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ verification_form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+
+                {% for field in verification_form %}
+
+                    <div class="form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small class="help-text">
+                                {{ field.help_text }}
+                            </small>
+                        {% endif %}
+
+                        {% if field.errors %}
+                            <div class="field-errors">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <div class="verification-notice">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <p>
+                        پس از ارسال مدارک، درخواست شما در وضعیت
+                        <strong>در انتظار بررسی</strong>
+                        قرار می‌گیرد.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- دکمه ارسال -->
+            <!-- ========================= -->
+
+            <button type="submit" class="submit-profile-btn">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                ارسال برای بررسی
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<style>
+
+.profile-setup-page {
+    width: 100%;
+    min-height: calc(100vh - 100px);
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    direction: rtl;
+}
+
+
+.profile-setup-card {
+    width: 100%;
+    max-width: 760px;
+    background: var(--surface, #ffffff);
+    border: 1px solid rgba(123, 174, 63, .14);
+    border-radius: 28px;
+    padding: 35px;
+    box-shadow: 0 15px 45px rgba(23, 33, 29, .08);
+}
+
+
+.profile-setup-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+
+.profile-setup-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 22px;
+
+    background: var(--accent-light, #DCECCB);
+    color: var(--accent-dark, #557C2E);
+
+    font-size: 28px;
+}
+
+
+.profile-setup-header h1 {
+    margin: 0 0 10px;
+
+    color: var(--text, #17211D);
+
+    font-size: 28px;
+    font-weight: 800;
+}
+
+
+.profile-setup-header p {
+    margin: 0 auto;
+
+    max-width: 560px;
+
+    color: var(--muted-text, #707873);
+
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+
+.setup-section {
+    margin-bottom: 30px;
+    padding: 25px;
+
+    background: rgba(123, 174, 63, .035);
+
+    border: 1px solid rgba(123, 174, 63, .12);
+
+    border-radius: 22px;
+}
+
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 25px;
+}
+
+
+.section-title > i {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 15px;
+
+    background: var(--accent-light, #DCECCB);
+    color: var(--accent-dark, #557C2E);
+
+    font-size: 20px;
+}
+
+
+.section-title h2 {
+    margin: 0 0 4px;
+
+    color: var(--text, #17211D);
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+
+.section-title span {
+    color: var(--muted-text, #707873);
+
+    font-size: 12px;
+}
+
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--text, #17211D);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    border: 1px solid rgba(23, 33, 29, .12);
+
+    border-radius: 13px;
+
+    background: var(--surface, #ffffff);
+
+    color: var(--text, #17211D);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--accent, #7BAE3F);
+
+    box-shadow:
+        0 0 0 3px rgba(123, 174, 63, .12);
+}
+
+
+.form-group input[type="file"] {
+    padding: 10px;
+
+    cursor: pointer;
+}
+
+
+.help-text {
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--muted-text, #707873);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+.field-errors,
+.form-errors {
+    margin-top: 7px;
+
+    color: #c0392b;
+
+    font-size: 12px;
+}
+
+
+.field-errors ul,
+.form-errors ul {
+    margin: 0;
+    padding-right: 18px;
+}
+
+
+.verification-section {
+    background: rgba(123, 174, 63, .045);
+}
+
+
+.verification-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 22px;
+    padding: 14px 16px;
+
+    border-radius: 14px;
+
+    background: rgba(123, 174, 63, .10);
+
+    color: var(--text, #17211D);
+}
+
+
+.verification-notice i {
+    margin-top: 3px;
+
+    color: var(--accent, #7BAE3F);
+
+    font-size: 16px;
+}
+
+
+.verification-notice p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+.verification-notice strong {
+    color: var(--accent-dark, #557C2E);
+}
+
+
+.submit-profile-btn {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: var(--accent, #7BAE3F);
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+
+.submit-profile-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(123, 174, 63, .25);
+}
+
+
+.submit-profile-btn:active {
+    transform: translateY(0);
+}
+
+
+/* ========================= */
+/* Dark Theme */
+/* ========================= */
+
+[data-theme="dark"] .profile-setup-card {
+    background: #18201C;
+
+    border-color: rgba(155, 203, 85, .12);
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .25);
+}
+
+
+[data-theme="dark"] .setup-section {
+    background: rgba(155, 203, 85, .025);
+
+    border-color: rgba(155, 203, 85, .10);
+}
+
+
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group textarea,
+[data-theme="dark"] .form-group select {
+    background: #101412;
+
+    border-color: rgba(255, 255, 255, .08);
+
+    color: #F2F5F1;
+}
+
+
+[data-theme="dark"] .verification-notice {
+    background: rgba(155, 203, 85, .08);
+}
+
+
+/* ========================= */
+/* Mobile */
+/* ========================= */
+
+@media (max-width: 700px) {
+
+    .profile-setup-page {
+        padding: 25px 14px 40px;
+    }
+
+
+    .profile-setup-card {
+        padding: 22px 16px;
+
+        border-radius: 22px;
+    }
+
+
+    .profile-setup-header {
+        margin-bottom: 25px;
+    }
+
+
+    .profile-setup-header h1 {
+        font-size: 22px;
+    }
+
+
+    .profile-setup-header p {
+        font-size: 12px;
+    }
+
+
+    .setup-section {
+        padding: 18px 15px;
+
+        border-radius: 18px;
+    }
+
+
+    .section-title {
+        gap: 10px;
+
+        margin-bottom: 20px;
+    }
+
+
+    .section-title > i {
+        width: 42px;
+        height: 42px;
+
+        border-radius: 13px;
+
+        font-size: 17px;
+    }
+
+
+    .section-title h2 {
+        font-size: 16px;
+    }
+
+
+    .section-title span {
+        font-size: 10px;
+    }
+
+
+    .form-group {
+        margin-bottom: 17px;
+    }
+
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        padding: 12px;
+
+        font-size: 12px;
+    }
+
+
+    .submit-profile-btn {
+        padding: 14px;
+
+        font-size: 13px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

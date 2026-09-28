@@ -1,0 +1,915 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+درخواست‌های همکاری | پنل مدیریت MyFit
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link
+    rel="stylesheet"
+    href="{% static 'css/dashboard.css' %}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="admin-page">
+
+    <div class="container">
+
+
+        <!-- ================= HEADER ================= -->
+
+        <div class="admin-page-header">
+
+            <div>
+
+                <div class="admin-breadcrumb">
+
+                    پنل مدیریت
+
+                    <span>/</span>
+
+                    درخواست‌های همکاری
+
+                </div>
+
+
+                <h1 class="admin-page-title">
+                    درخواست‌های همکاری
+                </h1>
+
+
+                <p class="admin-page-description">
+
+                    درخواست‌های ارتباط ورزشکارها با متخصص‌ها را بررسی و مدیریت کن.
+
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'first:admin_dashboard' %}"
+                class="admin-back-btn"
+            >
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+                بازگشت به داشبورد
+
+            </a>
+
+        </div>
+
+
+        <!-- ================= STATS ================= -->
+
+        <div class="admin-mini-stats admin-request-stats">
+
+
+            <div class="admin-mini-stat">
+
+                <div class="admin-mini-stat-icon">
+
+                    <i class="fa-solid fa-handshake"></i>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        {{ total_requests }}
+                    </strong>
+
+                    <span>
+                        کل درخواست‌ها
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="admin-mini-stat">
+
+                <div class="admin-mini-stat-icon request-pending">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        {{ pending_requests }}
+                    </strong>
+
+                    <span>
+                        در انتظار
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="admin-mini-stat">
+
+                <div class="admin-mini-stat-icon request-approved">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        {{ accepted_requests }}
+                    </strong>
+
+                    <span>
+                        پذیرفته‌شده
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="admin-mini-stat">
+
+                <div class="admin-mini-stat-icon request-rejected">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        {{ rejected_requests }}
+                    </strong>
+
+                    <span>
+                        ردشده
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= FILTER ================= -->
+
+        <div class="admin-filter-panel">
+
+
+            <form method="get">
+
+                <div class="admin-request-filter-grid">
+
+
+                    <div class="admin-search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            name="q"
+                            value="{{ query }}"
+                            placeholder="جستجوی ورزشکار یا متخصص..."
+                        >
+
+                    </div>
+
+
+                    <select
+                        name="status"
+                        class="admin-select"
+                    >
+
+                        <option value="">
+                            همه وضعیت‌ها
+                        </option>
+
+
+                        <option
+                            value="pending"
+                            {% if active_status == 'pending' %}
+                                selected
+                            {% endif %}
+                        >
+                            در انتظار
+                        </option>
+
+
+                        <option
+                            value="accepted"
+                            {% if active_status == 'accepted' %}
+                                selected
+                            {% endif %}
+                        >
+                            پذیرفته‌شده
+                        </option>
+
+
+                        <option
+                            value="rejected"
+                            {% if active_status == 'rejected' %}
+                                selected
+                            {% endif %}
+                        >
+                            ردشده
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        type="submit"
+                        class="admin-filter-btn"
+                    >
+
+                        <i class="fa-solid fa-filter"></i>
+
+                        اعمال فیلتر
+
+                    </button>
+
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- ================= RESULTS HEAD ================= -->
+
+        <div class="admin-results-head admin-request-results-head">
+
+            <div>
+
+                <span>
+                    لیست درخواست‌ها
+                </span>
+
+                <small>
+                    {{ coaching_requests|length }} مورد
+                </small>
+
+            </div>
+
+
+            {% if active_status or query %}
+
+                <a
+                    href="{% url 'first:admin_coaching_requests' %}"
+                    class="admin-clear-filter"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    حذف فیلترها
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- ================= DESKTOP TABLE ================= -->
+
+        <div class="admin-table-wrap admin-request-table-wrap">
+
+            <table class="admin-table admin-request-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ورزشکار
+                        </th>
+
+                        <th>
+                            متخصص
+                        </th>
+
+                        <th>
+                            تاریخ درخواست
+                        </th>
+
+                        <th>
+                            وضعیت
+                        </th>
+
+                        <th>
+                            عملیات
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for item in coaching_requests %}
+
+                    <tr>
+
+
+                        <!-- ATHLETE -->
+
+                        <td>
+
+                            <div class="admin-request-person">
+
+                                <div class="admin-person-avatar athlete-avatar">
+
+                                    <i class="fa-solid fa-person-running"></i>
+
+                                </div>
+
+
+                                <div class="admin-person-info">
+
+                                    <strong>
+
+                                        {{ item.athlete.get_full_name|default:item.athlete.username }}
+
+                                    </strong>
+
+                                    <span>
+
+                                        @{{ item.athlete.username }}
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+
+                        <!-- EXPERT -->
+
+                        <td>
+
+                            <div class="admin-request-person">
+
+                                <div class="admin-person-avatar expert-avatar">
+
+                                    {% if item.expert.expert_profile.profile_image %}
+
+                                        <img
+                                            src="{{ item.expert.expert_profile.profile_image.url }}"
+                                            alt="{{ item.expert.get_full_name }}"
+                                        >
+
+                                    {% else %}
+
+                                        <i class="fa-solid fa-user-tie"></i>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div class="admin-person-info">
+
+                                    <strong>
+
+                                        {{ item.expert.get_full_name|default:item.expert.username }}
+
+                                    </strong>
+
+                                    <span>
+
+                                        @{{ item.expert.username }}
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+
+                        <!-- DATE -->
+
+                        <td>
+
+                            <div class="admin-request-date">
+
+                                <strong>
+
+                                    {{ item.created_at|date:"Y/m/d" }}
+
+                                </strong>
+
+                                <span>
+
+                                    {{ item.created_at|date:"H:i" }}
+
+                                </span>
+
+                            </div>
+
+                        </td>
+
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            {% if item.status == 'pending' %}
+
+                                <span class="admin-status pending">
+
+                                    <i class="fa-solid fa-clock"></i>
+
+                                    در انتظار
+
+                                </span>
+
+
+                            {% elif item.status == 'accepted' %}
+
+                                <span class="admin-status approved">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    پذیرفته‌شده
+
+                                </span>
+
+
+                            {% elif item.status == 'rejected' %}
+
+                                <span class="admin-status rejected">
+
+                                    <i class="fa-solid fa-xmark"></i>
+
+                                    ردشده
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="admin-request-actions">
+
+
+                                {% if item.status != 'accepted' %}
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'first:admin_coaching_request_action' item.id %}"
+                                    >
+
+                                        {% csrf_token %}
+
+                                        <input
+                                            type="hidden"
+                                            name="action"
+                                            value="accept"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="admin-request-action approve"
+                                            title="پذیرش درخواست"
+                                        >
+
+                                            <i class="fa-solid fa-check"></i>
+
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+
+
+                                {% if item.status != 'rejected' %}
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'first:admin_coaching_request_action' item.id %}"
+                                    >
+
+                                        {% csrf_token %}
+
+                                        <input
+                                            type="hidden"
+                                            name="action"
+                                            value="reject"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="admin-request-action reject"
+                                            title="رد درخواست"
+                                        >
+
+                                            <i class="fa-solid fa-xmark"></i>
+
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+
+
+                                {% if item.status != 'pending' %}
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'first:admin_coaching_request_action' item.id %}"
+                                    >
+
+                                        {% csrf_token %}
+
+                                        <input
+                                            type="hidden"
+                                            name="action"
+                                            value="pending"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="admin-request-action neutral"
+                                            title="بازگرداندن به انتظار"
+                                        >
+
+                                            <i class="fa-solid fa-rotate-left"></i>
+
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+
+                            </div>
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="admin-empty-row"
+                        >
+
+                            <div>
+
+                                <i class="fa-solid fa-handshake-slash"></i>
+
+                                <strong>
+                                    درخواست همکاری پیدا نشد
+                                </strong>
+
+                                <span>
+                                    عبارت جستجو یا فیلترها را تغییر بده.
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+
+        <!-- ================= MOBILE CARDS ================= -->
+
+        <div class="admin-mobile-list admin-request-mobile-list">
+
+
+            {% for item in coaching_requests %}
+
+            <article class="admin-request-card">
+
+
+                <div class="admin-request-card-header">
+
+
+                    <div class="admin-request-number">
+
+                        #{{ item.id }}
+
+                    </div>
+
+
+                    {% if item.status == 'pending' %}
+
+                        <span class="admin-status pending">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            در انتظار
+
+                        </span>
+
+
+                    {% elif item.status == 'accepted' %}
+
+                        <span class="admin-status approved">
+
+                            <i class="fa-solid fa-check"></i>
+
+                            پذیرفته‌شده
+
+                        </span>
+
+
+                    {% elif item.status == 'rejected' %}
+
+                        <span class="admin-status rejected">
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                            ردشده
+
+                        </span>
+
+                    {% endif %}
+
+
+                </div>
+
+
+
+                <div class="admin-request-mobile-person">
+
+
+                    <div class="admin-request-side">
+
+                        <div class="admin-person-avatar athlete-avatar">
+
+                            <i class="fa-solid fa-person-running"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                ورزشکار
+                            </span>
+
+                            <strong>
+
+                                {{ item.athlete.get_full_name|default:item.athlete.username }}
+
+                            </strong>
+
+                            <small>
+
+                                @{{ item.athlete.username }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="admin-request-arrow">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                    </div>
+
+
+
+                    <div class="admin-request-side">
+
+                        <div class="admin-person-avatar expert-avatar">
+
+                            {% if item.expert.expert_profile.profile_image %}
+
+                                <img
+                                    src="{{ item.expert.expert_profile.profile_image.url }}"
+                                    alt="{{ item.expert.get_full_name }}"
+                                >
+
+                            {% else %}
+
+                                <i class="fa-solid fa-user-tie"></i>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                متخصص
+                            </span>
+
+                            <strong>
+
+                                {{ item.expert.get_full_name|default:item.expert.username }}
+
+                            </strong>
+
+                            <small>
+
+                                @{{ item.expert.username }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="admin-request-card-footer">
+
+
+                    <div class="admin-request-date">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <span>
+
+                            {{ item.created_at|date:"Y/m/d - H:i" }}
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="admin-request-actions">
+
+
+                        {% if item.status != 'accepted' %}
+
+                        <form
+                            method="post"
+                            action="{% url 'first:admin_coaching_request_action' item.id %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <input
+                                type="hidden"
+                                name="action"
+                                value="accept"
+                            >
+
+                            <button
+                                type="submit"
+                                class="admin-request-action approve"
+                            >
+
+                                <i class="fa-solid fa-check"></i>
+
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+
+
+                        {% if item.status != 'rejected' %}
+
+                        <form
+                            method="post"
+                            action="{% url 'first:admin_coaching_request_action' item.id %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <input
+                                type="hidden"
+                                name="action"
+                                value="reject"
+                            >
+
+                            <button
+                                type="submit"
+                                class="admin-request-action reject"
+                            >
+
+                                <i class="fa-solid fa-xmark"></i>
+
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+
+
+                        {% if item.status != 'pending' %}
+
+                        <form
+                            method="post"
+                            action="{% url 'first:admin_coaching_request_action' item.id %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <input
+                                type="hidden"
+                                name="action"
+                                value="pending"
+                            >
+
+                            <button
+                                type="submit"
+                                class="admin-request-action neutral"
+                            >
+
+                                <i class="fa-solid fa-rotate-left"></i>
+
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+
+                    </div>
+
+                </div>
+
+
+            </article>
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block footer %}
+{% endblock %}

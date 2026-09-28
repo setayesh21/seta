@@ -1,0 +1,426 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    مدیران | پنل مدیریت MyFit
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-list-page">
+
+    <div class="admin-list-container">
+
+
+        <div class="admin-list-header">
+
+            <div>
+
+                <span>MYFIT ADMIN</span>
+
+                <h1>
+                    مدیران سیستم
+                </h1>
+
+                <p>
+                    مدیریت مدیران و سطح دسترسی آن‌ها
+                </p>
+
+            </div>
+
+        </div>
+
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="admin-message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- ================= ADD ADMIN ================= -->
+
+        <section class="admin-table-panel admin-add-admin">
+
+            <div class="admin-subsection-title">
+
+                <div>
+
+                    <span>
+                        دسترسی مدیریت
+                    </span>
+
+                    <h2>
+                        افزودن مدیر جدید
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <form
+                method="post"
+                class="admin-add-admin-form"
+            >
+
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="action"
+                    value="add_admin"
+                >
+
+
+                <div class="admin-form-field">
+
+                    <label>
+                        کاربر
+                    </label>
+
+                    <select
+                        name="user_id"
+                        required
+                    >
+
+                        <option value="">
+                            انتخاب کاربر
+                        </option>
+
+                        {% for user_obj in available_users %}
+
+                            <option value="{{ user_obj.id }}">
+
+                                {{ user_obj.get_full_name|default:user_obj.username }}
+
+                                —
+                                {{ user_obj.email|default:"بدون ایمیل" }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="admin-form-field">
+
+                    <label>
+                        نقش مدیر
+                    </label>
+
+                    <select
+                        name="admin_role"
+                        required
+                    >
+
+                        {% for value, label in admin_roles %}
+
+                            <option value="{{ value }}">
+                                {{ label }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="admin-primary-btn"
+                >
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    افزودن مدیر
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= ADMINS LIST ================= -->
+
+        <section class="admin-table-panel">
+
+            <div class="admin-subsection-title">
+
+                <div>
+
+                    <span>
+                        دسترسی‌ها
+                    </span>
+
+                    <h2>
+                        لیست مدیران
+                    </h2>
+
+                </div>
+
+                <div class="admin-list-count">
+                    {{ admins|length }} مدیر
+                </div>
+
+            </div>
+
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                مدیر
+                            </th>
+
+                            <th>
+                                نقش
+                            </th>
+
+                            <th>
+                                وضعیت
+                            </th>
+
+                            <th>
+                                مدیریت نقش
+                            </th>
+
+                            <th>
+                                عملیات
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for admin in admins %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="admin-user-cell">
+
+                                        <div class="admin-table-avatar">
+
+                                            <i class="fa-solid fa-user-shield"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+
+                                                {{ admin.get_full_name|default:admin.username }}
+
+                                            </strong>
+
+                                            <span>
+                                                @{{ admin.username }}
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if admin.is_superuser %}
+
+                                        <span class="admin-role-badge senior">
+                                            سوپر ادمین
+                                        </span>
+
+                                    {% elif admin.admin_profile %}
+
+                                        <span class="admin-role-badge senior">
+                                            {{ admin.admin_profile.get_role_display }}
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="admin-role-badge">
+                                            مدیر
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if admin.is_staff %}
+
+                                        <span class="admin-status-badge active">
+                                            فعال
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="admin-status-badge inactive">
+                                            غیرفعال
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if not admin.is_superuser %}
+
+                                        <form
+                                            method="post"
+                                            class="admin-role-form"
+                                        >
+
+                                            {% csrf_token %}
+
+                                            <input
+                                                type="hidden"
+                                                name="action"
+                                                value="change_role"
+                                            >
+
+                                            <input
+                                                type="hidden"
+                                                name="user_id"
+                                                value="{{ admin.id }}"
+                                            >
+
+
+                                            <select
+                                                name="admin_role"
+                                            >
+
+                                                {% for value, label in admin_roles %}
+
+                                                    <option
+                                                        value="{{ value }}"
+                                                        {% if admin.admin_profile and admin.admin_profile.role == value %}
+                                                            selected
+                                                        {% endif %}
+                                                    >
+                                                        {{ label }}
+                                                    </option>
+
+                                                {% endfor %}
+
+                                            </select>
+
+
+                                            <button
+                                                type="submit"
+                                                class="admin-table-action success"
+                                            >
+                                                ذخیره
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <span class="admin-protected">
+                                            دسترسی کامل سیستم
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if not admin.is_superuser and admin != request.user %}
+
+                                        <form
+                                            method="post"
+                                            action="{% url 'first:toggle_admin' admin.id %}"
+                                        >
+
+                                            {% csrf_token %}
+
+                                            <button
+                                                type="submit"
+                                                class="admin-table-action danger"
+                                            >
+
+                                                <i class="fa-solid fa-user-minus"></i>
+
+                                                حذف دسترسی
+
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <span class="admin-protected">
+                                            محافظت‌شده
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td
+                                    colspan="5"
+                                    class="admin-table-empty"
+                                >
+                                    هنوز مدیری ثبت نشده است.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block footer %}
+{% endblock %}
