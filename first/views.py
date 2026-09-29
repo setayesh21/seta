@@ -1830,7 +1830,7 @@ CUSTOMIZER_DEFAULTS = {
     'primaryColor': '#7BAE3F',
     'headerBg': '#ffffff',
     'themeMode': 'light',
-    'borderRadius': '10px',
+    'borderRadius': '12px',
     'fontFamily': '',
     'baseFontSize': 16,
     'pagePath': '/',
