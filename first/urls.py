@@ -15,6 +15,7 @@ urlpatterns = [
     path('forgot-password/', views.forgot_password_view, name='forgot_password'),
     path('reset-password/', views.reset_password_view, name='reset_password'),
     path('profile/edit/', views.profile_edit_view, name='profile_edit'),
+    path('experts/all/', views.experts_all_view, name='experts_all'),
 
     # داشبوردها و متخصصان
     path('dashboard/', views.athlete_dashboard_view, name='athlete_dashboard'),

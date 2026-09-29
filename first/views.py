@@ -976,6 +976,32 @@ def experts_page_view(request):
     }
     return render(request, 'experts_page.html', context)
 
+def experts_all_view(request):
+    query = request.GET.get('q', '').strip()
+    expert_type = request.GET.get('type', '')
+
+    experts = ExpertProfile.objects.select_related('user').all()
+
+    if query:
+        experts = experts.filter(
+            Q(user__first_name__icontains=query) |
+            Q(user__username__icontains=query) |
+            Q(bio__icontains=query)
+        )
+
+    if expert_type:
+        experts = experts.filter(expert_type=expert_type)
+
+    experts = experts.order_by('-rating', '-created_at')
+
+    return render(request, 'experts_all.html', {
+        'experts': experts,
+        'total_count': experts.count(),
+        'expert_types': ExpertProfile.EXPERT_TYPES,
+        'query': query,
+        'active_type': expert_type,
+    })
+
 
 def expert_detail_view(request, expert_id):
     expert = get_object_or_404(
