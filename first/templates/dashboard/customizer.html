@@ -95,7 +95,8 @@
         iframe.desktop { width: 100%; height: 100%; }
     </style>
 </head>
-<body>
+<body data-settings-url="{% url 'first:customizer_settings' %}">
+    <form id="customizerCsrfForm" style="display:none">{% csrf_token %}</form>
 
     <!-- نوار ابزار بالا -->
     <header class="top-navbar">
@@ -106,8 +107,8 @@
         </div>
 
         <div class="action-btns">
-            <button class="btn btn-reset" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> لغو تغییرات</button>
-            <button class="btn btn-save" id="saveBtn"><i class="fa-solid fa-floppy-disk"></i> ذخیره و اعمال نهایی</button>
+            <button type="button" class="btn btn-reset js-customizer-reset"><i class="fa-solid fa-rotate-left"></i> بازنشانی</button>
+            <button type="button" class="btn btn-save js-customizer-save"><i class="fa-solid fa-floppy-disk"></i> ذخیره و اعمال نهایی</button>
             <a href="{% url 'first:admin_dashboard' %}" class="btn btn-exit"><i class="fa-solid fa-right-from-bracket"></i> خروج</a>
         </div>
     </header>
@@ -235,10 +236,10 @@
 
         <!-- ۶. دکمه‌های عملیاتی (ذخیره و لغو تغییرات) -->
         <div class="panel-section action-buttons" style="display: flex; gap: 8px; margin-top: 15px;">
-            <button type="button" id="saveBtn" class="btn btn-primary" style="flex: 1; background: #3699ff; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer;">
+            <button type="button" class="btn btn-primary js-customizer-save" style="flex: 1; background: #3699ff; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer;">
                 <i class="fa-solid fa-floppy-disk"></i> ذخیره تغییرات
             </button>
-            <button type="button" id="resetBtn" class="btn btn-danger" style="flex: 1; background: #f64e60; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer;">
+            <button type="button" class="btn btn-danger js-customizer-reset" style="flex: 1; background: #f64e60; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer;">
                 <i class="fa-solid fa-rotate-left"></i> لغو تغییرات
             </button>
         </div>

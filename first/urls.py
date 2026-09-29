@@ -46,6 +46,7 @@ urlpatterns = [
     path('admin/management/', views.admin_management_view, name='admin_management'),
     path('admin/management/<int:user_id>/toggle/', views.toggle_admin_view, name='toggle_admin'),
     path('customizer/', views.customizer_view, name='customizer'),
+    path('customizer/settings/', views.customizer_settings_view, name='customizer_settings'),
     path('dashboard/admin/users/',views.admin_users_view,name='admin_users'),
     path('dashboard/admin/users/<int:user_id>/toggle/',views.toggle_user_active_view, name='toggle_user_active'),
     path('dashboard/admin/admins/', views.admin_management_view,name='admin_management'),
