@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', function () {
         while (node && node.nodeType === 1 && node !== doc.body) {
             if (node.id) {
                 parts.unshift('#' + CSS.escape(node.id));
-                break;
+                return parts.join(' > ');
             }
 
             var part = node.tagName.toLowerCase();
@@ -198,6 +198,12 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             parts.unshift(part);
+
+            if (parent && parent.id) {
+                parts.unshift('#' + CSS.escape(parent.id));
+                return parts.join(' > ');
+            }
+
             node = parent;
         }
 
@@ -635,7 +641,7 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .then(function (settings) {
                 currentSettings = settings;
-                iframe.contentWindow.location.reload();
+                window.location.reload();
             })
             .catch(function (error) {
                 window.alert(error.message || 'خطا در بازنشانی تنظیمات');
