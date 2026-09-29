@@ -1307,3 +1307,26 @@ class Article(models.Model):
     def __str__(self):
         return self.title
 
+
+
+# =========================================================
+# SITE CUSTOMIZATION
+# =========================================================
+
+class SiteCustomization(models.Model):
+    """Singleton JSON-backed configuration for the visual site customizer."""
+
+    key = models.CharField(
+        max_length=32,
+        primary_key=True,
+        default='global',
+        editable=False,
+    )
+    data = models.JSONField(
+        default=dict,
+        blank=True,
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return 'Site customization'

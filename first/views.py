@@ -7,6 +7,9 @@ from django.conf import settings as dj_settings
 from django.utils import timezone
 from django.db.models import Q
 from django.views.decorators.clickjacking import xframe_options_sameorigin
+from django.http import JsonResponse
+import json
+import re
 
 
 from .forms import (
@@ -27,7 +30,8 @@ from .models import (
     ProgressEntry,
     CoachingRequest,
     AdminProfile,
-    Article
+    Article,
+    SiteCustomization,
 )
 from .smart_engine.workout_generator import WorkoutGenerator
 from django.db.models import Q, Count
@@ -1818,6 +1822,137 @@ def toggle_admin_view(
 def customizer_view(request):
     """صفحه کاستومایزر زنده (ویژه ادمین‌ها)"""
     return render(request, 'dashboard/customizer.html')
+
+
+CUSTOMIZER_DEFAULTS = {
+    'enabled': False,
+    'preset': 'custom',
+    'primaryColor': '#7BAE3F',
+    'headerBg': '#ffffff',
+    'themeMode': 'light',
+    'borderRadius': '12px',
+    'fontFamily': '',
+    'baseFontSize': 16,
+    'pagePath': '/',
+    'elements': [],
+}
+
+
+def _clean_customizer_color(value, fallback):
+    value = str(value or '').strip()
+    if re.fullmatch(r'#[0-9a-fA-F]{6}', value):
+        return value.lower()
+    return fallback
+
+
+def _clean_customizer_number(value, fallback=0, minimum=-5000, maximum=5000):
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return fallback
+    return max(minimum, min(maximum, number))
+
+
+def _clean_customizer_payload(payload):
+    cleaned = dict(CUSTOMIZER_DEFAULTS)
+    cleaned['enabled'] = True
+    cleaned['preset'] = str(payload.get('preset', 'custom'))[:50]
+    cleaned['primaryColor'] = _clean_customizer_color(
+        payload.get('primaryColor'),
+        CUSTOMIZER_DEFAULTS['primaryColor'],
+    )
+    cleaned['headerBg'] = _clean_customizer_color(
+        payload.get('headerBg'),
+        CUSTOMIZER_DEFAULTS['headerBg'],
+    )
+    cleaned['themeMode'] = (
+        payload.get('themeMode')
+        if payload.get('themeMode') in {'light', 'dark'}
+        else CUSTOMIZER_DEFAULTS['themeMode']
+    )
+    cleaned['borderRadius'] = (
+        payload.get('borderRadius')
+        if payload.get('borderRadius') in {'0px', '4px', '6px', '8px', '10px', '12px', '30px'}
+        else CUSTOMIZER_DEFAULTS['borderRadius']
+    )
+    cleaned['fontFamily'] = str(payload.get('fontFamily', ''))[:120]
+    cleaned['baseFontSize'] = int(
+        _clean_customizer_number(
+            payload.get('baseFontSize'),
+            CUSTOMIZER_DEFAULTS['baseFontSize'],
+            12,
+            22,
+        )
+    )
+    cleaned['pagePath'] = str(payload.get('pagePath', '/'))[:200] or '/'
+
+    elements = []
+    for item in payload.get('elements', [])[:500]:
+        if not isinstance(item, dict):
+            continue
+
+        selector = str(item.get('selector', '')).strip()[:500]
+        if not selector:
+            continue
+
+        element = {
+            'selector': selector,
+            'x': _clean_customizer_number(item.get('x'), 0),
+            'y': _clean_customizer_number(item.get('y'), 0),
+        }
+
+        if item.get('textChanged'):
+            element['textChanged'] = True
+            element['text'] = str(item.get('text', ''))[:5000]
+
+        if item.get('textColor'):
+            element['textColor'] = _clean_customizer_color(
+                item.get('textColor'),
+                '#000000',
+            )
+
+        if item.get('backgroundColor'):
+            element['backgroundColor'] = _clean_customizer_color(
+                item.get('backgroundColor'),
+                '#ffffff',
+            )
+
+        elements.append(element)
+
+    cleaned['elements'] = elements
+    return cleaned
+
+
+def customizer_settings_view(request):
+    """Public read / staff-only write endpoint for visual customizer settings."""
+    if request.method == 'GET':
+        customization = SiteCustomization.objects.filter(pk='global').first()
+        data = dict(CUSTOMIZER_DEFAULTS)
+        if customization:
+            data.update(customization.data or {})
+        return JsonResponse(data)
+
+    if request.method != 'POST':
+        return JsonResponse({'detail': 'Method not allowed.'}, status=405)
+
+    if not request.user.is_authenticated or not request.user.is_staff:
+        return JsonResponse({'detail': 'Forbidden.'}, status=403)
+
+    try:
+        payload = json.loads(request.body or '{}')
+    except json.JSONDecodeError:
+        return JsonResponse({'detail': 'Invalid JSON.'}, status=400)
+
+    if payload.get('reset') is True:
+        SiteCustomization.objects.filter(pk='global').delete()
+        return JsonResponse(dict(CUSTOMIZER_DEFAULTS))
+
+    cleaned = _clean_customizer_payload(payload)
+    SiteCustomization.objects.update_or_create(
+        pk='global',
+        defaults={'data': cleaned},
+    )
+    return JsonResponse(cleaned)
 
 @user_passes_test(
     is_staff_user,

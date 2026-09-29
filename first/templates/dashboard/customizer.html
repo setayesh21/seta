@@ -95,7 +95,8 @@
         iframe.desktop { width: 100%; height: 100%; }
     </style>
 </head>
-<body>
+<body data-settings-url="{% url 'first:customizer_settings' %}">
+    <form id="customizerCsrfForm" style="display:none">{% csrf_token %}</form>
 
     <!-- نوار ابزار بالا -->
     <header class="top-navbar">
@@ -106,8 +107,8 @@
         </div>
 
         <div class="action-btns">
-            <button class="btn btn-reset" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> لغو تغییرات</button>
-            <button class="btn btn-save" id="saveBtn"><i class="fa-solid fa-floppy-disk"></i> ذخیره و اعمال نهایی</button>
+            <button type="button" class="btn btn-reset js-customizer-reset"><i class="fa-solid fa-rotate-left"></i> بازنشانی</button>
+            <button type="button" class="btn btn-save js-customizer-save"><i class="fa-solid fa-floppy-disk"></i> ذخیره و اعمال نهایی</button>
             <a href="{% url 'first:admin_dashboard' %}" class="btn btn-exit"><i class="fa-solid fa-right-from-bracket"></i> خروج</a>
         </div>
     </header>
@@ -120,8 +121,8 @@
             <div class="form-group">
                 <label for="presetThemeSelect">پوسته آماده:</label>
                 <select id="presetThemeSelect">
-                    <option value="custom">-- سفارشی (دستی) --</option>
-                    <option value="default" selected>آبی مدرن (پیش‌فرض)</option>
+                    <option value="custom" selected>-- سفارشی (دستی) --</option>
+                    <option value="default">آبی مدرن</option>
                     <option value="emerald">زمردی تاریک (Emerald Dark)</option>
                     <option value="sunset">غروب گرم (Warm Sunset)</option>
                     <option value="minimal-light">مینیمال روشن (Minimal Light)</option>
@@ -136,22 +137,22 @@
             <div class="form-group">
                 <label for="primaryColor">رنگ اصلی (Primary):</label>
                 <div class="color-picker-wrapper">
-                    <input type="color" id="primaryColor" value="#3699ff">
-                    <span id="primaryColorHex">#3699ff</span>
+                    <input type="color" id="primaryColor" value="#7bae3f">
+                    <span id="primaryColorHex">#7bae3f</span>
                 </div>
             </div>
             <div class="form-group">
                 <label for="headerBg">رنگ پس‌زمینه هدر:</label>
                 <div class="color-picker-wrapper">
-                    <input type="color" id="headerBg" value="#1e1e2d">
-                    <span id="headerBgHex">#1e1e2d</span>
+                    <input type="color" id="headerBg" value="#ffffff">
+                    <span id="headerBgHex">#ffffff</span>
                 </div>
             </div>
             <div class="form-group">
                 <label for="themeMode">حالت تم پیش‌فرض:</label>
                 <select id="themeMode">
-                    <option value="light">روشن (Light)</option>
-                    <option value="dark" selected>تاریک (Dark)</option>
+                    <option value="light" selected>روشن (Light)</option>
+                    <option value="dark">تاریک (Dark)</option>
                 </select>
             </div>
         </div>
@@ -180,8 +181,8 @@
                 <label for="borderRadius">شعاع انحنای دکمه‌ها (Border Radius):</label>
                 <select id="borderRadius">
                     <option value="0px">تیز (0px)</option>
-                    <option value="6px" selected>کمی گرد (6px)</option>
-                    <option value="12px">خیلی گرد (12px)</option>
+                    <option value="6px">کمی گرد (6px)</option>
+                    <option value="12px" selected>خیلی گرد (12px)</option>
                     <option value="30px">بیضی / کپسولی (30px)</option>
                 </select>
             </div>
@@ -235,10 +236,10 @@
 
         <!-- ۶. دکمه‌های عملیاتی (ذخیره و لغو تغییرات) -->
         <div class="panel-section action-buttons" style="display: flex; gap: 8px; margin-top: 15px;">
-            <button type="button" id="saveBtn" class="btn btn-primary" style="flex: 1; background: #3699ff; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer;">
+            <button type="button" class="btn btn-primary js-customizer-save" style="flex: 1; background: #3699ff; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer;">
                 <i class="fa-solid fa-floppy-disk"></i> ذخیره تغییرات
             </button>
-            <button type="button" id="resetBtn" class="btn btn-danger" style="flex: 1; background: #f64e60; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer;">
+            <button type="button" class="btn btn-danger js-customizer-reset" style="flex: 1; background: #f64e60; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer;">
                 <i class="fa-solid fa-rotate-left"></i> لغو تغییرات
             </button>
         </div>
