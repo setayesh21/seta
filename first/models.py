@@ -8,6 +8,10 @@ import random
 from datetime import timedelta
 
 from django.utils import timezone
+from django.core.exceptions import ValidationError
+from urllib.parse import urlparse, parse_qs
+import re
+from .smart_engine.policy import default_policy
 
 
 # =========================================================
@@ -570,6 +574,8 @@ class Exercise(models.Model):
 
     reps = models.PositiveIntegerField()
 
+    hold_seconds = models.PositiveIntegerField(null=True, blank=True)
+
     # اطلاعات اضافی Smart Engine
     order = models.PositiveIntegerField(
         default=1
@@ -727,6 +733,38 @@ class ExerciseTemplate(models.Model):
         blank=True
     )
 
+    demo_gif = models.ImageField(upload_to='exercise_gifs/', blank=True, verbose_name='گیف آموزشی')
+    video_url = models.URLField(blank=True, max_length=500, verbose_name='لینک ویدیو آموزشی')
+    media_attribution = models.TextField(blank=True, verbose_name='منبع و مجوز رسانه')
+    video_kind = models.CharField(max_length=10, default='demo', choices=[('demo', 'ویدیو اجرای حرکت'), ('guide', 'راهنمای تصویری مرحله‌به‌مرحله')])
+    prescription_type = models.CharField(max_length=10, default='reps', choices=[('reps', 'تکرار'), ('time', 'زمان نگه‌داشتن')])
+
+    @property
+    def video_embed_url(self):
+        parsed = urlparse(self.video_url)
+        host = (parsed.hostname or '').lower()
+        video_id = ''
+        if host in ('youtube.com', 'www.youtube.com', 'www.youtube-nocookie.com'):
+            video_id = parse_qs(parsed.query).get('v', [''])[0] if parsed.path == '/watch' else parsed.path.rsplit('/', 1)[-1]
+        elif host == 'youtu.be':
+            video_id = parsed.path.strip('/')
+        if re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id):
+            return f'https://www.youtube-nocookie.com/embed/{video_id}'
+        if host in ('vimeo.com', 'player.vimeo.com') and parsed.path.rsplit('/', 1)[-1].isdigit():
+            return 'https://player.vimeo.com/video/' + parsed.path.rsplit('/', 1)[-1]
+        return ''
+
+    @property
+    def has_instructional_media(self):
+        return bool(self.image and (self.demo_gif or self.video))
+
+    def clean(self):
+        super().clean()
+        if self.video_url and not self.video_embed_url:
+            raise ValidationError({'video_url': 'لینک معتبر ویدیو از YouTube یا Vimeo وارد کنید؛ برای فایل مستقل از آپلود ویدیو استفاده کنید.'})
+        if self.is_active and not self.has_instructional_media:
+            raise ValidationError('حرکت فعال باید عکس و گیف آموزشی یا ویدیوی محلی داشته باشد. برای تکمیل بعدی، آن را غیرفعال ذخیره کنید.')
+
     is_active = models.BooleanField(
         default=True
     )
@@ -750,6 +788,18 @@ class ExerciseTemplate(models.Model):
 # =========================================================
 # EXERCISE ALTERNATIVE
 # =========================================================
+
+class WorkoutEngineSettings(models.Model):
+    model_enabled = models.BooleanField(default=True, verbose_name='مدل فعال باشد')
+    ranking_enabled = models.BooleanField(default=True, verbose_name='انتخاب حرکت با مدل')
+    dose_enabled = models.BooleanField(default=True, verbose_name='ست، تکرار و استراحت با مدل')
+    policy = models.JSONField(default=default_policy)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    @classmethod
+    def current(cls):
+        return cls.objects.filter(pk=1).first() or cls(pk=1)
+
 
 class ExerciseAlternative(models.Model):
 
@@ -863,6 +913,13 @@ class Assessment(models.Model):
         default=0
     )
 
+    training_split = models.CharField(max_length=30, default='auto', choices=[
+        ('auto', 'پیشنهاد خودکار بر اساس شرایط من'),
+        ('full_body', 'تمام بدن با جلسات متفاوت'),
+        ('upper_lower', 'بالاتنه / پایین‌تنه'),
+        ('push_pull_legs', 'سینه و سرشانه / پشت و جلو بازو / پا'),
+    ])
+
     training_location = models.CharField(
         max_length=20,
         choices=LOCATION_CHOICES
@@ -871,6 +928,9 @@ class Assessment(models.Model):
     available_equipment = models.TextField(
         blank=True
     )
+
+    equipment = models.ManyToManyField(Equipment, blank=True, related_name='assessments')
+    restrictions = models.ManyToManyField(Restriction, blank=True, related_name='assessments')
 
     session_minutes = models.PositiveIntegerField(
         default=45

@@ -1,0 +1,9 @@
+<details class="exercise-tutorial"><summary><i class="fa-solid fa-circle-play" aria-hidden="true"></i> نمایش حرکت {{ template.name }}</summary>
+  <div class="exercise-tutorial-body">
+  {% if template.demo_gif %}<img class="exercise-animation" src="{{ template.image.url }}" data-gif="{{ template.demo_gif.url }}" data-poster="{{ template.image.url }}" alt="مراحل اجرای {{ template.name }}" loading="lazy" width="512" height="512">
+  <button type="button" class="exercise-animation-toggle" aria-pressed="false">پخش گیف</button>
+  {% elif template.video %}<video controls playsinline preload="none" {% if template.image %}poster="{{ template.image.url }}"{% endif %} aria-label="اجرای {{ template.name }}"><source src="{{ template.video.url }}" type="video/mp4"></video>{% endif %}
+  {% if template.instructions %}<p class="exercise-instructions">{{ template.instructions|linebreaksbr }}</p>{% endif %}
+  {% if template.tips %}<p>{{ template.tips }}</p>{% endif %}
+  {% if template.media_attribution %}<details class="exercise-credits"><summary>منبع و مجوز رسانه</summary><p>{{ template.media_attribution|linebreaksbr }}</p></details>{% endif %}
+  </div></details>

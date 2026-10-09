@@ -1,0 +1,8 @@
+{% extends 'dashboard/exercise_admin_base.html' %}
+{% block title %}تنظیمات بانک حرکات | MyFit{% endblock %}
+{% block exercise_content %}
+<header class="admin-list-header"><div><span>MYFIT / LIBRARY SETTINGS</span><h1>عضلات، تجهیزات و محدودیت‌ها</h1><p>گزینه‌های فرم تعریف حرکت و ارزیابی کاربران را ویرایش کن.</p></div></header>
+<nav class="exercise-admin-tabs"><a href="?kind=muscle">عضلات</a><a href="?kind=equipment">تجهیزات</a><a href="?kind=restriction">محدودیت‌ها</a><a href="?kind=pattern">الگوهای حرکت</a></nav>
+<form method="post" class="exercise-editor">{% csrf_token %}{{ form.as_p }}<button class="exercise-btn exercise-btn-primary" type="submit">ذخیره گزینه</button></form>
+<section class="exercise-editor"><h2>گزینه‌های موجود</h2><div class="exercise-downloads">{% for item in items %}<a class="exercise-btn exercise-btn-secondary" href="?kind={{ kind }}&id={{ item.id }}"><i class="fa-solid fa-pen"></i> {{ item.name }}</a>{% endfor %}</div></section>
+{% endblock %}

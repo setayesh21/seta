@@ -168,6 +168,7 @@ FOCUS_MUSCLES = {
         'hamstrings',
         'glutes',
         'calves',
+        'core',
     ],
 
     'push': [
@@ -186,6 +187,7 @@ FOCUS_MUSCLES = {
         'hamstrings',
         'glutes',
         'calves',
+        'core',
     ],
 
     'full_body': [

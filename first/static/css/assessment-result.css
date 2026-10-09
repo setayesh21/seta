@@ -521,3 +521,6 @@
         width: 100%;
     }
 }
+/* Instructional media shares the exercise library component. */
+.program-exercise-photo{display:block;max-width:100%;width:200px;height:120px;object-fit:contain;background:white;border:1px solid var(--border);border-radius:12px;margin-top:12px}
+.week-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0}.week-summary a{display:grid;gap:8px;padding:18px;border:1px solid var(--accent);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;min-height:44px}.week-summary a span,.week-summary a small{font-size:12px;color:var(--muted)}.week-summary a strong{font-size:14px}.week-summary a:hover{background:var(--accent-light)}.week-summary a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.workout-card{scroll-margin-top:90px}

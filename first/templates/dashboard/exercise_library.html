@@ -1,0 +1,22 @@
+{% extends 'dashboard/exercise_admin_base.html' %}
+{% block title %}بانک حرکات | MyFit{% endblock %}
+{% block exercise_content %}
+<header class="admin-list-header"><div><span>MYFIT / EXERCISE LIBRARY</span><h1>بانک حرکات</h1>
+  <p>حرکات، عکس و گیف آموزشی و شرایط انتخاب در برنامه را اینجا مدیریت کن.</p></div>
+  <a class="exercise-btn exercise-btn-primary" href="{% url 'first:exercise_create' %}"><i class="fa-solid fa-plus"></i> افزودن حرکت</a></header>
+{% if media_missing %}<div class="exercise-notice">{{ media_missing }} حرکت رسانه آموزشی کامل ندارد و تا تکمیل عکس و گیف، وارد برنامه خودکار نمی‌شود.</div>{% endif %}
+<section class="admin-filter-panel"><form method="get" class="exercise-search">
+  <label class="admin-search-box" for="exercise-search"><i class="fa-solid fa-magnifying-glass"></i><input id="exercise-search" aria-label="جست‌وجوی حرکت یا عضله" name="q" value="{{ query }}" placeholder="جست‌وجوی حرکت یا عضله..."></label>
+  <button class="exercise-btn exercise-btn-primary" type="submit">جست‌وجو</button></form></section>
+<div class="exercise-grid">
+{% for exercise in exercises %}<article class="exercise-card">
+  {% if exercise.image %}<img class="exercise-photo" src="{{ exercise.image.url }}" alt="اجرای {{ exercise.name }}" loading="lazy" width="600" height="360">{% else %}<div class="exercise-photo-empty"><i class="fa-solid fa-image"></i> عکس آموزشی نیاز است</div>{% endif %}
+  <div class="exercise-card-body"><div class="exercise-card-top"><span class="admin-status-badge {% if exercise.is_active and exercise.has_instructional_media %}active{% else %}inactive{% endif %}">{% if not exercise.has_instructional_media %}نیازمند تکمیل{% elif exercise.is_active %}فعال{% else %}غیرفعال{% endif %}</span><span class="exercise-muted">{{ exercise.get_difficulty_display }}</span></div>
+    <h2>{{ exercise.name }}</h2><p>{{ exercise.primary_muscle }} · {{ exercise.get_location_display }}</p>
+    <p class="exercise-equipment">وسایل: {% for item in exercise.equipment.all %}{{ item.name }}{% if not forloop.last %}، {% endif %}{% empty %}بدون وسیله{% endfor %}</p>
+    {% if exercise.has_instructional_media %}{% include 'dashboard/exercise_media.html' with template=exercise %}{% endif %}
+    <div class="exercise-actions"><a class="exercise-btn exercise-btn-secondary" href="{% url 'first:exercise_edit' exercise.id %}"><i class="fa-solid fa-pen"></i> ویرایش</a>
+      <form method="post" action="{% url 'first:exercise_toggle' exercise.id %}">{% csrf_token %}<button class="exercise-btn {% if exercise.is_active %}exercise-btn-danger{% else %}exercise-btn-primary{% endif %}" type="submit"><i class="fa-solid fa-power-off"></i> {% if exercise.is_active %}غیرفعال کردن{% else %}فعال کردن{% endif %}</button></form></div>
+  </div></article>{% empty %}<div class="admin-table-empty">حرکتی پیدا نشد. اولین حرکت را اضافه کن.</div>{% endfor %}
+</div>
+{% endblock %}

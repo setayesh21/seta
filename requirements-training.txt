@@ -1,0 +1,2 @@
+# Training only. Production inference uses stdlib JSON and does not need sklearn.
+scikit-learn==1.9.1

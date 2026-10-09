@@ -57,6 +57,9 @@ class SafetyEngine:
         return detected
 
     def exercise_is_safe(self, exercise):
+        selected = set(self.assessment.restrictions.values_list('id', flat=True))
+        if selected.intersection(item.id for item in exercise.restrictions.all()):
+            return False
         detected = self.detect_restrictions()
 
         if not detected:
@@ -69,11 +72,12 @@ class SafetyEngine:
                 restriction.name.lower()
             )
             restriction_names.add(
-                restriction.slug.lower()
+                (restriction.slug or '').lower()
             )
 
         for detected_item in detected:
-            if detected_item.lower() in restriction_names:
+            keywords = self.RESTRICTION_KEYWORDS[detected_item]
+            if any(keyword in name for keyword in keywords for name in restriction_names):
                 return False
 
         return True

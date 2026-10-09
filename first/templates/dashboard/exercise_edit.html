@@ -1,0 +1,12 @@
+{% extends 'dashboard/exercise_admin_base.html' %}
+{% block title %}تعریف حرکت | MyFit{% endblock %}
+{% block exercise_content %}
+<header class="admin-list-header"><div><span>MYFIT / EXERCISE EDITOR</span><h1>{% if exercise %}ویرایش {{ exercise.name }}{% else %}افزودن حرکت{% endif %}</h1><p>عکس و گیف کوتاه اجرای حرکت را بارگذاری کن. همه وسایل لازم و محدودیت‌های ناسازگار را مشخص کن.</p></div></header>
+<form method="post" enctype="multipart/form-data" class="exercise-editor">{% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="exercise-form-grid">{% for field in form %}<div class="exercise-field {% if field.name == 'instructions' or field.name == 'media_attribution' or field.name == 'description' %}exercise-field-wide{% endif %}">
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}</div>
+  {% if exercise %}{% include 'dashboard/exercise_media.html' with template=exercise %}{% endif %}
+  <div class="exercise-actions"><button type="submit" class="exercise-btn exercise-btn-primary"><i class="fa-solid fa-check"></i> ذخیره حرکت</button><a class="exercise-btn exercise-btn-secondary" href="{% url 'first:exercise_library' %}">بازگشت به بانک</a></div>
+</form>
+{% endblock %}

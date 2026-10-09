@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}"><link rel="stylesheet" href="{% static 'css/exercise-library.css' %}?v=20261009-3">{% endblock %}
+{% block content %}
+<div class="admin-list-page"><div class="admin-list-container exercise-panel">
+  <nav class="exercise-admin-tabs" aria-label="مدیریت برنامه‌ساز">
+    <a href="{% url 'first:admin_dashboard' %}"><i class="fa-solid fa-gauge"></i> پنل مدیریت</a>
+    <a href="{% url 'first:exercise_library' %}" {% if request.resolver_match.url_name == 'exercise_library' %}aria-current="page"{% endif %}><i class="fa-solid fa-dumbbell"></i> بانک حرکات</a>
+    <a href="{% url 'first:engine_controls' %}" {% if request.resolver_match.url_name == 'engine_controls' %}aria-current="page"{% endif %}><i class="fa-solid fa-sliders"></i> کنترل برنامه‌ساز</a>
+    <a href="{% url 'first:exercise_taxonomy' %}"><i class="fa-solid fa-tags"></i> عضلات و تجهیزات</a>
+  </nav>
+  {% if messages %}{% for message in messages %}<div class="admin-message" role="status">{{ message }}</div>{% endfor %}{% endif %}
+  {% block exercise_content %}{% endblock %}
+</div></div>
+{% endblock %}
+{% block footer %}{% endblock %}

@@ -121,7 +121,7 @@
                         </div>
 
                         <span class="user-name">
-                            {{ user.first_name|default:user.username }}
+                            {% if user.is_staff %}پنل مدیریت{% else %}{{ user.first_name|default:user.username }}{% endif %}
                         </span>
 
                         <i class="fa-solid fa-chevron-down"></i>
@@ -514,6 +514,7 @@
     </script>
 
 
+<script src="{% static 'js/exercise-media.js' %}?v=20261009-3" defer></script>
 </body>
 
 </html>

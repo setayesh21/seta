@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "version": "local-tree-1.1-2fb52c2c",
+  "features": [
+    "goal",
+    "level",
+    "experience_months",
+    "sessions",
+    "minutes",
+    "recovery",
+    "age",
+    "difficulty",
+    "compound",
+    "goal_match",
+    "focus_match",
+    "priority_match",
+    "pattern_match",
+    "exercise_minutes"
+  ],
+  "enabled": {
+    "rank": true,
+    "dose": true
+  },
+  "policy_hash": "2fb52c2c360b3a0c44426f0c9825040c82fd2a03e11105e4e9c9109c3296ce93",
+  "policy": {
+    "goals": {
+      "muscle": {
+        "rep_min": 8,
+        "rep_max": 12,
+        "sets_beginner": 2,
+        "sets_intermediate": 3,
+        "sets_advanced": 3,
+        "rest_compound": 120,
+        "rest_isolation": 75
+      },
+      "fat_loss": {
+        "rep_min": 10,
+        "rep_max": 15,
+        "sets_beginner": 2,
+        "sets_intermediate": 3,
+        "sets_advanced": 3,
+        "rest_compound": 120,
+        "rest_isolation": 75
+      },
+      "strength": {
+        "rep_min": 4,
+        "rep_max": 8,
+        "sets_beginner": 2,
+        "sets_intermediate": 3,
+        "sets_advanced": 3,
+        "rest_compound": 180,
+        "rest_isolation": 75
+      },
+      "mass": {
+        "rep_min": 8,
+        "rep_max": 12,
+        "sets_beginner": 2,
+        "sets_intermediate": 3,
+        "sets_advanced": 3,
+        "rest_compound": 120,
+        "rest_isolation": 75
+      },
+      "endurance": {
+        "rep_min": 12,
+        "rep_max": 20,
+        "sets_beginner": 2,
+        "sets_intermediate": 3,
+        "sets_advanced": 3,
+        "rest_compound": 120,
+        "rest_isolation": 75
+      },
+      "beginner": {
+        "rep_min": 8,
+        "rep_max": 12,
+        "sets_beginner": 2,
+        "sets_intermediate": 3,
+        "sets_advanced": 3,
+        "rest_compound": 120,
+        "rest_isolation": 75
+      }
+    },
+    "ranking": {
+      "goal": 30,
+      "level": 20,
+      "focus": 15,
+      "priority": 15,
+      "pattern": 10,
+      "compound": 5
+    }
+  },
+  "training_origin": "synthetic_policy_labels_public_exercise_features",
+  "seed": 42,
+  "policy_version": 1,
+  "profiles": 3000,
+  "training_rows": 38400,
+  "training_exercises": 489,
+  "held_out_exercises": 123,
+  "catalog_sha256": "2d491fa5870b18bd3458c8c49316345e5427f6d1b2b7c5f4286229bb63aa05e4",
+  "sklearn_version": "1.9.1",
+  "metrics": {
+    "held_out_profiles": {
+      "rows": 9600,
+      "top3_agreement": 0.99,
+      "score_mae": 0.18786324378236144,
+      "sets_mae": 0.0,
+      "reps_mae": 0.0,
+      "rest_seconds_mae": 0.0,
+      "json_max_error": 0.0
+    },
+    "held_out_profiles_and_exercises": {
+      "rows": 9600,
+      "top3_agreement": 0.9944444444444446,
+      "score_mae": 0.19866805529029793,
+      "sets_mae": 0.0,
+      "reps_mae": 0.0,
+      "rest_seconds_mae": 0.0,
+      "json_max_error": 0.0
+    }
+  },
+  "model_bytes": 24939,
+  "training_seconds": 0.841,
+  "inference_pair_ms": 0.0032,
+  "limitation": "Imitation of synthetic policy labels, not clinical or real-world outcome validation."
+}

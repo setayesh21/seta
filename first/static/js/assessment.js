@@ -67,12 +67,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const activeStep = document.querySelector('.assess-step[data-step="' + currentStep + '"]');
         if (!activeStep) return true;
         
-        const requiredInputs = activeStep.querySelectorAll('input[required]');
+        const requiredInputs = activeStep.querySelectorAll('input:not([type=hidden]), select, textarea');
 
         for (const input of requiredInputs) {
-            if (!input.value) {
+            if (!input.checkValidity()) {
                 input.style.borderColor = '#E24B4A';
                 input.focus();
+                input.reportValidity();
                 return false;
             }
             input.style.borderColor = '';
@@ -98,6 +99,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 currentStep += 1;
                 renderStep();
             } else if (form) {
+                const level = form.querySelector('[name=level]');
+                if (!level.value) { currentStep = 3; renderStep(); return; }
                 form.submit();
             }
         });
@@ -143,6 +146,30 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    document.querySelectorAll('.assess-toggle, .assess-goal-grid').forEach(function (group) {
+        const hidden = form.querySelector('[name="' + group.dataset.name + '"]');
+        if (!hidden) return;
+        const value = hidden.value.toLowerCase();
+        group.querySelectorAll('[data-value]').forEach(function (item) {
+            const selected = item.dataset.value === value;
+            item.classList.toggle('active', selected);
+            item.classList.toggle('selected', selected);
+        });
+    });
+    form.querySelectorAll('[name=equipment]').forEach(function (input) {
+        input.addEventListener('change', function () {
+            if (form.querySelector('[name=equipment]:checked')) {
+                form.querySelector('[name=available_equipment]').value = 'custom';
+            } else {
+                form.querySelector('[name=available_equipment]').value = 'none';
+            }
+        });
+    });
+    const invalid = form.querySelector('.errorlist');
+    if (invalid) {
+        const step = invalid.closest('.assess-step');
+        if (step) currentStep = Number(step.dataset.step);
+    }
     renderStep();
 });
 

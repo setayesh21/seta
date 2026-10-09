@@ -1,0 +1,2885 @@
+[
+  {
+    "slug": "barbell-bench-press",
+    "gif": "exercise_gifs/barbell-bench-press.gif",
+    "image": "exercises/barbell-bench-press-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bench-press/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bench-press/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bench-press/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-bench-press",
+      "slug": "bench-press",
+      "name": "Bench Press",
+      "exerciseType": "weight_reps",
+      "equipment": "Barbell",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/bench-press/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0042-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/bench-press/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/bench-press/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0042-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "285e5d3ee32a32efd35b646372da2df445f4b238436adc272ae1543bc48ce6e8"
+  },
+  {
+    "slug": "dumbbell-bench-press",
+    "gif": "exercise_gifs/dumbbell-bench-press.gif",
+    "image": "exercises/dumbbell-bench-press-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dumbbell-bench-press/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dumbbell-bench-press/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dumbbell-bench-press/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-dumbbell-bench-press",
+      "slug": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press",
+      "exerciseType": "weight_reps",
+      "equipment": "Dumbbell",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/dumbbell-bench-press/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0055-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/dumbbell-bench-press/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/dumbbell-bench-press/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0055-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "14050f608c0d174a65194f3970d19cb37386c7d673dd0d84bb36fa9fa386d78d"
+  },
+  {
+    "slug": "push-up",
+    "gif": "exercise_gifs/push-up.gif",
+    "image": "exercises/push-up-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/push-up/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/push-up/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/push-up/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-push-up",
+      "slug": "push-up",
+      "name": "Push-up",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+        "Triceps",
+        "Core"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/push-up/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0077-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/push-up/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/push-up/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0077-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "d463a643c9d73577c4e98b47407e4f984929e1b78697e96a2ed4a1f3b4bc72ac"
+  },
+  {
+    "slug": "machine-chest-press",
+    "gif": "exercise_gifs/machine-chest-press.gif",
+    "image": "exercises/machine-chest-press-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/machine-chest-press/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/machine-chest-press/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/machine-chest-press/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-machine-chest-press",
+      "slug": "machine-chest-press",
+      "name": "Machine Chest Press",
+      "exerciseType": "weight_reps",
+      "equipment": "Machine",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/machine-chest-press/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0066-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/machine-chest-press/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/machine-chest-press/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0066-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "4c3787b18596d20b9c673ea5a0a72f9dc9455fad83824c68f2b822a4ce2a692f"
+  },
+  {
+    "slug": "lat-pulldown",
+    "gif": "exercise_gifs/lat-pulldown.gif",
+    "image": "exercises/lat-pulldown-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/lat-pulldown/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/lat-pulldown/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/lat-pulldown/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-lat-pulldown",
+      "slug": "lat-pulldown",
+      "name": "Lat Pulldown",
+      "exerciseType": "weight_reps",
+      "equipment": "Cable",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+        "Biceps"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/lat-pulldown/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0093-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/lat-pulldown/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/lat-pulldown/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0093-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "337b711f0212d4a4aaa8ce6e9103bb5e307eccc674cb7b87b79376c07541146d"
+  },
+  {
+    "slug": "pull-up",
+    "gif": "exercise_gifs/pull-up.gif",
+    "image": "exercises/pull-up-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/pull-up/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/pull-up/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/pull-up/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-pull-up",
+      "slug": "pull-up",
+      "name": "Pull-up",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+        "Biceps",
+        "Core"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/pull-up/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0087-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/pull-up/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/pull-up/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0087-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "c1765a0247f5eca5986be8c7258b1dd73658f1a10e5d514bafd2206978224ea3"
+  },
+  {
+    "slug": "cable-row",
+    "gif": "exercise_gifs/cable-row.gif",
+    "image": "exercises/cable-row-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/seated-row/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/seated-row/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/seated-row/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-seated-row",
+      "slug": "seated-row",
+      "name": "Seated Cable Row",
+      "exerciseType": "weight_reps",
+      "equipment": "Cable",
+      "primaryMuscle": "Back",
+      "secondaryMuscles": [
+        "Biceps",
+        "Rear Delts"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/seated-row/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0025-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/seated-row/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/seated-row/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0025-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "e0dcc077ccd11a3a23debe03637da6408d62f4fd0bdc1b6738a687078c13871a"
+  },
+  {
+    "slug": "one-arm-dumbbell-row",
+    "gif": "exercise_gifs/one-arm-dumbbell-row.gif",
+    "image": "exercises/one-arm-dumbbell-row-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/one-arm-dumbbell-row/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/one-arm-dumbbell-row/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/one-arm-dumbbell-row/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-one-arm-dumbbell-row",
+      "slug": "one-arm-dumbbell-row",
+      "name": "One-Arm Dumbbell Row",
+      "exerciseType": "weight_reps",
+      "equipment": "Dumbbell",
+      "primaryMuscle": "Back",
+      "secondaryMuscles": [
+        "Biceps"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/one-arm-dumbbell-row/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/one-arm-dumbbell-row/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/one-arm-dumbbell-row/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "c7c17b0312f9f409518dbe869e47dae066aa2add1251b90fb955f8bb76390318"
+  },
+  {
+    "slug": "dumbbell-shoulder-press",
+    "gif": "exercise_gifs/dumbbell-shoulder-press.gif",
+    "image": "exercises/dumbbell-shoulder-press-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/seated-dumbbell-press/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/seated-dumbbell-press/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/seated-dumbbell-press/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-seated-dumbbell-press",
+      "slug": "seated-dumbbell-press",
+      "name": "Dumbbell Seated Shoulder Press",
+      "exerciseType": "weight_reps",
+      "equipment": "Dumbbell",
+      "primaryMuscle": "Shoulders",
+      "secondaryMuscles": [
+        "Triceps"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/seated-dumbbell-press/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/seated-dumbbell-press/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/seated-dumbbell-press/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "d19d9fbfc263e351a94e9b60ac89d5a56c324ea4bd9f1b0828a424bef2e5af06"
+  },
+  {
+    "slug": "dumbbell-lateral-raise",
+    "gif": "exercise_gifs/dumbbell-lateral-raise.gif",
+    "image": "exercises/dumbbell-lateral-raise-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/lateral-raise/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/lateral-raise/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/lateral-raise/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-lateral-raise",
+      "slug": "lateral-raise",
+      "name": "Lateral Raise",
+      "exerciseType": "weight_reps",
+      "equipment": "Dumbbell",
+      "primaryMuscle": "Shoulders",
+      "secondaryMuscles": [
+        "Upper Back"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/lateral-raise/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0018-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/lateral-raise/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/lateral-raise/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0018-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "4068427fc7f69e2025f4b8f661de571c1f32a52fba97a9b1746a23069d068b84"
+  },
+  {
+    "slug": "face-pull",
+    "gif": "exercise_gifs/face-pull.gif",
+    "image": "exercises/face-pull-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/face-pull/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/face-pull/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/face-pull/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-face-pull",
+      "slug": "face-pull",
+      "name": "Face Pull",
+      "exerciseType": "weight_reps",
+      "equipment": "Cable",
+      "primaryMuscle": "Upper Back",
+      "secondaryMuscles": [
+        "Rear Delts",
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/face-pull/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/face-pull/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/face-pull/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "2b21eb7172f4c6d42bc69c5e8c87f5bc3bd1401e51cc3de7b83406f93e08ef41"
+  },
+  {
+    "slug": "dumbbell-biceps-curl",
+    "gif": "exercise_gifs/dumbbell-biceps-curl.gif",
+    "image": "exercises/dumbbell-biceps-curl-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bicep-curl/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bicep-curl/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bicep-curl/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-bicep-curl",
+      "slug": "bicep-curl",
+      "name": "Bicep Curl",
+      "exerciseType": "weight_reps",
+      "equipment": "Dumbbell",
+      "primaryMuscle": "Biceps",
+      "secondaryMuscles": [
+        "Forearms"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/bicep-curl/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0224-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/bicep-curl/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/bicep-curl/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0224-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "b33257c17fd26d67a50d8779719c5509813ee3dabbb2eb259b2a1e4ee05ff2d0"
+  },
+  {
+    "slug": "cable-triceps-pushdown",
+    "gif": "exercise_gifs/cable-triceps-pushdown.gif",
+    "image": "exercises/cable-triceps-pushdown-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/tricep-pushdown/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/tricep-pushdown/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/tricep-pushdown/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-tricep-pushdown",
+      "slug": "tricep-pushdown",
+      "name": "Tricep Pushdown",
+      "exerciseType": "weight_reps",
+      "equipment": "Cable",
+      "primaryMuscle": "Triceps",
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/tricep-pushdown/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0205-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/tricep-pushdown/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/tricep-pushdown/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0205-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "f1b6596860e77218d73fd8bb70a446568e7c1ea60e27fc135a251f77de4d19c5"
+  },
+  {
+    "slug": "dumbbell-overhead-triceps-extension",
+    "gif": "exercise_gifs/dumbbell-overhead-triceps-extension.gif",
+    "image": "exercises/dumbbell-overhead-triceps-extension-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dumbbell-overhead-tricep-extension/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dumbbell-overhead-tricep-extension/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dumbbell-overhead-tricep-extension/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-dumbbell-overhead-tricep-extension",
+      "slug": "dumbbell-overhead-tricep-extension",
+      "name": "Dumbbell Overhead Tricep Extension",
+      "exerciseType": "weight_reps",
+      "equipment": "Dumbbell",
+      "primaryMuscle": "Triceps",
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/dumbbell-overhead-tricep-extension/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0194-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/dumbbell-overhead-tricep-extension/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/dumbbell-overhead-tricep-extension/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0194-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "1acbda6dd12ba4d39b66a8a5dfb747599013eccef0a801038e2e4e69aa7eb55a"
+  },
+  {
+    "slug": "barbell-squat",
+    "gif": "exercise_gifs/barbell-squat.gif",
+    "image": "exercises/barbell-squat-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/squat/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/squat/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/squat/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-squat",
+      "slug": "squat",
+      "name": "Squat",
+      "exerciseType": "weight_reps",
+      "equipment": "Barbell",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+        "Glutes",
+        "Core"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/squat/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0122-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/squat/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/squat/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0122-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "1faf07b74f745f6cea837a744a1b190f81d09906f64ab40bbb027e108f5e8b75"
+  },
+  {
+    "slug": "goblet-squat",
+    "gif": "exercise_gifs/goblet-squat.gif",
+    "image": "exercises/goblet-squat-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/goblet-squat/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/goblet-squat/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/goblet-squat/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-goblet-squat",
+      "slug": "goblet-squat",
+      "name": "Goblet Squat",
+      "exerciseType": "weight_reps",
+      "equipment": "Dumbbell",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+        "Glutes",
+        "Core"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/goblet-squat/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/goblet-squat/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/goblet-squat/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "98d3995bbc8b8a0cc451165064ecdb4ea55100b8ef44e4dc311629d218c80b96"
+  },
+  {
+    "slug": "leg-press",
+    "gif": "exercise_gifs/leg-press.gif",
+    "image": "exercises/leg-press-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/leg-press/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/leg-press/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/leg-press/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-leg-press",
+      "slug": "leg-press",
+      "name": "Leg Press",
+      "exerciseType": "weight_reps",
+      "equipment": "Machine",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/leg-press/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0127-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/leg-press/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/leg-press/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0127-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "291bc52909d6840dfe93fa0b4ca1e8ab9120281b4b1a386a334927ed314f512e"
+  },
+  {
+    "slug": "romanian-deadlift",
+    "gif": "exercise_gifs/romanian-deadlift.gif",
+    "image": "exercises/romanian-deadlift-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/romanian-deadlift/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/romanian-deadlift/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/romanian-deadlift/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-romanian-deadlift",
+      "slug": "romanian-deadlift",
+      "name": "Romanian Deadlift",
+      "exerciseType": "weight_reps",
+      "equipment": "Barbell",
+      "primaryMuscle": "Hamstrings",
+      "secondaryMuscles": [
+        "Glutes",
+        "Lower Back"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/romanian-deadlift/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0118-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/romanian-deadlift/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/romanian-deadlift/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0118-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "49a024734a26e6c3b73b1842265121c63579705908069d855b469ddfa3bd9ff1"
+  },
+  {
+    "slug": "lying-leg-curl",
+    "gif": "exercise_gifs/lying-leg-curl.gif",
+    "image": "exercises/lying-leg-curl-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/lying-leg-curl/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/lying-leg-curl/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/lying-leg-curl/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-lying-leg-curl",
+      "slug": "lying-leg-curl",
+      "name": "Lying Leg Curl",
+      "exerciseType": "weight_reps",
+      "equipment": "Machine",
+      "primaryMuscle": "Hamstrings",
+      "secondaryMuscles": [
+        "Calves"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/lying-leg-curl/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0117-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/lying-leg-curl/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/lying-leg-curl/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0117-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "a0bdfcde7d94a35222a3e99d1bd328336da426ba2b9cf1f24ba915cfe9c0a860"
+  },
+  {
+    "slug": "barbell-hip-thrust",
+    "gif": "exercise_gifs/barbell-hip-thrust.gif",
+    "image": "exercises/barbell-hip-thrust-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/hip-thrust/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/hip-thrust/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/hip-thrust/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-hip-thrust",
+      "slug": "hip-thrust",
+      "name": "Hip Thrust",
+      "exerciseType": "weight_reps",
+      "equipment": "Barbell",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+        "Hamstrings"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/hip-thrust/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/hip-thrust/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/hip-thrust/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "f41b08ef3a80a367a2e2e01804d3a89c796f8c312892bf160874d7e9e9533bb9"
+  },
+  {
+    "slug": "dumbbell-lunge",
+    "gif": "exercise_gifs/dumbbell-lunge.gif",
+    "image": "exercises/dumbbell-lunge-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/walking-lunge/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/walking-lunge/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/walking-lunge/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-walking-lunge",
+      "slug": "walking-lunge",
+      "name": "Walking Lunge",
+      "exerciseType": "weight_reps",
+      "equipment": "Dumbbell",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/walking-lunge/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0121-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/walking-lunge/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/walking-lunge/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0121-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "ca0d604f5a59d2042127b828f562fc1da6db7fac868678aba632d11a4fff85fa"
+  },
+  {
+    "slug": "standing-calf-raise",
+    "gif": "exercise_gifs/standing-calf-raise.gif",
+    "image": "exercises/standing-calf-raise-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/calf-raise/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/calf-raise/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/calf-raise/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-calf-raise",
+      "slug": "calf-raise",
+      "name": "Calf Raise",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Calves",
+      "secondaryMuscles": [],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/calf-raise/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/calf-raise/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/calf-raise/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "32bd5869b50dbc81d91d8a1054362d0b14a526ace0b5208b7b3af6c0ef73e0dc"
+  },
+  {
+    "slug": "machine-calf-raise",
+    "gif": "exercise_gifs/machine-calf-raise.gif",
+    "image": "exercises/machine-calf-raise-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/seated-calf-raise/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/seated-calf-raise/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/seated-calf-raise/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-seated-calf-raise",
+      "slug": "seated-calf-raise",
+      "name": "Seated Calf Raise",
+      "exerciseType": "weight_reps",
+      "equipment": "Machine",
+      "primaryMuscle": "Calves",
+      "secondaryMuscles": [],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/seated-calf-raise/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0279-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/seated-calf-raise/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/seated-calf-raise/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0279-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "17138e100b72b687066ffa743aca9ff8c5d928bc9189f0bd4dca48097089e351"
+  },
+  {
+    "slug": "plank",
+    "gif": "exercise_gifs/plank.gif",
+    "image": "exercises/plank-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/plank/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/plank/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/plank/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-plank",
+      "slug": "plank",
+      "name": "Plank",
+      "exerciseType": "duration",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Core",
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/plank/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/plank/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/plank/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "382fb7bef6263f3d2953fdd9f9654a7a7c346ae4a113619a89d33790eb8e0935"
+  },
+  {
+    "slug": "dead-bug",
+    "gif": "exercise_gifs/dead-bug.gif",
+    "image": "exercises/dead-bug-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dead-bug/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dead-bug/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dead-bug/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-dead-bug",
+      "slug": "dead-bug",
+      "name": "Dead Bug",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Core",
+      "secondaryMuscles": [
+        "Legs"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/dead-bug/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/dead-bug/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/dead-bug/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "85c6c15de029d829321bd4a59923087515a4926b366e594a2983975cbc4163cf"
+  },
+  {
+    "slug": "pallof-press",
+    "gif": "exercise_gifs/pallof-press.gif",
+    "image": "exercises/pallof-press-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/pallof-press/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/pallof-press/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/pallof-press/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-pallof-press",
+      "slug": "pallof-press",
+      "name": "Pallof Press",
+      "exerciseType": "weight_reps",
+      "equipment": "Cable",
+      "primaryMuscle": "Core",
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/pallof-press/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/pallof-press/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/pallof-press/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "f3da6c8ab359af5d298ed289ef320f9b45cdb2ee91d4b6cbaed7f6f7443f236a"
+  },
+  {
+    "slug": "bodyweight-squat",
+    "gif": "exercise_gifs/bodyweight-squat.gif",
+    "image": "exercises/bodyweight-squat-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bodyweight-squat/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bodyweight-squat/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bodyweight-squat/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-bodyweight-squat",
+      "slug": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+        "Glutes",
+        "Hamstrings",
+        "Core"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/bodyweight-squat/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/bodyweight-squat/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/bodyweight-squat/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "a6b455f268abab5ec24fbf36542f88abdad197f446537be1619187e62547348f"
+  },
+  {
+    "slug": "forward-lunge",
+    "gif": "exercise_gifs/forward-lunge.gif",
+    "image": "exercises/forward-lunge-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/forward-lunge/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/forward-lunge/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/forward-lunge/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-forward-lunge",
+      "slug": "forward-lunge",
+      "name": "Forward Lunge",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+        "Glutes",
+        "Hamstrings",
+        "Core"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/forward-lunge/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/forward-lunge/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/forward-lunge/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "67e1156aae9dbff3e6b643b03352420e6c816316eb55bf0c3a741e0497166775"
+  },
+  {
+    "slug": "glute-bridge",
+    "gif": "exercise_gifs/glute-bridge.gif",
+    "image": "exercises/glute-bridge-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/glute-bridge/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/glute-bridge/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/glute-bridge/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-glute-bridge",
+      "slug": "glute-bridge",
+      "name": "Glute Bridge",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+        "Hamstrings"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/glute-bridge/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0109-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/glute-bridge/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/glute-bridge/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0109-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "fc744de123fab750b48fee980b1e03f50a2e951d86e3acae48f603351e6b3f4e"
+  },
+  {
+    "slug": "single-leg-glute-bridge",
+    "gif": "exercise_gifs/single-leg-glute-bridge.gif",
+    "image": "exercises/single-leg-glute-bridge-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/single-leg-glute-bridge/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/single-leg-glute-bridge/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/single-leg-glute-bridge/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-single-leg-glute-bridge",
+      "slug": "single-leg-glute-bridge",
+      "name": "Single-Leg Glute Bridge",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+        "Hamstrings"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/single-leg-glute-bridge/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/single-leg-glute-bridge/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/single-leg-glute-bridge/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "fe8df7254e8dc67fe332e2a40d79ff28b627fbc581d2dda2909d58e09a6b6255"
+  },
+  {
+    "slug": "prone-y-raise",
+    "gif": "exercise_gifs/prone-y-raise.gif",
+    "image": "exercises/prone-y-raise-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/prone-y-raise/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/prone-y-raise/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/prone-y-raise/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-prone-y-raise",
+      "slug": "prone-y-raise",
+      "name": "Prone Y Raise",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Upper Back",
+      "secondaryMuscles": [
+        "Rear Delts",
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/prone-y-raise/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/prone-y-raise/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/prone-y-raise/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "64ae4d04ff79155c061b0d0ed155a82a6953a6ef9597838f6fda603dded0df5e"
+  },
+  {
+    "slug": "prone-t-raise",
+    "gif": "exercise_gifs/prone-t-raise.gif",
+    "image": "exercises/prone-t-raise-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/prone-t-raise/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/prone-t-raise/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/prone-t-raise/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-prone-t-raise",
+      "slug": "prone-t-raise",
+      "name": "Prone T Raise",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Upper Back",
+      "secondaryMuscles": [
+        "Rear Delts",
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/prone-t-raise/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/prone-t-raise/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/prone-t-raise/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "36dd0b637e8c746c3d877af2fd3c8ed4a18721a9f451c328bffd5959e59d06a6"
+  },
+  {
+    "slug": "knee-push-up",
+    "gif": "exercise_gifs/knee-push-up.gif",
+    "image": "exercises/knee-push-up-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/knee-push-up/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/knee-push-up/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/knee-push-up/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-knee-push-up",
+      "slug": "knee-push-up",
+      "name": "Knee Push-up",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders",
+        "Core"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/knee-push-up/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/knee-push-up/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/knee-push-up/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "54e7e86658585f14ec493b4af995036060d0cee6784a79c4344d6da3a49d4698"
+  },
+  {
+    "slug": "wall-push-up",
+    "gif": "exercise_gifs/wall-push-up.gif",
+    "image": "exercises/wall-push-up-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/wall-push-up/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/wall-push-up/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/wall-push-up/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-wall-push-up",
+      "slug": "wall-push-up",
+      "name": "Wall Push-up",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Wall",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/wall-push-up/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/wall-push-up/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/wall-push-up/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "18292539e646485f6af0b3a12c350e915f975ef17d5e2ae3b39dc42321bc3e25"
+  },
+  {
+    "slug": "bird-dog",
+    "gif": "exercise_gifs/bird-dog.gif",
+    "image": "exercises/bird-dog-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bird-dog/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bird-dog/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/bird-dog/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-bird-dog",
+      "slug": "bird-dog",
+      "name": "Bird Dog",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Core",
+      "secondaryMuscles": [
+        "Glutes",
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/bird-dog/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/bird-dog/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/bird-dog/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "dd2d12b2379a10398249dda70639850a60c3dbddba9dae7c62c802c3b9da5e9c"
+  },
+  {
+    "slug": "side-plank",
+    "gif": "exercise_gifs/side-plank.gif",
+    "image": "exercises/side-plank-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/side-plank/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/side-plank/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/side-plank/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-side-plank",
+      "slug": "side-plank",
+      "name": "Side Plank",
+      "exerciseType": "duration",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Core",
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/side-plank/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0113-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/side-plank/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/side-plank/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0113-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "12c30eb6211d62af97bc1b6461742a52ad29d189c2253a1b8e9383c00dc6b422"
+  },
+  {
+    "slug": "reverse-crunch",
+    "gif": "exercise_gifs/reverse-crunch.gif",
+    "image": "exercises/reverse-crunch-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/reverse-crunch/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/reverse-crunch/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/reverse-crunch/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-reverse-crunch",
+      "slug": "reverse-crunch",
+      "name": "Reverse Crunch",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Bodyweight",
+      "primaryMuscle": "Core",
+      "secondaryMuscles": [],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/reverse-crunch/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source": {
+              "name": "Everkinetic",
+              "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0287-tension.svg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/reverse-crunch/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/reverse-crunch/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": {
+          "name": "Everkinetic",
+          "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0287-tension.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "Rasterized on a transparent 512 Ã— 512 canvas, recolored for monochrome display, and vector-traced."
+        }
+      }
+    },
+    "sha256": "5a33c7c7b10c8e9335cc2fa718935dcc88c90dec4190116e97d93392f42244c9"
+  },
+  {
+    "slug": "banded-row",
+    "gif": "exercise_gifs/banded-row.gif",
+    "image": "exercises/banded-row-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/banded-row/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/banded-row/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/banded-row/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-banded-row",
+      "slug": "banded-row",
+      "name": "Banded Row",
+      "exerciseType": "bodyweight_reps",
+      "equipment": "Resistance Band",
+      "primaryMuscle": "Back",
+      "secondaryMuscles": [
+        "Biceps",
+        "Upper Back"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/banded-row/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/banded-row/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/banded-row/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "ff5f5010373ccc7cbb7c7253e3cf43c39cd77b400e7c9a9e1f902657e12aa781"
+  },
+  {
+    "slug": "dumbbell-romanian-deadlift",
+    "gif": "exercise_gifs/dumbbell-romanian-deadlift.gif",
+    "image": "exercises/dumbbell-romanian-deadlift-diagram.png",
+    "credit": "Bryl Lim / Workout Guide; upstream Everkinetic\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dumbbell-romanian-deadlift/frame-1.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dumbbell-romanian-deadlift/frame-2.png\nhttps://raw.githubusercontent.com/bryllim/workout-guide/main/packages/workout-guide/assets/dumbbell-romanian-deadlift/frame-3.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "id": "exercise-dumbbell-romanian-deadlift",
+      "slug": "dumbbell-romanian-deadlift",
+      "name": "Dumbbell Romanian Deadlift",
+      "exerciseType": "weight_reps",
+      "equipment": "Dumbbell",
+      "primaryMuscle": "Hamstrings",
+      "secondaryMuscles": [
+        "Glutes",
+        "Lower Back"
+      ],
+      "isStretch": false,
+      "frames": [
+        {
+          "index": 1,
+          "path": "assets/dumbbell-romanian-deadlift/frame-1.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 2,
+          "path": "assets/dumbbell-romanian-deadlift/frame-2.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "index": 3,
+          "path": "assets/dumbbell-romanian-deadlift/frame-3.svg",
+          "width": 512,
+          "height": 512,
+          "format": "svg",
+          "attribution": {
+            "creator": "Bryl Lim",
+            "creatorUrl": "https://bryllim.com",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ],
+      "attribution": {
+        "creator": "Bryl Lim",
+        "creatorUrl": "https://bryllim.com",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sha256": "f6cca6114b85be8228ddf862b25ea84eb2ef505e332a606793a96ed4366e6a34"
+  },
+  {
+    "slug": "barbell-biceps-curl",
+    "gif": "exercise_gifs/barbell-biceps-curl.gif",
+    "image": "exercises/barbell-biceps-curl-diagram.png",
+    "credit": "Everkinetic / wger\nCC BY-SA 3.0\nhttps://creativecommons.org/licenses/by-sa/3.0/\nhttps://wger.de/media/exercise-images/74/Bicep-curls-1.png\nhttps://wger.de/media/exercise-images/74/Bicep-curls-2.png\nChanges: pose frames assembled into a looping GIF, 750 ms per frame, solid background. Artwork retains source license.",
+    "source": {
+      "name": "Biceps Curls With Barbell",
+      "exercise_id": 91
+    },
+    "sha256": "7582e19f1c04e5ff3c7137600fc0bd3e8af20f05585fa77390eeb6ce4f6371f7"
+  }
+]

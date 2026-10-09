@@ -2,7 +2,8 @@
 {% load static %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/assessment-result.css' %}">
+<link rel="stylesheet" href="{% static 'css/assessment-result.css' %}?v=20261009-3">
+<link rel="stylesheet" href="{% static 'css/exercise-library.css' %}?v=20261009-3">
 {% endblock %}
 
 {% block extra_js %}
@@ -27,7 +28,9 @@
         </div>
     </section>
 
-    <!-- ================= main CONTENT AREA ================= -->
+    <p>{% if fitness_profile.analysis_data.decision_source == 'local_ml' %}برنامه با مدل محلی و کنترل محدودیت‌های تمرین ساخته شد.{% else %}این برنامه با قواعد تمرینی ساخته شد.{% endif %}</p>
+{% for warning in fitness_profile.analysis_data.warnings %}<p>{{ warning }}</p>{% endfor %}
+<!-- ================= main CONTENT AREA ================= -->
     {% if program %}
 
     <!-- ۱. اولویت اول: برنامه تمرینی (بالاترین جایگاه) -->
@@ -37,6 +40,8 @@
             <span>GENERATED PROGRAM</span>
             <h2>{{ program.title }}</h2>
             <p>برنامه‌ای که بر اساس ارزیابی تو تولید شده.</p>
+            {% if fitness_profile.analysis_data.split_reason %}<p>{{ fitness_profile.analysis_data.split_reason }}</p>{% endif %}
+            {% if fitness_profile.analysis_data.personalization_summary %}<details class="exercise-tutorial"><summary>این برنامه چطور شخصی‌سازی شد؟</summary><div class="exercise-tutorial-body"><p>{{ fitness_profile.analysis_data.personalization_summary }}</p><p>{{ fitness_profile.analysis_data.unique_exercises }} حرکت متفاوت در این هفته انتخاب شده است. {% if fitness_profile.analysis_data.decision_source == 'local_ml' %}بخش‌های فعال مدل محلی، حرکات را رتبه‌بندی و ست و تکرار را پیشنهاد می‌کنند.{% else %}مدل غیرفعال یا در دسترس نیست؛ پیشنهادها با قواعد تولید شدند.{% endif %} پوشش عضلات، تنوع هفتگی و سقف زمان با قواعد کنترل می‌شوند.</p></div></details>{% endif %}
         </div>
 
         <div class="program-meta">
@@ -55,14 +60,17 @@
             <div>
                 <i class="fa-solid fa-layer-group"></i>
                 <span>تقسیم تمرینی</span>
-                <strong>{{ program.split_type }}</strong>
+                <strong>{{ fitness_profile.analysis_data.split_name|default:program.split_type }}</strong>
             </div>
         </div>
 
+        <nav class="week-summary" aria-label="روزهای برنامه">
+            {% for day in program.workout_days.all %}<a href="#workout-{{ day.id }}"><span>روز {{ day.order }}</span><strong>{{ day.title }}</strong><small>{{ day.exercises.count }} حرکت · {{ day.estimated_minutes }} دقیقه</small></a>{% endfor %}
+        </nav>
         <!-- ================= WORKOUT DAYS ================= -->
         <div class="workout-list">
             {% for day in program.workout_days.all %}
-            <article class="workout-card">
+            <article class="workout-card" id="workout-{{ day.id }}">
 
                 <div class="workout-header">
                     <div class="workout-number">{{ day.order }}</div>
@@ -79,7 +87,7 @@
                 {% if day.focus %}
                 <div class="workout-focus">
                     <i class="fa-solid fa-bullseye"></i>
-                    تمرکز: {{ day.focus }}
+                    تمرکز: {{ day.title }}
                 </div>
                 {% endif %}
 
@@ -89,6 +97,7 @@
                         <div class="exercise-index">{{ forloop.counter }}</div>
                         <div class="exercise-main">
                             <strong>{{ exercise.name }}</strong>
+                            {% if exercise.template.image %}<img class="program-exercise-photo" src="{{ exercise.template.image.url }}" alt="اجرای {{ exercise.name }}" width="200" height="120" loading="lazy">{% endif %}
                             {% if exercise.notes %}
                             <small>{{ exercise.notes }}</small>
                             {% endif %}
@@ -96,12 +105,13 @@
 
                         <div class="exercise-stats">
                             <span>{{ exercise.sets }} ست</span>
-                            <span>{{ exercise.reps }} تکرار</span>
+                            <span>{% if exercise.hold_seconds %}{{ exercise.hold_seconds }} ثانیه نگه‌داشتن{% else %}{{ exercise.reps }} تکرار{% endif %}</span>
                             {% if exercise.rest_seconds %}
                             <span>{{ exercise.rest_seconds }} ثانیه استراحت</span>
                             {% endif %}
                         </div>
                     </div>
+                    {% if exercise.template %}{% include 'dashboard/exercise_media.html' with template=exercise.template %}{% endif %}
                     {% empty %}
                     <div class="empty-exercises">
                         حرکتی برای این جلسه پیدا نشد.

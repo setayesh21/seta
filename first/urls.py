@@ -1,10 +1,18 @@
 from django.urls import path
 # from django.contrib.auth.views import LoginView
 from first import views
+from first import exercise_views
 
 app_name = 'first'
 
 urlpatterns = [
+    path('dashboard/admin/engine/', exercise_views.engine_controls, name='engine_controls'),
+    path('dashboard/admin/engine/download/<str:artifact>/', exercise_views.engine_download, name='engine_download'),
+    path('dashboard/admin/exercise-settings/', exercise_views.exercise_taxonomy, name='exercise_taxonomy'),
+    path('dashboard/admin/exercises/', exercise_views.exercise_library, name='exercise_library'),
+    path('dashboard/admin/exercises/new/', exercise_views.exercise_edit, name='exercise_create'),
+    path('dashboard/admin/exercises/<int:exercise_id>/edit/', exercise_views.exercise_edit, name='exercise_edit'),
+    path('dashboard/admin/exercises/<int:exercise_id>/toggle/', exercise_views.exercise_toggle, name='exercise_toggle'),
     # عمومی و احراز هویت
     path('', views.home, name='home'),
     path('signup/', views.signup_view, name='signup'),

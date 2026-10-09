@@ -1,0 +1,4 @@
+Django==6.0.6
+python-decouple==3.8
+Pillow==12.3.0
+django-pwa==2.0.1

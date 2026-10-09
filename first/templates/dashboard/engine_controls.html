@@ -1,0 +1,22 @@
+{% extends 'dashboard/exercise_admin_base.html' %}
+{% block title %}کنترل برنامه‌ساز | MyFit{% endblock %}
+{% block exercise_content %}
+<header class="admin-list-header"><div><span>MYFIT / LOCAL AI</span><h1>کنترل برنامه‌ساز</h1><p>نقش مدل، قواعد آموزشی و داده‌ها را از اینجا مدیریت کن.</p></div><span class="admin-status-badge {% if model_ready %}active{% else %}inactive{% endif %}">{% if model_ready %}مدل آماده است{% else %}مسیر قواعد فعال است{% endif %}</span></header>
+<div class="exercise-notice">مدل فعلی از ویژگی‌های حرکات عمومی و برچسب‌های ساخته‌شده با قواعد زیر آموزش دیده است. این داده‌ها برنامه واقعیِ تأییدشده مربی نیستند.</div>
+<div class="engine-metrics"><article class="exercise-stat"><span>نسخه مدل</span><strong>{{ report.version|default:'آموزش داده نشده' }}</strong></article><article class="exercise-stat"><span>نمونه آموزش مصنوعی</span><strong>{{ report.training_rows|default:0 }}</strong></article><article class="exercise-stat"><span>حرکت مرجع عمومی</span><strong>{{ report.training_exercises|add:report.held_out_exercises }}</strong></article></div>
+<form method="post" class="exercise-editor">{% csrf_token %}<input type="hidden" name="action" value="save">
+  {{ form.non_field_errors }}<h2>نقش مدل</h2><div class="engine-switches">{{ form.model_enabled.as_field_group }}{{ form.ranking_enabled.as_field_group }}{{ form.dose_enabled.as_field_group }}</div>
+  <p class="exercise-muted">با خاموش کردن هر بخش، همان تصمیم با قواعد انجام می‌شود. تعداد روزها، تجهیزات، محدودیت‌ها و زمان جلسه همیشه کنترل می‌شوند.</p>
+  <h2>اولویت انتخاب حرکت</h2><div class="exercise-form-grid">{% for field in form.ranking_fields %}<div class="exercise-field">{{ field.as_field_group }}</div>{% endfor %}</div>
+  <h2>قواعد آموزشی و حدود برنامه</h2><p class="exercise-muted">تغییر این اعداد، برنامه‌های ذخیره‌شده قبلی را تغییر نمی‌دهد. برای استفاده مدل از قواعد جدید، پس از ذخیره بازآموزی کن.</p>
+  {% for title, fields in form.goal_sections %}<details class="engine-goal"><summary>{{ title }}</summary><div class="exercise-form-grid">{% for field in fields %}<div class="exercise-field">{{ field.as_field_group }}</div>{% endfor %}</div></details>{% endfor %}
+  <button class="exercise-btn exercise-btn-primary" type="submit"><i class="fa-solid fa-check"></i> ذخیره تنظیمات</button>
+</form>
+<section class="exercise-editor"><h2>آموزش و داده‌ها</h2><p>بازآموزی، داده مصنوعی را با تنظیمات ذخیره‌شده بازتولید می‌کند و فقط بخش‌هایی را فعال می‌کند که آزمون را بگذرانند.</p>
+  <div class="exercise-actions"><form method="post" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').textContent='در حال آموزش…';">{% csrf_token %}<input type="hidden" name="action" value="train"><button class="exercise-btn exercise-btn-primary" type="submit"><i class="fa-solid fa-rotate"></i> بازآموزی مدل محلی</button></form>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="reset"><button class="exercise-btn exercise-btn-secondary" type="submit">بازگرداندن قواعد پیش‌فرض</button></form></div>
+  <div class="exercise-downloads">
+    <a href="{% url 'first:engine_download' 'model' %}">مدل آموزش‌دیده</a><a href="{% url 'first:engine_download' 'report' %}">گزارش آزمون</a><a href="{% url 'first:engine_download' 'catalog' %}">ویژگی‌های حرکات عمومی</a><a href="{% url 'first:engine_download' 'samples' %}">نمونه‌های آموزشی</a><a href="{% url 'first:engine_download' 'sources' %}">منشأ و مجوز داده</a>
+  </div>
+</section>
+{% endblock %}

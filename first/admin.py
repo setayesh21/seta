@@ -77,3 +77,24 @@ admin.site.register(ExpertProfile)
 from .models import CoachingRequest
 
 admin.site.register(CoachingRequest)
+
+from .models import Muscle, Equipment, MovementPattern, Restriction, ExerciseTemplate, Assessment, FitnessProfile, ProgramGeneration
+from .models import WorkoutEngineSettings
+from .local_forms import ExerciseTemplateForm, EngineSettingsForm
+
+
+@admin.register(ExerciseTemplate)
+class ExerciseTemplateAdmin(admin.ModelAdmin):
+    form = ExerciseTemplateForm
+    list_display = ['name', 'primary_muscle', 'difficulty', 'location', 'is_active']
+    list_filter = ['difficulty', 'location', 'is_active']
+    search_fields = ['name', 'slug']
+    filter_horizontal = ['secondary_muscles', 'equipment', 'restrictions']
+
+
+for model in [Muscle, Equipment, MovementPattern, Restriction, Assessment, FitnessProfile, ProgramGeneration]:
+    admin.site.register(model)
+
+@admin.register(WorkoutEngineSettings)
+class WorkoutEngineSettingsAdmin(admin.ModelAdmin):
+    form = EngineSettingsForm

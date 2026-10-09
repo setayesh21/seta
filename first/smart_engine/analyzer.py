@@ -34,7 +34,7 @@ class FitnessAnalyzer:
     def calculate_recovery_score(self):
         score = 100
 
-        sleep = float(self.assessment.sleep_hours or 7)
+        sleep = float(self.assessment.sleep_hours if self.assessment.sleep_hours is not None else 7)
 
         if sleep < 5:
             score -= 25
@@ -70,6 +70,8 @@ class FitnessAnalyzer:
             'سنگین',
             'physical',
             'standing',
+            'physical_job',
+            'standing_job',
         ]
 
         if any(word in mobility for word in physical_keywords):

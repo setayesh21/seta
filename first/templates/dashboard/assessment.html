@@ -156,8 +156,11 @@
             {% endfor %}
         </div>
 
-        <form id="assessForm" method="post" action="{% url 'first:submit_assessment' %}">
+        <form novalidate id="assessForm" method="post" action="{% url 'first:submit_assessment' %}">
+            {% if user.is_staff %}<div class="assess-admin-links"><a href="{% url 'first:exercise_library' %}"><i class="fa-solid fa-dumbbell"></i> تعریف و ویرایش حرکات</a><a href="{% url 'first:engine_controls' %}"><i class="fa-solid fa-sliders"></i> کنترل مدل و داده‌ها</a></div>{% endif %}
             {% csrf_token %}
+            {% if form.errors %}<div class="assess-errors" role="alert" tabindex="-1">
+            {{ form.non_field_errors }}{% for field in form %}{% if field.errors %}<p>{{ field.label }}: {{ field.errors|striptags }}</p>{% endif %}{% endfor %}</div>{% endif %}
 
             <!-- ============ STEP 1: اطلاعات پایه ============ -->
             <div class="assess-step" data-step="1">
@@ -165,9 +168,9 @@
 
                     <div class="assess-input-card">
                         <div class="assess-input-icon"><i class="fa-solid fa-calendar-days"></i></div>
-                        <label>سن</label>
+                        <label for="id_age">سن (برنامه خودکار برای بزرگسالان)</label>
                         <div class="assess-input-row">
-                            <input type="number" name="age" min="10" max="90" required>
+                            {{ form.age }}{{ form.age.errors }}
                             <span>سال</span>
                         </div>
                     </div>
@@ -179,23 +182,23 @@
                             <button type="button" class="assess-toggle-btn active" data-value="female">زن <i class="fa-solid fa-venus"></i></button>
                             <button type="button" class="assess-toggle-btn" data-value="male">مرد <i class="fa-solid fa-mars"></i></button>
                         </div>
-                        <input type="hidden" name="gender" value="female">
+                        <input type="hidden" name="gender" value="{{ form.gender.value|default_if_none:'female' }}">
                     </div>
 
                     <div class="assess-input-card">
                         <div class="assess-input-icon"><i class="fa-solid fa-ruler-vertical"></i></div>
-                        <label>قد</label>
+                        <label for="id_height">قد</label>
                         <div class="assess-input-row">
-                            <input type="number" name="height" min="100" max="250" required>
+                            {{ form.height }}{{ form.height.errors }}
                             <span>سانتی‌متر</span>
                         </div>
                     </div>
 
                     <div class="assess-input-card">
                         <div class="assess-input-icon"><i class="fa-solid fa-weight-scale"></i></div>
-                        <label>وزن</label>
+                        <label for="id_weight">وزن</label>
                         <div class="assess-input-row">
-                            <input type="number" name="weight" min="30" max="250" required>
+                            {{ form.weight }}{{ form.weight.errors }}
                             <span>کیلوگرم</span>
                         </div>
                     </div>
@@ -214,7 +217,7 @@
                         <span class="assess-radio-dot"></span>
                     </div>
 
-                    <div class="assess-goal-card selected" data-value="muscle_gain">
+                    <div class="assess-goal-card selected" data-value="muscle">
                         <div class="assess-goal-icon"><i class="fa-solid fa-dumbbell"></i></div>
                         <h4>عضله‌سازی</h4>
                         <p>افزایش حجم و رشد عضلات</p>
@@ -229,7 +232,7 @@
                         <span class="assess-radio-dot"></span>
                     </div>
 
-                    <div class="assess-goal-card" data-value="bulk">
+                    <div class="assess-goal-card" data-value="mass">
                         <div class="assess-goal-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
                         <h4>افزایش حجم</h4>
                         <p>افزایش حجم عضلات و وزن بدن</p>
@@ -243,7 +246,7 @@
                         <span class="assess-radio-dot"></span>
                     </div>
 
-                    <div class="assess-goal-card" data-value="beginner_start">
+                    <div class="assess-goal-card" data-value="beginner">
                         <div class="assess-goal-icon"><i class="fa-solid fa-seedling"></i></div>
                         <h4>شروع از صفر</h4>
                         <p>آغاز مسیر تناسب اندام و سلامتی</p>
@@ -251,7 +254,7 @@
                     </div>
 
                 </div>
-                <input type="hidden" name="goal" value="muscle_gain">
+                <input type="hidden" name="goal" value="{{ form.goal.value|default_if_none:'muscle' }}">
             </div>
 
             <!-- ============ STEP 3: سطح فعلی ============ -->
@@ -280,7 +283,7 @@
                     </div>
 
                 </div>
-                <input type="hidden" name="level" value="">
+                <input type="hidden" name="level" value="{{ form.level.value|default_if_none:'beginner' }}">
             </div>
 
             <!-- ============ STEP 4: سابقه تمرینی ============ -->
@@ -289,18 +292,18 @@
 
                     <div class="assess-input-card">
                         <div class="assess-input-icon"><i class="fa-solid fa-hourglass-half"></i></div>
-                        <label>سابقه تمرینی</label>
+                        <label for="id_experience_months">سابقه تمرینی</label>
                         <div class="assess-input-row">
-                            <input type="number" name="experience_months" min="0" max="600">
+                            {{ form.experience_months }}{{ form.experience_months.errors }}
                             <span>ماه</span>
                         </div>
                     </div>
 
                     <div class="assess-input-card">
                         <div class="assess-input-icon"><i class="fa-solid fa-calendar-week"></i></div>
-                        <label>تعداد جلسات در هفته</label>
+                        <label for="id_sessions_per_week">تعداد جلسات در هفته</label>
                         <div class="assess-input-row">
-                            <input type="number" name="sessions_per_week" min="0" max="14">
+                            {{ form.sessions_per_week }}{{ form.sessions_per_week.errors }}
                             <span>جلسه</span>
                         </div>
                     </div>
@@ -312,13 +315,19 @@
 <div class="assess-step" data-step="5" style="display:none;">
 
     <div class="assess-input-card" style="margin-bottom:16px;">
+        <label for="id_training_split">تقسیم روزهای تمرین</label>
+        {{ form.training_split }}{{ form.training_split.errors }}
+        <p>حالت خودکار برای مبتدی با دو یا سه جلسه، تمام بدنِ متنوع پیشنهاد می‌دهد. اگر روزهای عضلانی جدا می‌خواهی، تقسیم سینه، پشت و پا را انتخاب کن.</p>
+    </div>
+
+    <div class="assess-input-card" style="margin-bottom:16px;">
         <div class="assess-input-icon"><i class="fa-solid fa-house-chimney"></i></div>
         <label>محل تمرین</label>
         <div class="assess-toggle" data-name="training_location">
             <button type="button" class="assess-toggle-btn active" data-value="gym">باشگاه <i class="fa-solid fa-dumbbell"></i></button>
             <button type="button" class="assess-toggle-btn" data-value="home">خانه <i class="fa-solid fa-house"></i></button>
         </div>
-        <input type="hidden" name="training_location" value="gym">
+        <input type="hidden" name="training_location" value="{{ form.training_location.value|default_if_none:'gym' }}">
     </div>
 
     <!-- فیلد جدید تجهیزات به‌صورت کلاسی/کارت‌های انتخابی -->
@@ -333,8 +342,8 @@
                 </div>
                 <div class="assess-goal-card" data-value="dumbbells">
                     <div class="assess-goal-icon"><i class="fa-solid fa-dumbbell"></i></div>
-                    <h4>دمبل / کش</h4>
-                    <p>تجهیزات خانگی پایه</p>
+                    <h4>فقط دمبل</h4>
+                    <p>برای وسایل دیگر، گزینه‌های زیر را انتخاب کنید.</p>
                     <span class="assess-radio-dot"></span>
                 </div>
                 <div class="assess-goal-card" data-value="full_gym">
@@ -344,14 +353,14 @@
                     <span class="assess-radio-dot"></span>
                 </div>
             </div>
-            <input type="hidden" name="available_equipment" value="dumbbells">
+            <input type="hidden" name="available_equipment" value="{{ form.available_equipment.value|default_if_none:'none' }}"><fieldset class="assess-choices"><legend>وسایل دقیق در دسترس (همه موارد لازم)</legend>{{ form.equipment }}{{ form.equipment.errors }}</fieldset>
         </div>
 
         <div class="assess-input-card">
             <div class="assess-input-icon"><i class="fa-solid fa-clock"></i></div>
             <label>زمان هر جلسه</label>
             <div class="assess-input-row">
-                <input type="number" name="session_minutes" min="10" max="180" value="45">
+                {{ form.session_minutes }}{{ form.session_minutes.errors }}
                 <span>دقیقه</span>
             </div>
         </div>
@@ -368,17 +377,17 @@
                         <button type="button" class="assess-toggle-btn" data-value="true">دارم</button>
                         <button type="button" class="assess-toggle-btn active" data-value="false">ندارم</button>
                     </div>
-                    <input type="hidden" name="has_injury" value="false">
+                    <input type="hidden" name="has_injury" value="{{ form.has_injury.value|default_if_none:'False' }}">
                 </div>
 
                 <div class="assess-input-card" style="margin-bottom:16px;">
                     <label>توضیح آسیب‌دیدگی یا درد (اختیاری)</label>
-                    <textarea name="injury_description" class="assess-text-input" rows="3" placeholder="مثلاً درد زانو هنگام اسکات"></textarea>
+                    {{ form.injury_description }}{{ form.injury_description.errors }}<fieldset class="assess-choices"><legend>محدودیت‌ها</legend>{{ form.restrictions }}</fieldset><p>اگر آسیب یا محدودیت دارید، برنامه باید توسط مربی بررسی شود.</p>
                 </div>
 
                 <div class="assess-input-card">
                     <label>ناحیه‌ای که باید بیشتر مورد توجه باشد</label>
-                    <input type="text" name="focus_area" class="assess-text-input" placeholder="مثلاً شکم، باسن، بازو">
+                    {{ form.focus_area }}{{ form.focus_area.errors }}
                 </div>
 
             </div>
@@ -408,7 +417,7 @@
                             <span class="assess-radio-dot"></span>
                         </div>
                     </div>
-                    <input type="hidden" name="daily_activity" value="medium">
+                    <input type="hidden" name="daily_activity" value="{{ form.daily_activity.value|default_if_none:'medium' }}">
                 </div>
 
                 <div style="margin-bottom:16px;">
@@ -430,14 +439,14 @@
                             <span class="assess-radio-dot"></span>
                         </div>
                     </div>
-                    <input type="hidden" name="job_mobility" value="desk_job">
+                    <input type="hidden" name="job_mobility" value="{{ form.job_mobility.value|default_if_none:'desk_job' }}">
                 </div>
 
                 <div class="assess-input-card" style="margin-bottom:16px;">
                     <div class="assess-input-icon"><i class="fa-solid fa-bed"></i></div>
                     <label>میانگین ساعت خواب</label>
                     <div class="assess-input-row">
-                        <input type="number" name="sleep_hours" min="0" max="16" value="7">
+                        {{ form.sleep_hours }}{{ form.sleep_hours.errors }}
                         <span>ساعت</span>
                     </div>
                 </div>
@@ -458,7 +467,7 @@
                             <span class="assess-radio-dot"></span>
                         </div>
                     </div>
-                    <input type="hidden" name="stress_level" value="medium">
+                    <input type="hidden" name="stress_level" value="{{ form.stress_level.value|default_if_none:'low' }}">
                 </div>
 
             </div>

@@ -10,6 +10,10 @@ from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.http import JsonResponse
 import json
 import re
+import logging
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from .local_forms import AssessmentForm
 
 
 from .forms import (
@@ -1109,7 +1113,8 @@ def expert_detail_view(request, expert_id):
 
 @login_required
 def assessment_view(request):
-    return render(request, 'dashboard/assessment.html')
+    instance = Assessment.objects.filter(user=request.user).first()
+    return render(request, 'dashboard/assessment.html', {'form': AssessmentForm(instance=instance)})
 
 
 @login_required
@@ -1117,44 +1122,25 @@ def submit_assessment_view(request):
     if request.method != 'POST':
         return redirect('first:assessment')
 
-    goal_map = {
-        'muscle_gain': 'muscle',
-        'bulk': 'mass',
-        'beginner_start': 'beginner',
-    }
-
-    raw_goal = request.POST.get('goal')
-    goal = goal_map.get(raw_goal, raw_goal)
-
-    assessment, _ = Assessment.objects.update_or_create(
-        user=request.user,
-        defaults={
-            'age': request.POST.get('age'),
-            'gender': request.POST.get('gender'),
-            'height': request.POST.get('height'),
-            'weight': request.POST.get('weight'),
-            'goal': goal,
-            'level': request.POST.get('level'),
-            'experience_months': request.POST.get('experience_months') or 0,
-            'sessions_per_week': request.POST.get('sessions_per_week') or 0,
-            'training_location': request.POST.get('training_location'),
-            'available_equipment': request.POST.get('available_equipment', ''),
-            'session_minutes': request.POST.get('session_minutes') or 45,
-            'has_injury': request.POST.get('has_injury') == 'true',
-            'injury_description': request.POST.get('injury_description', ''),
-            'focus_area': request.POST.get('focus_area', ''),
-            'daily_activity': request.POST.get('daily_activity'),
-            'sleep_hours': request.POST.get('sleep_hours') or 7,
-            'stress_level': request.POST.get('stress_level'),
-            'job_mobility': request.POST.get('job_mobility', ''),
-        }
-    )
-
+    data = request.POST.copy()
+    data['goal'] = {'muscle_gain': 'muscle', 'bulk': 'mass', 'beginner_start': 'beginner'}.get(data.get('goal'), data.get('goal'))
+    form = AssessmentForm(data, instance=Assessment.objects.filter(user=request.user).first())
+    if not form.is_valid():
+        return render(request, 'dashboard/assessment.html', {'form': form}, status=400)
     try:
-        WorkoutGenerator(assessment).generate()
-    except Exception as error:
-        messages.error(request, 'در ساخت برنامه هوشمند خطایی رخ داد.')
-        return redirect('first:assessment')
+        with transaction.atomic():
+            assessment = form.save(commit=False)
+            assessment.user = request.user
+            assessment.save()
+            form.save_m2m()
+            WorkoutGenerator(assessment).generate()
+    except ValidationError as error:
+        form.add_error(None, ' '.join(error.messages))
+        return render(request, 'dashboard/assessment.html', {'form': form}, status=400)
+    except Exception:
+        logging.getLogger(__name__).exception('Local workout generation failed for user %s', request.user.pk)
+        form.add_error(None, 'ساخت برنامه انجام نشد؛ اطلاعات و برنامه قبلی محفوظ است. دوباره تلاش کنید.')
+        return render(request, 'dashboard/assessment.html', {'form': form}, status=500)
 
     messages.success(request, 'ارزیابیت با موفقیت ثبت شد و برنامه هوشمندت ساخته شد.')
     return redirect('first:assessment_result')
@@ -1171,7 +1157,7 @@ def assessment_result_view(request):
     program = (
         Program.objects
         .filter(athlete=request.user, program_type='smart')
-        .prefetch_related('workout_days__exercises')
+        .prefetch_related('workout_days__exercises__template')
         .order_by('-created_at')
         .first()
     )

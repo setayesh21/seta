@@ -127,6 +127,7 @@ DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+LOGIN_URL = 'first:login'
 
 PWA_APP_NAME = 'MyFit'
 PWA_APP_DESCRIPTION = 'برنامه تمرینی و تناسب اندام MyFit'

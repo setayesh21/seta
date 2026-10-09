@@ -5,6 +5,8 @@
     داشبورد | MyFit
 {% endblock %}
 
+{% block dashboard_extra_css %}<link rel="stylesheet" href="{% static 'css/exercise-library.css' %}?v=20261009-3">{% endblock %}
+
 {% block dashboard_content %}
 
 <section class="dashboard-section">
@@ -71,8 +73,9 @@
                         {% for exercise in exercises %}
                             <li>
                                 <span>{{ exercise.name }}</span>
-                                <span class="exercise-sets">{{ exercise.sets }} ست × {{ exercise.reps }} تکرار</span>
+                                <span class="exercise-sets">{{ exercise.sets }} ست × {% if exercise.hold_seconds %}{{ exercise.hold_seconds }} ثانیه{% else %}{{ exercise.reps }} تکرار{% endif %}</span>
                             </li>
+                            {% if exercise.template %}<li class="exercise-tutorial-row">{% include 'dashboard/exercise_media.html' with template=exercise.template %}</li>{% endif %}
                         {% endfor %}
                     </ul>
 
