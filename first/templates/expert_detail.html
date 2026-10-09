@@ -1,74 +1,316 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}
-    {{ expert.user.first_name|default:expert.user.username }} | MyFit
-{% endblock %}
+{% block title %}{{ expert.user.first_name|default:expert.user.username }} | متخصص MyFit{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/home.css' %}">
-<link rel="stylesheet" href="{% static 'css/experts_page.css' %}">
+<link rel="stylesheet" href="{% static 'css/expert_detail.css' %}">
 {% endblock %}
 
 {% block content %}
+<div class="expert-profile-page">
 
-<section class="ep-section" style="padding-top: 50px;">
-    <div class="container">
+    <!-- ================= EDITORIAL HERO ================= -->
+    <section class="expert-editorial-hero">
+        <div class="container">
+            <div class="expert-hero-grid">
 
-        {% if messages %}
-            {% for message in messages %}
-                <div class="form-errors" style="background: rgba(155,203,85,0.1); color: var(--accent); margin-bottom: 20px;">
-                    <p>{{ message }}</p>
-                </div>
-            {% endfor %}
-        {% endif %}
+                <div class="expert-hero-copy">
+                    <span class="expert-kicker">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        متخصص MyFit
+                    </span>
 
-        <div class="ep-detail-card">
+                    <h1>
+                        {{ expert.user.first_name|default:expert.user.username }}
+                        {% if expert.user.last_name %}
+                            <span>{{ expert.user.last_name }}</span>
+                        {% endif %}
+                    </h1>
 
-            <div class="ep-card-image" style="width: 220px; border-radius: 18px;">
-                {% if expert.profile_image %}
-                    <img src="{{ expert.profile_image.url }}" alt="{{ expert.user.first_name }}">
-                {% else %}
-                    <div class="ep-card-image-placeholder"><i class="fa-solid fa-user-tie"></i></div>
-                {% endif %}
-            </div>
+                    <div class="expert-specialty">
+                        {{ expert.get_expert_type_display }}
+                        {% if verification %}
+                            <span class="verified-badge">
+                                <i class="fa-solid fa-circle-check"></i>
+                                تأیید شده
+                            </span>
+                        {% endif %}
+                    </div>
 
-            <div>
-                <span class="ep-card-badge" style="position:static; display:inline-block; margin-bottom:10px;">
-                    {{ expert.get_expert_type_display }}
-                </span>
-
-                <h1 style="margin:0 0 10px; color:var(--text);">
-                    {{ expert.user.first_name|default:expert.user.username }}
-                </h1>
-
-                <div class="ep-card-meta" style="margin-bottom: 16px;">
-                    <span><i class="fa-solid fa-star"></i> {% if expert.review_count > 0 %}{{ expert.rating }} ({{ expert.review_count }} نظر){% else %}جدید{% endif %}</span>
-                    <span><i class="fa-solid fa-briefcase"></i> {{ expert.experience_years|default:0 }} سال تجربه</span>
-                    <span><i class="fa-solid fa-users"></i> {{ expert.client_count }} مراجع</span>
-                </div>
-
-                <p style="color: var(--muted); line-height: 1.9;">
-                    {{ expert.bio|default:"این متخصص هنوز بیوگرافی ننوشته." }}
-                </p>
-
-                {% if user.is_authenticated and user.profile.role == 'athlete' %}
-
-                    {% if already_requested %}
-                        <button class="ep-btn" disabled style="opacity:0.6;">درخواست ارسال‌شده</button>
+                    {% if expert.bio %}
+                        <p class="expert-hero-bio">{{ expert.bio|truncatewords:45 }}</p>
                     {% else %}
-                        <a href="{% url 'first:request_coaching' expert.user.id %}" class="ep-btn">
-                            درخواست همکاری <i class="fa-solid fa-arrow-left"></i>
-                        </a>
+                        <p class="expert-hero-bio">
+                            متخصصی از خانواده MyFit که آماده کمک به مسیر تمرین و پیشرفت شماست.
+                        </p>
                     {% endif %}
 
-                {% endif %}
+                    <div class="expert-hero-actions">
+                        {% if request.user.is_authenticated and is_athlete %}
+                            {% if already_requested %}
+                                <span class="expert-requested-state">
+                                    <i class="fa-solid fa-check"></i>
+                                    درخواست قبلاً ارسال شده
+                                </span>
+                            {% else %}
+                                <a href="{% url 'first:request_coaching' expert.user.id %}" class="expert-primary-btn">
+                                    درخواست مربی‌گری
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+                            {% endif %}
+                        {% elif not request.user.is_authenticated %}
+                            <a href="{% url 'first:login' %}?next={{ request.path }}" class="expert-primary-btn">
+                                ورود برای درخواست همکاری
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </a>
+                        {% endif %}
+
+                        <a href="#expert-programs" class="expert-secondary-btn">
+                            مشاهده برنامه‌ها
+                        </a>
+                    </div>
+                </div>
+
+                <div class="expert-hero-portrait-wrap">
+                    <div class="expert-portrait-frame">
+                        {% if expert.profile_image %}
+                            <img src="{{ expert.profile_image.url }}" alt="{{ expert.user.first_name|default:expert.user.username }}">
+                        {% else %}
+                            <div class="expert-portrait-placeholder">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="expert-portrait-caption">
+                        <span>MYFIT EXPERT</span>
+                        <span>{{ expert.get_expert_type_display }}</span>
+                    </div>
+                </div>
 
             </div>
-
         </div>
+    </section>
 
-    </div>
-</section>
+    <!-- ================= STATS ================= -->
+    <section class="expert-stats-section">
+        <div class="container">
+            <div class="expert-stats-grid">
+                <div class="expert-stat">
+                    <span class="expert-stat-value">{{ expert.experience_years|default:0 }}</span>
+                    <span class="expert-stat-label">سال تجربه</span>
+                </div>
+                <div class="expert-stat">
+                    <span class="expert-stat-value">{{ expert.client_count|default:0 }}</span>
+                    <span class="expert-stat-label">مراجع</span>
+                </div>
+                <div class="expert-stat">
+                    <span class="expert-stat-value">{{ program_count }}</span>
+                    <span class="expert-stat-label">برنامه منتشرشده</span>
+                </div>
+                <div class="expert-stat expert-stat-rating">
+                    <span class="expert-stat-value">
+                        {% if expert.review_count %}
+                            {{ expert.rating }}
+                        {% else %}
+                            جدید
+                        {% endif %}
+                    </span>
+                    <span class="expert-stat-label">
+                        {% if expert.review_count %}
+                            <i class="fa-solid fa-star"></i> از {{ expert.review_count }} نظر
+                        {% else %}
+                            هنوز نظری ثبت نشده
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ================= ABOUT / VIDEO ================= -->
+    <section class="expert-editorial-section">
+        <div class="container">
+            <div class="expert-section-heading">
+                <span class="expert-section-number">01</span>
+                <div>
+                    <span class="expert-section-eyebrow">PROFILE</span>
+                    <h2>درباره متخصص</h2>
+                </div>
+            </div>
+
+            <div class="expert-about-grid">
+                <article class="expert-about-copy">
+                    <p class="expert-lead">
+                        مسیر درست فقط از تمرین بیشتر نمی‌گذرد؛ از انتخاب درست شروع می‌شود.
+                    </p>
+                    <p>
+                        {{ expert.bio|default:"این متخصص هنوز توضیحات تکمیلی پروفایل خود را ثبت نکرده است."|linebreaksbr }}
+                    </p>
+                </article>
+
+                {% if expert.introduction_video %}
+                    <div class="expert-video-card">
+                        <video controls preload="metadata">
+                            <source src="{{ expert.introduction_video.url }}">
+                            مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
+                        </video>
+                        <div class="expert-video-label">
+                            <i class="fa-solid fa-play"></i>
+                            ویدئوی معرفی متخصص
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="expert-philosophy-card">
+                        <span class="expert-philosophy-mark">“</span>
+                        <p>تخصص، زمانی ارزشمند است که به یک مسیر شخصی و قابل اجرا تبدیل شود.</p>
+                        <span class="expert-philosophy-caption">MYFIT EXPERT PROFILE</span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= EXPERT PROGRAMS ================= -->
+    <section class="expert-programs-section" id="expert-programs">
+        <div class="container">
+            <div class="expert-section-heading expert-section-heading-light">
+                <span class="expert-section-number">02</span>
+                <div>
+                    <span class="expert-section-eyebrow">PROGRAMS</span>
+                    <h2>برنامه‌های این متخصص</h2>
+                </div>
+            </div>
+
+            {% if programs %}
+                <div class="expert-program-editorial-list">
+                    {% for program in programs %}
+                        <article class="expert-program-row">
+                            <div class="expert-program-index">{{ forloop.counter|stringformat:"02d" }}</div>
+                            <div class="expert-program-main">
+                                <span class="expert-program-type">
+                                    {{ program.get_goal_display|default:program.program_type|default:"برنامه تمرینی" }}
+                                </span>
+                                <h3>{{ program.title }}</h3>
+                                {% if program.description %}
+                                    <p>{{ program.description|truncatewords:28 }}</p>
+                                {% endif %}
+                                <div class="expert-program-meta">
+                                    {% if program.level %}<span><i class="fa-solid fa-layer-group"></i>{{ program.get_level_display }}</span>{% endif %}
+                                    <span><i class="fa-solid fa-calendar-days"></i>{{ program.sessions_per_week }} جلسه در هفته</span>
+                                    <span><i class="fa-solid fa-clock"></i>{{ program.duration_weeks }} هفته</span>
+                                </div>
+                            </div>
+                            <div class="expert-program-arrow">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="expert-empty-state expert-empty-state-dark">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <h3>هنوز برنامه‌ای منتشر نشده</h3>
+                    <p>برنامه‌های این متخصص پس از انتشار در این بخش نمایش داده می‌شوند.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- ================= CREDENTIALS ================= -->
+    <section class="expert-editorial-section">
+        <div class="container">
+            <div class="expert-section-heading">
+                <span class="expert-section-number">03</span>
+                <div>
+                    <span class="expert-section-eyebrow">CREDENTIALS</span>
+                    <h2>اعتبار و تخصص</h2>
+                </div>
+            </div>
+
+            <div class="expert-credentials-grid">
+                <div class="expert-credential-card">
+                    <div class="expert-credential-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div>
+                        <strong>تأیید هویت MyFit</strong>
+                        <p>{% if verification %}هویت و مدارک این متخصص توسط MyFit تأیید شده است.{% else %}اطلاعات تأیید عمومی این متخصص در دسترس نیست.{% endif %}</p>
+                    </div>
+                </div>
+                <div class="expert-credential-card">
+                    <div class="expert-credential-icon"><i class="fa-solid fa-medal"></i></div>
+                    <div>
+                        <strong>{{ expert.get_expert_type_display }}</strong>
+                        <p>حوزه تخصصی ثبت‌شده در پروفایل متخصص.</p>
+                    </div>
+                </div>
+                <div class="expert-credential-card">
+                    <div class="expert-credential-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <div>
+                        <strong>{{ expert.experience_years|default:0 }} سال تجربه</strong>
+                        <p>سابقه فعالیت ثبت‌شده در MyFit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="expert-reviews-section">
+        <div class="container">
+            <div class="expert-section-heading">
+                <span class="expert-section-number">04</span>
+                <div>
+                    <span class="expert-section-eyebrow">REVIEWS</span>
+                    <h2>نظر ورزشکاران</h2>
+                </div>
+            </div>
+
+            {% if expert.review_count %}
+                <div class="expert-review-summary">
+                    <div class="expert-review-score">{{ expert.rating }}</div>
+                    <div>
+                        <div class="expert-stars" aria-label="امتیاز {{ expert.rating }} از 5">
+                            {% for i in "12345" %}<i class="fa-solid fa-star"></i>{% endfor %}
+                        </div>
+                        <p>{{ expert.review_count }} نظر ثبت شده</p>
+                    </div>
+                </div>
+            {% else %}
+                <div class="expert-empty-state">
+                    <i class="fa-regular fa-comment-dots"></i>
+                    <h3>هنوز نظری ثبت نشده</h3>
+                    <p>اولین تجربه‌های همکاری با این متخصص بعداً در این بخش نمایش داده می‌شوند.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="expert-final-cta">
+        <div class="container">
+            <div class="expert-final-cta-inner">
+                <div>
+                    <span class="expert-section-eyebrow">YOUR NEXT STEP</span>
+                    <h2>آماده‌ای مسیر تمرینت رو جدی‌تر شروع کنی؟</h2>
+                    <p>اگر این متخصص برای هدفت مناسبه، می‌تونی درخواست مربی‌گری ارسال کنی.</p>
+                </div>
+
+                {% if request.user.is_authenticated and is_athlete and not already_requested %}
+                    <a href="{% url 'first:request_coaching' expert.user.id %}" class="expert-primary-btn expert-primary-btn-light">
+                        درخواست مربی‌گری
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                {% elif already_requested %}
+                    <span class="expert-requested-state expert-requested-state-light">
+                        <i class="fa-solid fa-check"></i>
+                        درخواست ارسال شده
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+{% block footer %}
 {% endblock %}

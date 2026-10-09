@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'first.apps.FirstConfig',
+    'pwa',
 ]
 
 MIDDLEWARE = [
@@ -126,3 +127,23 @@ DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+PWA_APP_NAME = 'MyFit'
+PWA_APP_DESCRIPTION = 'برنامه تمرینی و تناسب اندام MyFit'
+PWA_APP_THEME_COLOR = '#7BAE3F'
+PWA_APP_BACKGROUND_COLOR = '#F6F7F5'
+PWA_APP_DISPLAY = 'standalone'
+PWA_APP_SCOPE = '/'
+PWA_APP_START_URL = '/'
+PWA_APP_ICONS = [
+    {
+        'src': '/static/images/icon-192.png',
+        'sizes': '192x192',
+        'type': 'image/png',
+    },
+    {
+        'src': '/static/images/icon-512.png',
+        'sizes': '512x512',
+        'type': 'image/png',
+    },
+]

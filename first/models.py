@@ -1,3 +1,5 @@
+#first/models.py
+
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.conf import settings
@@ -1330,3 +1332,85 @@ class SiteCustomization(models.Model):
 
     def __str__(self):
         return 'Site customization'
+
+# =========================================================
+# PUBLIC PROGRAMS
+# برنامه‌های عمومی و آماده سایت
+# =========================================================
+
+class PublicProgram(models.Model):
+
+    GOAL_CHOICES = [
+        ('mass', 'افزایش حجم'),
+        ('fat_loss', 'چربی‌سوزی'),
+        ('strength', 'افزایش قدرت'),
+        ('fitness', 'تناسب اندام'),
+    ]
+
+    LEVEL_CHOICES = [
+        ('beginner', 'مبتدی'),
+        ('intermediate', 'متوسط'),
+        ('advanced', 'پیشرفته'),
+    ]
+
+    title = models.CharField(
+        max_length=150,
+        verbose_name='عنوان برنامه'
+    )
+
+    description = models.TextField(
+        blank=True,
+        verbose_name='توضیحات'
+    )
+
+    goal = models.CharField(
+        max_length=30,
+        choices=GOAL_CHOICES,
+        verbose_name='هدف'
+    )
+
+    level = models.CharField(
+        max_length=20,
+        choices=LEVEL_CHOICES,
+        default='beginner',
+        verbose_name='سطح'
+    )
+
+    duration_weeks = models.PositiveIntegerField(
+        default=6,
+        verbose_name='مدت برنامه به هفته'
+    )
+
+    sessions_per_week = models.PositiveIntegerField(
+        default=3,
+        verbose_name='جلسه در هفته'
+    )
+
+    # مسیر تصویر نسبت به پوشه static
+    image = models.CharField(
+        max_length=255,
+        blank=True,
+        default='images/program-default.webp',
+        verbose_name='تصویر'
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name='فعال'
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'برنامه عمومی'
+        verbose_name_plural = 'برنامه‌های عمومی'
+
+    def __str__(self):
+        return self.title

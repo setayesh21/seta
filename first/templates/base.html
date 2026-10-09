@@ -1,4 +1,5 @@
 {% load static %}
+{% load pwa %}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 
@@ -30,6 +31,8 @@
     <link rel="stylesheet" href="{% static 'css/theme.css' %}">
 
     {% block extra_css %}{% endblock %}
+
+    {% progressive_web_app_meta %}
 
 </head>
 

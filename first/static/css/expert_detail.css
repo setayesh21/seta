@@ -1,0 +1,1258 @@
+/* =========================================================
+   MYFIT — EXPERT PROFILE
+   Premium visual language + editorial layout
+   Uses existing MyFit theme variables.
+   ========================================================= */
+
+.expert-profile-page {
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.expert-profile-page .container {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+/* ---------- HERO ---------- */
+.expert-editorial-hero {
+    padding: 125px 0 75px;
+    background:
+        radial-gradient(circle at 82% 20%, rgba(155,203,85,.12), transparent 28%),
+        radial-gradient(circle at 15% 80%, rgba(123,174,63,.08), transparent 26%),
+        var(--bg);
+}
+
+.expert-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr);
+    gap: 70px;
+    align-items: center;
+    direction: ltr;
+}
+
+.expert-hero-copy {
+    direction: rtl;
+    max-width: 680px;
+}
+
+.expert-kicker,
+.expert-section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .16em;
+}
+
+.expert-kicker {
+    padding: 8px 12px;
+    border: 1px solid rgba(123,174,63,.25);
+    border-radius: 999px;
+    background: rgba(123,174,63,.06);
+    letter-spacing: .03em;
+}
+
+.expert-hero-copy h1 {
+    margin: 22px 0 10px;
+    font-size: clamp(48px, 6vw, 86px);
+    line-height: .98;
+    letter-spacing: -.055em;
+    font-weight: 950;
+}
+
+.expert-hero-copy h1 span {
+    display: block;
+    color: var(--accent);
+}
+
+.expert-specialty {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.expert-hero-bio {
+    max-width: 620px;
+    margin: 24px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2;
+}
+
+.expert-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.expert-primary-btn,
+.expert-secondary-btn {
+    min-height: 50px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: 900;
+    transition: .25s ease;
+}
+
+.expert-primary-btn {
+    background: var(--accent);
+    color: var(--primary);
+    box-shadow: 0 14px 35px rgba(123,174,63,.18);
+}
+
+.expert-primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 42px rgba(123,174,63,.25);
+}
+
+.expert-secondary-btn {
+    color: var(--text);
+    border: 1px solid rgba(128,128,128,.18);
+    background: rgba(255,255,255,.035);
+}
+
+.expert-secondary-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(123,174,63,.45);
+}
+
+.expert-requested-state {
+    min-height: 50px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 14px;
+    background: rgba(123,174,63,.11);
+    color: var(--accent);
+    font-weight: 900;
+}
+
+.expert-hero-portrait-wrap {
+    direction: rtl;
+}
+
+.expert-portrait-frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-width: 440px;
+    margin-inline-start: auto;
+    overflow: hidden;
+    border-radius: 4px 70px 4px 70px;
+    background: var(--surface);
+    border: 1px solid rgba(128,128,128,.16);
+    box-shadow: 0 35px 80px rgba(0,0,0,.14);
+}
+
+.expert-portrait-frame::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(255,255,255,.24);
+    pointer-events: none;
+}
+
+.expert-portrait-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.expert-portrait-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background:
+        linear-gradient(145deg, rgba(123,174,63,.18), transparent 55%),
+        var(--surface);
+    color: var(--accent);
+    font-size: 90px;
+}
+
+.expert-portrait-caption {
+    max-width: 440px;
+    margin: 12px 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .13em;
+}
+
+/* ---------- STATS ---------- */
+.expert-stats-section {
+    border-block: 1px solid rgba(128,128,128,.13);
+    background: var(--surface);
+}
+
+.expert-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.expert-stat {
+    min-height: 135px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-inline-start: 1px solid rgba(128,128,128,.12);
+}
+
+.expert-stat:first-child {
+    border-inline-start: 0;
+}
+
+.expert-stat-value {
+    font-size: 30px;
+    font-weight: 950;
+    letter-spacing: -.03em;
+}
+
+.expert-stat-label {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.expert-stat-rating .expert-stat-label i {
+    color: var(--accent);
+}
+
+/* ---------- EDITORIAL SECTIONS ---------- */
+.expert-editorial-section,
+.expert-reviews-section {
+    padding: 105px 0;
+}
+
+.expert-section-heading {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 22px;
+    align-items: start;
+    margin-bottom: 48px;
+    direction: ltr;
+}
+
+.expert-section-heading > div {
+    direction: rtl;
+}
+
+.expert-section-number {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 950;
+    padding-top: 7px;
+}
+
+.expert-section-heading h2 {
+    margin: 7px 0 0;
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+}
+
+.expert-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.expert-about-copy {
+    direction: rtl;
+}
+
+.expert-about-copy p {
+    color: var(--muted);
+    line-height: 2.05;
+    font-size: 15px;
+}
+
+.expert-about-copy .expert-lead {
+    margin-top: 0;
+    color: var(--text);
+    font-size: 25px;
+    line-height: 1.7;
+    font-weight: 900;
+}
+
+.expert-video-card,
+.expert-philosophy-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 330px;
+    border-radius: 4px 50px 4px 50px;
+    background: var(--surface);
+    border: 1px solid rgba(128,128,128,.14);
+}
+
+.expert-video-card video {
+    width: 100%;
+    height: 330px;
+    display: block;
+    object-fit: cover;
+}
+
+.expert-video-label {
+    position: absolute;
+    inset-inline: 18px;
+    bottom: 18px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(16,20,18,.78);
+    color: #fff;
+    backdrop-filter: blur(12px);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.expert-philosophy-card {
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    direction: rtl;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(123,174,63,.13), transparent 32%),
+        var(--surface);
+}
+
+.expert-philosophy-mark {
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-size: 90px;
+    line-height: .5;
+}
+
+.expert-philosophy-card p {
+    max-width: 470px;
+    margin: 35px 0 25px;
+    font-size: 25px;
+    line-height: 1.8;
+    font-weight: 900;
+}
+
+.expert-philosophy-caption {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .16em;
+}
+
+/* ---------- PROGRAMS ---------- */
+.expert-programs-section {
+    padding: 105px 0;
+    background: #111613;
+    color: #f2f5f1;
+}
+
+.expert-section-heading-light .expert-section-eyebrow,
+.expert-section-heading-light .expert-section-number {
+    color: #9bcb55;
+}
+
+.expert-program-editorial-list {
+    border-top: 1px solid rgba(255,255,255,.14);
+}
+
+.expert-program-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 50px;
+    gap: 25px;
+    align-items: center;
+    padding: 30px 0;
+    direction: ltr;
+    border-bottom: 1px solid rgba(255,255,255,.11);
+    transition: .25s ease;
+}
+
+.expert-program-row:hover {
+    padding-inline: 12px;
+    background: rgba(255,255,255,.025);
+}
+
+.expert-program-index {
+    color: #60706a;
+    font-size: 13px;
+    font-weight: 950;
+}
+
+.expert-program-main {
+    direction: rtl;
+}
+
+.expert-program-type {
+    color: #9bcb55;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.expert-program-main h3 {
+    margin: 7px 0;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.expert-program-main p {
+    max-width: 700px;
+    margin: 0 0 13px;
+    color: #929b95;
+    line-height: 1.9;
+    font-size: 13px;
+}
+
+.expert-program-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    color: #aab3ad;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.expert-program-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.expert-program-meta i {
+    color: #9bcb55;
+}
+
+.expert-program-arrow {
+    color: #9bcb55;
+    font-size: 18px;
+}
+
+/* ---------- CREDENTIALS ---------- */
+.expert-credentials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.expert-credential-card {
+    min-height: 170px;
+    padding: 25px;
+    display: flex;
+    gap: 17px;
+    align-items: flex-start;
+    border: 1px solid rgba(128,128,128,.14);
+    border-radius: 20px;
+    background: var(--surface);
+}
+
+.expert-credential-icon {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(123,174,63,.10);
+    color: var(--accent);
+}
+
+.expert-credential-card strong {
+    display: block;
+    direction: rtl;
+    font-size: 15px;
+}
+
+.expert-credential-card p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    direction: rtl;
+    line-height: 1.8;
+    font-size: 12px;
+}
+
+/* ---------- REVIEWS ---------- */
+.expert-review-summary {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    border: 1px solid rgba(128,128,128,.14);
+    border-radius: 22px;
+    background: var(--surface);
+    direction: rtl;
+    text-align: center;
+}
+
+.expert-review-score {
+    font-size: 55px;
+    line-height: 1;
+    font-weight: 950;
+}
+
+.expert-stars {
+    color: var(--accent);
+    letter-spacing: 3px;
+}
+
+.expert-review-summary p {
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ---------- EMPTY ---------- */
+.expert-empty-state {
+    padding: 55px 25px;
+    text-align: center;
+    border: 1px dashed rgba(128,128,128,.22);
+    border-radius: 22px;
+    background: var(--surface);
+}
+
+.expert-empty-state-dark {
+    background: rgba(255,255,255,.025);
+    border-color: rgba(255,255,255,.12);
+}
+
+.expert-empty-state i {
+    color: var(--accent);
+    font-size: 30px;
+}
+
+.expert-empty-state h3 {
+    margin: 15px 0 7px;
+    font-size: 19px;
+}
+
+.expert-empty-state p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.expert-empty-state-dark p {
+    color: #929b95;
+}
+
+/* ---------- FINAL CTA ---------- */
+.expert-final-cta {
+    padding: 70px 0;
+    background: #111613;
+    color: #f2f5f1;
+}
+
+.expert-final-cta-inner {
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    border: 1px solid rgba(155,203,85,.18);
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(155,203,85,.08), rgba(255,255,255,.025));
+    direction: rtl;
+}
+
+.expert-final-cta h2 {
+    margin: 8px 0;
+    font-size: clamp(27px, 4vw, 45px);
+    line-height: 1.2;
+}
+
+.expert-final-cta p {
+    margin: 0;
+    color: #929b95;
+}
+
+.expert-primary-btn-light {
+    flex-shrink: 0;
+}
+
+.expert-requested-state-light {
+    background: rgba(155,203,85,.12);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .expert-hero-grid,
+    .expert-about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expert-hero-portrait-wrap {
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .expert-portrait-frame,
+    .expert-portrait-caption {
+        margin-inline: auto;
+    }
+
+    .expert-credentials-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .expert-profile-page .container {
+        width: min(100% - 28px, 1180px);
+    }
+
+    .expert-editorial-hero,
+    .expert-editorial-section,
+    .expert-reviews-section,
+    .expert-programs-section {
+        padding: 75px 0;
+    }
+
+    .expert-hero-grid {
+        gap: 40px;
+    }
+
+    .expert-hero-copy h1 {
+        font-size: clamp(43px, 15vw, 65px);
+    }
+
+    .expert-hero-bio {
+        font-size: 14px;
+    }
+
+    .expert-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .expert-primary-btn,
+    .expert-secondary-btn,
+    .expert-requested-state {
+        width: 100%;
+    }
+
+    .expert-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .expert-stat {
+        min-height: 105px;
+        padding: 18px 10px;
+        border-bottom: 1px solid rgba(128,128,128,.12);
+    }
+
+    .expert-stat:nth-child(odd) {
+        border-inline-start: 0;
+    }
+
+    .expert-stat-value {
+        font-size: 24px;
+    }
+
+    .expert-section-heading {
+        grid-template-columns: 45px 1fr;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .expert-about-copy .expert-lead,
+    .expert-philosophy-card p {
+        font-size: 21px;
+    }
+
+    .expert-program-row {
+        grid-template-columns: 45px 1fr 25px;
+        gap: 10px;
+        padding: 24px 0;
+    }
+
+    .expert-program-main h3 {
+        font-size: 19px;
+    }
+
+    .expert-program-meta {
+        gap: 10px 15px;
+    }
+
+    .expert-final-cta-inner {
+        padding: 30px 22px;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: right;
+    }
+}
+
+@media (max-width: 420px) {
+    .expert-portrait-frame {
+        border-radius: 4px 40px 4px 40px;
+    }
+
+    .expert-portrait-frame::after {
+        inset: 10px;
+    }
+
+    .expert-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* =========================================================
+   MYFIT EXPERT PROFILE — COMPACT CLIENT-FIRST
+   این بخش را آخر expert_detail.css قرار بده
+   ========================================================= */
+
+/* ---------- کلیت صفحه ---------- */
+
+.expert-profile-page .container {
+    width: min(1180px, calc(100% - 40px));
+}
+
+
+/* ---------- HERO ---------- */
+
+.expert-editorial-hero {
+    padding: 54px 0 46px;
+}
+
+.expert-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 390px);
+    gap: 52px;
+}
+
+.expert-hero-copy h1 {
+    margin: 15px 0 8px;
+    font-size: clamp(44px, 5.4vw, 76px);
+}
+
+.expert-hero-bio {
+    margin-top: 17px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.expert-hero-actions {
+    margin-top: 22px;
+}
+
+.expert-portrait-frame {
+    max-width: 390px;
+    aspect-ratio: 4 / 4.7;
+    border-radius: 4px 52px 4px 52px;
+    box-shadow: 0 24px 55px rgba(0,0,0,.13);
+}
+
+.expert-portrait-caption {
+    max-width: 390px;
+    margin-top: 8px;
+}
+
+
+/* ---------- آمار سریع ---------- */
+
+.expert-stat {
+    min-height: 108px;
+    padding: 18px 15px;
+}
+
+.expert-stat-value {
+    font-size: 27px;
+}
+
+.expert-stat-label {
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+
+/* ---------- فاصله بین بخش‌ها ---------- */
+
+.expert-editorial-section,
+.expert-reviews-section {
+    padding: 62px 0;
+}
+
+.expert-programs-section {
+    padding: 62px 0;
+}
+
+.expert-final-cta {
+    padding: 50px 0;
+}
+
+.expert-section-heading {
+    margin-bottom: 30px;
+}
+
+.expert-section-heading h2 {
+    font-size: clamp(28px, 3.4vw, 44px);
+}
+
+
+/* ---------- درباره متخصص ---------- */
+
+.expert-about-grid {
+    gap: 38px;
+}
+
+.expert-about-copy .expert-lead {
+    font-size: 21px;
+    line-height: 1.65;
+    margin-bottom: 12px;
+}
+
+.expert-about-copy p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.expert-video-card,
+.expert-philosophy-card {
+    min-height: 270px;
+    border-radius: 4px 38px 4px 38px;
+}
+
+.expert-video-card video {
+    height: 270px;
+}
+
+.expert-philosophy-card {
+    padding: 32px;
+}
+
+.expert-philosophy-mark {
+    font-size: 70px;
+}
+
+.expert-philosophy-card p {
+    margin: 25px 0 18px;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+
+/* ---------- برنامه‌ها ---------- */
+
+.expert-program-row {
+    grid-template-columns: 55px 1fr 32px;
+    gap: 17px;
+    padding: 21px 0;
+}
+
+.expert-program-main h3 {
+    margin: 5px 0;
+    font-size: 20px;
+}
+
+.expert-program-main p {
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+.expert-program-meta {
+    gap: 8px 15px;
+    font-size: 10px;
+}
+
+
+/* ---------- اعتبارها ---------- */
+
+.expert-credentials-grid {
+    gap: 13px;
+}
+
+.expert-credential-card {
+    min-height: 140px;
+    padding: 20px;
+    gap: 13px;
+}
+
+.expert-credential-icon {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+}
+
+.expert-credential-card strong {
+    font-size: 14px;
+}
+
+.expert-credential-card p {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ---------- نظرات ---------- */
+
+.expert-review-summary {
+    max-width: 500px;
+    padding: 27px;
+}
+
+
+/* ---------- CTA ---------- */
+
+.expert-final-cta-inner {
+    padding: 30px 34px;
+    gap: 25px;
+    border-radius: 22px;
+}
+
+.expert-final-cta h2 {
+    font-size: clamp(24px, 3.3vw, 38px);
+}
+
+.expert-final-cta p {
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .expert-profile-page .container {
+        width: min(100% - 32px, 760px);
+    }
+
+    .expert-editorial-hero {
+        padding: 38px 0 36px;
+    }
+
+    .expert-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .expert-hero-copy {
+        max-width: none;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .expert-specialty {
+        justify-content: center;
+    }
+
+    .expert-hero-bio {
+        max-width: 650px;
+    }
+
+    .expert-hero-actions {
+        justify-content: center;
+    }
+
+    .expert-hero-portrait-wrap {
+        width: min(100%, 360px);
+        margin: 0 auto;
+    }
+
+    .expert-portrait-frame {
+        max-width: none;
+    }
+
+    .expert-portrait-caption {
+        max-width: none;
+    }
+
+    .expert-about-grid {
+        gap: 25px;
+    }
+
+    .expert-credentials-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .expert-profile-page .container {
+        width: min(100% - 24px, 520px);
+    }
+
+    .expert-editorial-hero {
+        padding: 26px 0 30px;
+    }
+
+    .expert-hero-grid {
+        gap: 24px;
+    }
+
+    .expert-kicker {
+        font-size: 9px;
+    }
+
+    .expert-hero-copy h1 {
+        margin: 11px 0 7px;
+        font-size: clamp(39px, 13vw, 58px);
+    }
+
+    .expert-specialty {
+        font-size: 14px;
+    }
+
+    .expert-hero-bio {
+        margin-top: 12px;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .expert-hero-actions {
+        width: 100%;
+        margin-top: 17px;
+        gap: 8px;
+    }
+
+    .expert-primary-btn,
+    .expert-secondary-btn,
+    .expert-requested-state {
+        min-height: 44px;
+        padding-inline: 15px;
+        font-size: 12px;
+    }
+
+    .expert-hero-portrait-wrap {
+        width: min(100%, 300px);
+    }
+
+    .expert-portrait-frame {
+        aspect-ratio: 4 / 4.5;
+        border-radius: 4px 42px 4px 42px;
+    }
+
+    /* آمار موبایل جمع‌وجور و دو ستونه */
+    .expert-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .expert-stat {
+        min-height: 82px;
+        padding: 13px 8px;
+    }
+
+    .expert-stat:nth-child(odd) {
+        border-inline-start: 0;
+    }
+
+    .expert-stat:nth-child(n+3) {
+        border-top: 1px solid rgba(128,128,128,.11);
+    }
+
+    .expert-stat-value {
+        font-size: 22px;
+    }
+
+    .expert-stat-label {
+        font-size: 9px;
+    }
+
+
+    /* فاصله سکشن‌ها در موبایل */
+    .expert-editorial-section,
+    .expert-reviews-section,
+    .expert-programs-section {
+        padding: 42px 0;
+    }
+
+    .expert-section-heading {
+        grid-template-columns: 35px 1fr;
+        gap: 9px;
+        margin-bottom: 22px;
+    }
+
+    .expert-section-number {
+        font-size: 9px;
+    }
+
+    .expert-section-heading h2 {
+        font-size: 27px;
+    }
+
+
+    /* About */
+    .expert-about-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .expert-about-copy .expert-lead {
+        font-size: 19px;
+        line-height: 1.6;
+    }
+
+    .expert-about-copy p {
+        font-size: 13px;
+    }
+
+    .expert-video-card,
+    .expert-philosophy-card {
+        min-height: 220px;
+        border-radius: 4px 30px 4px 30px;
+    }
+
+    .expert-video-card video {
+        height: 220px;
+    }
+
+    .expert-philosophy-card {
+        padding: 25px;
+    }
+
+    .expert-philosophy-mark {
+        font-size: 55px;
+    }
+
+    .expert-philosophy-card p {
+        margin: 18px 0 14px;
+        font-size: 18px;
+    }
+
+
+    /* Programs */
+    .expert-program-row {
+        grid-template-columns: 32px 1fr 18px;
+        gap: 9px;
+        padding: 17px 0;
+    }
+
+    .expert-program-index {
+        font-size: 9px;
+    }
+
+    .expert-program-main h3 {
+        font-size: 16px;
+    }
+
+    .expert-program-main p {
+        font-size: 11px;
+        line-height: 1.65;
+    }
+
+    .expert-program-meta {
+        gap: 6px 10px;
+        font-size: 9px;
+    }
+
+    .expert-program-arrow {
+        font-size: 12px;
+    }
+
+
+    /* Credentials */
+    .expert-credential-card {
+        min-height: 105px;
+        padding: 15px;
+    }
+
+    .expert-credential-icon {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .expert-credential-card strong {
+        font-size: 13px;
+    }
+
+    .expert-credential-card p {
+        font-size: 10px;
+    }
+
+
+    /* CTA */
+    .expert-final-cta {
+        padding: 34px 0;
+    }
+
+    .expert-final-cta-inner {
+        padding: 24px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+    }
+
+    .expert-final-cta h2 {
+        font-size: 25px;
+    }
+
+    .expert-final-cta p {
+        font-size: 11px;
+    }
+
+    .expert-final-cta .expert-primary-btn,
+    .expert-final-cta .expert-requested-state {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .expert-profile-page .container {
+        width: min(100% - 18px, 360px);
+    }
+
+    .expert-hero-portrait-wrap {
+        width: min(100%, 270px);
+    }
+
+    .expert-hero-copy h1 {
+        font-size: 38px;
+    }
+
+    .expert-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .expert-primary-btn,
+    .expert-secondary-btn,
+    .expert-requested-state {
+        width: 100%;
+    }
+}

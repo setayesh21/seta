@@ -13,8 +13,8 @@
 
 {% block content %}
 <main class="ep-all-page">
-<section class="ep-all-list-section">
-        <div class="ep-all-list-head">
+    <section class="ep-all-list-section">
+        <header class="ep-all-list-head">
             <div class="ep-all-list-heading">
                 <div class="ep-all-kicker">
                     <i class="fa-solid fa-users"></i>
@@ -22,11 +22,11 @@
                 </div>
 
                 <div class="ep-all-title-row">
-                    <h1>همه متخصصان MyFit</h1>
+                    <h1>همه متخصصان</h1>
                     <span class="ep-all-total">{{ total_count }} متخصص</span>
                 </div>
 
-                <p>پروفایل، سابقه، امتیاز و اطلاعات تکمیلی متخصصان را قبل از انتخاب بررسی کنید.</p>
+                <p>متخصص مناسب خودت را پیدا کن و قبل از انتخاب، پروفایلش را بررسی کن.</p>
             </div>
 
             <div class="ep-all-list-actions">
@@ -37,15 +37,17 @@
 
                 <form method="get" class="ep-all-search">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" name="q" value="{{ query }}" placeholder="جستجوی نام یا بیوگرافی...">
+                    <input type="text" name="q" value="{{ query }}" placeholder="نام یا بیوگرافی متخصص...">
                     <button type="submit">جستجو</button>
                 </form>
             </div>
-        </div>
+        </header>
 
         <div class="ep-all-cards-grid">
             {% for expert in experts %}
             <article class="ep-all-profile-card">
+                <div class="ep-all-card-accent"></div>
+
                 <div class="ep-all-profile-top">
                     <div class="ep-all-avatar">
                         {% if expert.profile_image %}
@@ -73,49 +75,41 @@
 
                 <div class="ep-all-profile-stats">
                     <span>
-                        <i class="fa-solid fa-briefcase"></i>
                         <strong>{{ expert.experience_years|default:0 }}</strong>
-                        سال تجربه
+                        <small>سال تجربه</small>
                     </span>
-
                     <span>
-                        <i class="fa-solid fa-users"></i>
                         <strong>{{ expert.client_count|default:0 }}</strong>
-                        مراجع
+                        <small>مراجع</small>
                     </span>
-
                     <span>
-                        <i class="fa-solid fa-comment-dots"></i>
                         <strong>{{ expert.review_count|default:0 }}</strong>
-                        نظر
+                        <small>نظر</small>
                     </span>
                 </div>
 
-                <div class="ep-all-bio-wrap">
-                    <div class="ep-all-section-label">
-                        <i class="fa-solid fa-file-lines"></i>
-                        درباره متخصص
-                    </div>
-
-                    <p class="ep-all-bio">
-                        {{ expert.bio|default:"این متخصص هنوز بیوگرافی خود را تکمیل نکرده است."|truncatewords:70 }}
-                    </p>
-                </div>
+                <p class="ep-all-bio">
+                    {{ expert.bio|default:"این متخصص هنوز بیوگرافی خود را تکمیل نکرده است."|truncatewords:32 }}
+                </p>
 
                 <div class="ep-all-card-footer">
                     <span class="ep-all-profile-status">
                         <i class="fa-solid fa-circle-check"></i>
-                        پروفایل متخصص
+                        متخصص MyFit
                     </span>
 
-                    <a href="{% url 'first:expert_detail' expert.user.id %}" class="ep-btn ep-all-profile-btn">
+                    <a href="{% url 'first:expert_detail' expert.user.id %}" class="ep-all-profile-btn">
                         مشاهده پروفایل
                         <i class="fa-solid fa-arrow-left"></i>
                     </a>
                 </div>
             </article>
             {% empty %}
-                <div class="ep-all-empty">متخصصی با این مشخصات پیدا نشد.</div>
+                <div class="ep-all-empty">
+                    <i class="fa-solid fa-user-slash"></i>
+                    <strong>متخصصی پیدا نشد</strong>
+                    <span>عبارت جستجو را تغییر بده و دوباره امتحان کن.</span>
+                </div>
             {% endfor %}
         </div>
     </section>

@@ -127,7 +127,7 @@
 <!-- =========================================================
      GOALS
 ========================================================= -->
-<section class="features-section">
+<!-- <section class="features-section">
     <div class="container">
 
         <div class="section-heading">
@@ -190,7 +190,7 @@
 
         </div>
     </div>
-</section>
+</section> -->
 
 
 <!-- =========================================================
@@ -251,7 +251,7 @@
                         <span><i class="fa-regular fa-calendar"></i> ۴ جلسه در هفته</span>
                         <span><i class="fa-regular fa-clock"></i> ۶ هفته</span>
                     </div>
-                    <a href="{% url 'first:assessment' %}" class="card-link">
+                    <a href="#" class="card-link">
                         شروع برنامه
                         <i class="fa-solid fa-arrow-left"></i>
                     </a>
@@ -275,7 +275,7 @@
                         <span><i class="fa-regular fa-calendar"></i> ۴ جلسه در هفته</span>
                         <span><i class="fa-regular fa-clock"></i> ۸ هفته</span>
                     </div>
-                    <a href="{% url 'first:assessment' %}" class="card-link">
+                    <a href="#" class="card-link">
                         شروع برنامه
                         <i class="fa-solid fa-arrow-left"></i>
                     </a>
@@ -299,7 +299,7 @@
                         <span><i class="fa-regular fa-calendar"></i> ۳ جلسه در هفته</span>
                         <span><i class="fa-regular fa-clock"></i> ۶ هفته</span>
                     </div>
-                    <a href="{% url 'first:assessment' %}" class="card-link">
+                    <a href="#" class="card-link">
                         شروع برنامه
                         <i class="fa-solid fa-arrow-left"></i>
                     </a>
@@ -322,7 +322,7 @@
                         <span><i class="fa-solid fa-wand-magic-sparkles"></i> شخصی‌سازی‌شده</span>
                         <span><i class="fa-regular fa-clock"></i> چند دقیقه</span>
                     </div>
-                    <a href="{% url 'first:assessment' %}" class="card-link">
+                    <a href="#" class="card-link">
                         پیدا کردن برنامه من
                         <i class="fa-solid fa-arrow-left"></i>
                     </a>
@@ -402,7 +402,7 @@
                 <p>اگر ترجیح می‌دهی با یک متخصص پیش بروی، انتخابش را به خودت بسپار.</p>
             </div>
 
-            <a href="{% url 'first:show_all' 'experts' %}" class="section-link">
+            <a href="{% url 'first:experts_all' %}" class="section-link">
                 مشاهده همه متخصصان
                 <i class="fa-solid fa-arrow-left"></i>
             </a>
@@ -410,85 +410,43 @@
 
         <div class="experts-grid">
 
-            <article class="expert-card">
-                <div class="expert-image-wrapper">
-                    <img src="{% static 'images/expert-1.webp' %}" alt="مربی بدنسازی MyFit" class="expert-image">
-                    <span class="expert-verified"><i class="fa-solid fa-circle-check"></i></span>
-                </div>
-                <div class="expert-content">
-                    <span class="expert-type">مربی بدنسازی</span>
-                    <h3>متخصص بدنسازی</h3>
-                    <p>طراحی برنامه تمرینی و کمک به افزایش عملکرد.</p>
-                    <div class="expert-meta">
-                        <span><i class="fa-solid fa-star"></i> ۴.۹</span>
-                        <span><i class="fa-solid fa-users"></i> ورزشکاران MyFit</span>
+            {% for expert in featured_experts %}
+                <article class="expert-card">
+                    <div class="expert-image-wrapper">
+                        {% if expert.profile_image %}
+                            <img src="{{ expert.profile_image.url }}"
+                                 alt="{{ expert.user.first_name|default:expert.user.username }}"
+                                 class="expert-image">
+                        {% else %}
+                            <div class="expert-image"
+                                 style="display:flex;align-items:center;justify-content:center;font-size:48px;opacity:.5;">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                        {% endif %}
                     </div>
-                    <a href="{% url 'first:show_all' 'experts' %}" class="card-link">
-                        مشاهده متخصصان
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="expert-card">
-                <div class="expert-image-wrapper">
-                    <img src="{% static 'images/expert-2.webp' %}" alt="متخصص تغذیه MyFit" class="expert-image">
-                    <span class="expert-verified"><i class="fa-solid fa-circle-check"></i></span>
-                </div>
-                <div class="expert-content">
-                    <span class="expert-type">متخصص تغذیه</span>
-                    <h3>متخصص تغذیه</h3>
-                    <p>برنامه غذایی متناسب با هدف و شرایط زندگی.</p>
-                    <div class="expert-meta">
-                        <span><i class="fa-solid fa-star"></i> ۵.۰</span>
-                        <span><i class="fa-solid fa-users"></i> ورزشکاران MyFit</span>
+                    <div class="expert-content">
+                        <span class="expert-type">{{ expert.get_expert_type_display }}</span>
+                        <h3>{{ expert.user.first_name|default:expert.user.username }}</h3>
+                        <p>{{ expert.bio|default:"متخصص MyFit آماده همراهی با شماست."|truncatewords:12 }}</p>
+                        <div class="expert-meta">
+                            <span>
+                                <i class="fa-solid fa-star"></i>
+                                {% if expert.review_count > 0 %}{{ expert.rating }}{% else %}جدید{% endif %}
+                            </span>
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                {{ expert.client_count|default:0 }} مراجع
+                            </span>
+                        </div>
+                        <a href="{% url 'first:expert_detail' expert.user.id %}" class="card-link">
+                            مشاهده پروفایل
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
                     </div>
-                    <a href="{% url 'first:show_all' 'experts' %}" class="card-link">
-                        مشاهده متخصصان
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="expert-card">
-                <div class="expert-image-wrapper">
-                    <img src="{% static 'images/expert-3.webp' %}" alt="مربی فیتنس MyFit" class="expert-image">
-                    <span class="expert-verified"><i class="fa-solid fa-circle-check"></i></span>
-                </div>
-                <div class="expert-content">
-                    <span class="expert-type">مربی فیتنس</span>
-                    <h3>مربی فیتنس</h3>
-                    <p>تمرین‌های تخصصی برای تناسب اندام و فرم‌دهی.</p>
-                    <div class="expert-meta">
-                        <span><i class="fa-solid fa-star"></i> ۴.۸</span>
-                        <span><i class="fa-solid fa-users"></i> ورزشکاران MyFit</span>
-                    </div>
-                    <a href="{% url 'first:show_all' 'experts' %}" class="card-link">
-                        مشاهده متخصصان
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="expert-card">
-                <div class="expert-image-wrapper">
-                    <img src="{% static 'images/expert-4.webp' %}" alt="مربی یوگا MyFit" class="expert-image">
-                    <span class="expert-verified"><i class="fa-solid fa-circle-check"></i></span>
-                </div>
-                <div class="expert-content">
-                    <span class="expert-type">مربی یوگا</span>
-                    <h3>مربی یوگا</h3>
-                    <p>تمرین برای انعطاف، تعادل و ریکاوری بهتر.</p>
-                    <div class="expert-meta">
-                        <span><i class="fa-solid fa-star"></i> ۴.۹</span>
-                        <span><i class="fa-solid fa-users"></i> ورزشکاران MyFit</span>
-                    </div>
-                    <a href="{% url 'first:show_all' 'experts' %}" class="card-link">
-                        مشاهده متخصصان
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </article>
+                </article>
+            {% empty %}
+                <p class="dashboard-empty">هنوز متخصصی ثبت نشده است.</p>
+            {% endfor %}
 
         </div>
     </div>

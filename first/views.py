@@ -32,6 +32,8 @@ from .models import (
     AdminProfile,
     Article,
     SiteCustomization,
+    PublicProgram,
+
 )
 from .smart_engine.workout_generator import WorkoutGenerator
 from django.db.models import Q, Count
@@ -657,7 +659,36 @@ def reject_expert_view(
 
 
 def programs_view(request):
-    return render(request, 'programs.html')
+
+    goal = request.GET.get('goal', 'all')
+
+    programs = PublicProgram.objects.filter(
+        is_active=True
+    )
+
+    # فیلتر بر اساس هدف
+    if goal in ['mass', 'fat_loss', 'strength', 'fitness']:
+        programs = programs.filter(goal=goal)
+
+    goal_titles = {
+        'all': 'همه برنامه‌ها',
+        'mass': 'برنامه‌های افزایش حجم',
+        'fat_loss': 'برنامه‌های چربی‌سوزی',
+        'strength': 'برنامه‌های افزایش قدرت',
+        'fitness': 'برنامه‌های تناسب اندام',
+    }
+
+    context = {
+        'programs': programs,
+        'selected_goal': goal,
+        'page_title': goal_titles.get(goal, 'همه برنامه‌ها'),
+    }
+
+    return render(
+        request,
+        'programs.html',
+        context
+    )
 
 
 from django.db.models import Q
@@ -1003,25 +1034,73 @@ def experts_all_view(request):
     })
 
 
+from django.shortcuts import get_object_or_404, render
+from django.db.models import Count
+
+from .models import ExpertProfile, ExpertVerification, CoachingRequest, Program
+
+
 def expert_detail_view(request, expert_id):
     expert = get_object_or_404(
-        ExpertProfile.objects.filter(
-            user__expert_verification__status='approved'),
-        user_id=expert_id
-    )    
+        ExpertProfile.objects.select_related('user'),
+        user_id=expert_id,
+    )
+
+    verification = ExpertVerification.objects.filter(
+        expert=expert.user,
+        status='approved',
+    ).first()
+
+    programs = (
+    Program.objects
+    .filter(
+        expert=expert.user,
+        is_active=True,
+    )
+    .order_by('-created_at')
+    )
+
+    # Fallback for older databases/models where Program.status may not exist yet.
+    try:
+        programs = (
+            Program.objects
+            .filter(expert=expert.user, is_active=True, status='published')
+            .order_by('-created_at')
+        )
+    except Exception:
+        programs = (
+            Program.objects
+            .filter(expert=expert.user, is_active=True)
+            .order_by('-created_at')
+        )
+
     already_requested = False
+    is_athlete = False
 
     if request.user.is_authenticated:
-        already_requested = CoachingRequest.objects.filter(
-            athlete=request.user,
-            expert_id=expert_id,
-            status__in=['pending', 'accepted'],
-        ).exists()
+        try:
+            is_athlete = request.user.profile.role == 'athlete'
+        except Exception:
+            is_athlete = False
 
-    return render(request, 'expert_detail.html', {
+        if is_athlete:
+            already_requested = CoachingRequest.objects.filter(
+                athlete=request.user,
+                expert=expert.user,
+                status__in=['pending', 'accepted'],
+            ).exists()
+
+    context = {
         'expert': expert,
+        'verification': verification,
+        'programs': programs,
+        'program_count': programs.count(),
         'already_requested': already_requested,
-    })
+        'is_athlete': is_athlete,
+    }
+
+    return render(request, 'expert_detail.html', context)
+
 
 
 # ==========================================
