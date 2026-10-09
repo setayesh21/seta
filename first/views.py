@@ -531,7 +531,7 @@ def expert_dashboard_view(request):
 
     user = request.user
     active_programs = Program.objects.filter(expert=user, is_active=True)
-    anaged_athletes = User.objects.filter(assigned_programs__expert=user).distinct()    
+    managed_athletes = User.objects.filter(assigned_programs__expert=user).distinct()    
     pending_requests = CoachingRequest.objects.filter(expert=user, status='pending').select_related('athlete')
 
     if request.method == 'POST':

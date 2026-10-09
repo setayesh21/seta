@@ -443,7 +443,9 @@ class Program(models.Model):
     athlete = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name='programs'
+        related_name='programs',
+        null=True,
+        blank=True,
     )
 
     expert = models.ForeignKey(
@@ -462,17 +464,25 @@ class Program(models.Model):
     program_type = models.CharField(
         max_length=20,
         choices=[
+            ('standard', 'برنامه استاندارد MyFit'),
             ('smart', 'برنامه هوشمند'),
             ('expert', 'برنامه متخصص'),
             ('manual', 'برنامه دستی'),
         ],
-        default='smart'
+        default='smart', db_index=True
     )
 
     split_type = models.CharField(
         max_length=40,
         default='full_body'
     )
+
+    description = models.TextField(blank=True)
+    goal = models.CharField(blank=True, db_index=True, max_length=50)
+    level = models.CharField(blank=True, db_index=True, max_length=30)
+    location = models.CharField(max_length=20, choices=[('gym', 'باشگاه'), ('home', 'خانه'), ('both', 'خانه و باشگاه')], default='gym')
+    requirements = models.JSONField(blank=True, default=list, help_text='تجهیزات یا نیازمندی‌های برنامه')
+    session_duration = models.PositiveIntegerField(blank=True, null=True, help_text='مدت تقریبی هر جلسه به دقیقه')
 
     duration_weeks = models.PositiveIntegerField(
         default=4
@@ -495,7 +505,7 @@ class Program(models.Model):
     )
 
     def __str__(self):
-        return f"{self.title} - {self.athlete.username}"
+        return f"{self.title} - {self.athlete.username if self.athlete else 'عمومی'}"
 
 
 # =========================================================
