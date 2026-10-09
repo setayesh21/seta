@@ -48,8 +48,15 @@ class WorkoutGenerator:
             max_exercises
         )
 
+
     def get_focus_key(self, focus):
         focus = focus.lower()
+
+        if 'بالاتنه' in focus:
+            return 'upper'
+
+        if 'پایین' in focus:
+            return 'lower'
 
         if 'پوش' in focus:
             return 'push'
@@ -59,12 +66,6 @@ class WorkoutGenerator:
 
         if 'پا' in focus or 'لگ' in focus:
             return 'legs'
-
-        if 'بالاتنه' in focus:
-            return 'upper'
-
-        if 'پایین' in focus:
-            return 'lower'
 
         return 'full_body'
 

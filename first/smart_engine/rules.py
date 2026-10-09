@@ -1,3 +1,4 @@
+#rules.py
 GOAL_RULES = {
     'muscle': {
         'name': 'عضله‌سازی',
