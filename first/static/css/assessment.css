@@ -908,3 +908,626 @@
         border-radius: 20px !important;
     }
 }
+
+
+/* =========================================================
+   ASSESSMENT FIXES: MULTI-SELECT DROPDOWNS + LONG FORM SCROLL
+   ========================================================= */
+
+/* Keep the assessment card in the normal page flow on desktop.
+   Long steps must grow with the document instead of clipping the header. */
+@media (min-width: 1201px) {
+    .assess-hero {
+        min-height: 100vh;
+        height: auto !important;
+        overflow: visible !important;
+        align-items: flex-start;
+    }
+
+    .assess-panel-wrap {
+        position: absolute !important;
+        top: 32px !important;
+        right: 5% !important;
+        transform: none !important;
+        width: min(690px, 44vw);
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .assess-card {
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .assess-hero-content {
+        position: fixed !important;
+        top: 50% !important;
+    }
+}
+
+/* Native fieldsets are preserved for Django validation and form submission,
+   but visually replaced by the dropdown controls. */
+.assess-native-choice-source {
+    display: none !important;
+}
+
+.assess-multiselect {
+    position: relative;
+    margin: 16px 0;
+    color: var(--text);
+    direction: rtl;
+    z-index: 5;
+}
+
+.assess-multiselect-label {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.assess-multiselect-trigger {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 15px;
+    border: 1px solid var(--border, rgba(128,128,128,.22));
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    text-align: right;
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.assess-multiselect-trigger:hover,
+.assess-multiselect.is-open .assess-multiselect-trigger {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.assess-multiselect-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted);
+}
+
+.assess-multiselect.has-selection .assess-multiselect-value {
+    color: var(--text);
+}
+
+.assess-multiselect-trigger > i {
+    flex: 0 0 auto;
+    color: var(--accent);
+    transition: transform .2s ease;
+}
+
+.assess-multiselect.is-open .assess-multiselect-trigger > i {
+    transform: rotate(180deg);
+}
+
+.assess-multiselect-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid var(--border, rgba(128,128,128,.22));
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 14px 35px rgba(0,0,0,.14);
+    z-index: 100;
+}
+
+.assess-multiselect-menu[hidden] {
+    display: none !important;
+}
+
+.assess-multiselect-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.assess-multiselect-menu li {
+    margin: 0;
+    padding: 0;
+}
+
+.assess-multiselect-menu label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.assess-multiselect-menu label:hover {
+    background: var(--bg);
+}
+
+.assess-multiselect-menu input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    accent-color: var(--accent);
+}
+
+.assess-multiselect-menu > fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* Smaller screens: keep document scrolling natural and avoid clipping dropdowns. */
+@media (max-width: 1200px) {
+    .assess-hero,
+    .assess-panel-wrap,
+    .assess-card {
+        overflow: visible !important;
+    }
+    .assess-card {
+        max-height: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .assess-multiselect-menu {
+        max-height: 220px;
+    }
+    .assess-card-top {
+        flex-wrap: wrap;
+    }
+}
+/* ==========================================
+   MYFIT - MULTI SELECT DROPDOWN
+   ========================================== */
+
+.assess-choices[hidden],
+.assess-input-card[hidden],
+.assess-step[data-step="5"]
+[data-name="available_equipment"][hidden] {
+    display: none !important;
+}
+
+.assess-multiselect-fieldset {
+    position: relative !important;
+    min-width: 0;
+    overflow: visible !important;
+    padding: 12px 0 0 !important;
+    margin: 12px 0 16px !important;
+    border: 0 !important;
+    background: transparent !important;
+    z-index: 40;
+}
+
+.assess-multiselect-fieldset > legend {
+    display: block;
+    float: none;
+    width: auto;
+    padding: 0;
+    margin: 0 0 8px;
+    color: var(--text, #19231b);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.assess-multiselect {
+    position: relative;
+    width: 100%;
+    direction: rtl;
+}
+
+.assess-multiselect-trigger {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    border: 1px solid var(--border, #d6ddd3);
+    border-radius: 12px;
+
+    background: var(--surface, #fff);
+    color: var(--text, #19231b);
+
+    font: inherit;
+    text-align: right;
+    cursor: pointer;
+}
+
+.assess-multiselect-value {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.assess-multiselect-arrow {
+    flex-shrink: 0;
+    font-size: 20px;
+    color: var(--accent, #7bab3f);
+    transition: transform .2s ease;
+}
+
+.assess-multiselect.is-open
+.assess-multiselect-arrow {
+    transform: rotate(180deg);
+}
+
+/* لیست واقعی که به پایین باز می‌شود */
+.assess-multiselect-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+
+    max-height: 270px;
+    overflow-y: auto;
+
+    padding: 8px;
+
+    border: 1px solid var(--border, #d6ddd3);
+    border-radius: 12px;
+
+    background: var(--surface, #fff);
+    color: var(--text, #19231b);
+
+    box-shadow: 0 14px 35px rgba(0, 0, 0, .22);
+    z-index: 9999;
+}
+
+.assess-multiselect-menu[hidden] {
+    display: none !important;
+}
+
+.assess-multiselect-menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.assess-multiselect-menu li {
+    margin: 0;
+    padding: 0;
+}
+
+.assess-multiselect-menu label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 40px;
+    padding: 9px 10px;
+
+    border-radius: 8px;
+    color: var(--text, #19231b);
+    cursor: pointer;
+}
+
+.assess-multiselect-menu label:hover {
+    background: var(--bg, rgba(120, 150, 100, .12));
+}
+
+.assess-multiselect-menu input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: var(--accent, #7bab3f);
+}
+
+/* جلوگیری از بریده شدن لیست کشویی */
+.assess-card,
+.assess-panel-wrap {
+    overflow: visible !important;
+}
+
+.assess-card {
+    height: auto !important;
+    max-height: none !important;
+}
+
+
+/* ==========================================
+   MYFIT - DARK BACKGROUND IN BOTH THEMES
+   ========================================== */
+
+html:has(.assess-panel-wrap),
+body:has(.assess-panel-wrap) {
+    background: #101412 !important;
+    min-height: 100%;
+}
+
+body:has(.assess-panel-wrap) {
+    min-height: 100vh;
+}
+
+body:has(.assess-panel-wrap) main,
+body:has(.assess-panel-wrap) #content,
+body:has(.assess-panel-wrap) #main-content,
+body:has(.assess-panel-wrap) .main-content,
+body:has(.assess-panel-wrap) .content,
+body:has(.assess-panel-wrap) .content-wrapper,
+body:has(.assess-panel-wrap) .page-content,
+body:has(.assess-panel-wrap) .dashboard-content {
+    background: transparent !important;
+}
+
+.assess-hero,
+[data-theme="light"] .assess-hero,
+[data-theme="dark"] .assess-hero {
+    background: #101412 !important;
+}
+
+/* ==========================================
+   STEP 5 & 6 — CONDITIONAL VISIBILITY
+   ========================================== */
+
+.assess-equipment-section[hidden],
+.assess-input-card[hidden],
+.assess-old-equipment-grid[hidden],
+.assess-old-equipment-label[hidden],
+.assess-multiselect-menu[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   MULTI-SELECT DROPDOWN
+   ========================================== */
+
+.assess-choices {
+    position: relative;
+    overflow: visible !important;
+    min-width: 0;
+    z-index: 40;
+}
+
+.assess-multiselect {
+    position: relative;
+    width: 100%;
+    direction: rtl;
+}
+
+.assess-multiselect-trigger {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    border: 1px solid var(--border, #39483b);
+    border-radius: 12px;
+
+    background: var(--surface, #19201c);
+    color: var(--text, #edf2eb);
+
+    font: inherit;
+    text-align: right;
+    cursor: pointer;
+}
+
+.assess-multiselect-value {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.assess-multiselect-arrow {
+    color: var(--accent, #9bcb55);
+    font-size: 20px;
+    transition: transform .2s ease;
+}
+
+.assess-multiselect.is-open
+.assess-multiselect-arrow {
+    transform: rotate(180deg);
+}
+
+.assess-multiselect-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+
+    max-height: 260px;
+    overflow-y: auto;
+
+    padding: 8px;
+
+    border: 1px solid var(--border, #39483b);
+    border-radius: 12px;
+
+    background: var(--surface, #19201c);
+    color: var(--text, #edf2eb);
+
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .25);
+    z-index: 9999;
+}
+
+.assess-multiselect-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.assess-multiselect-menu li {
+    margin: 0;
+    padding: 0;
+}
+
+.assess-multiselect-menu label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.assess-multiselect-menu label:hover {
+    background: var(--bg, rgba(120, 150, 100, .12));
+}
+
+.assess-multiselect-menu input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: var(--accent, #9bcb55);
+}
+
+.assess-hero,
+.assess-panel-wrap,
+.assess-card,
+.assess-step {
+    overflow: visible !important;
+}
+
+/* =========================================================
+   MYFIT FIX — WORKING HOME EQUIPMENT / INJURY DROPDOWNS
+   Appended overrides; existing page styles remain in place.
+   ========================================================= */
+.assess-choices[hidden],
+.assess-input-card[hidden],
+.assess-goal-grid[hidden],
+.assess-step label[hidden],
+.assess-multiselect-menu[hidden] {
+    display: none !important;
+}
+
+.assess-multiselect-fieldset {
+    position: relative !important;
+    min-width: 0;
+    overflow: visible !important;
+    z-index: 40;
+}
+
+.assess-multiselect-fieldset > legend {
+    display: block;
+    float: none;
+    width: auto;
+    margin-bottom: 8px;
+    color: var(--text, #edf2eb);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.assess-multiselect {
+    position: relative;
+    width: 100%;
+    direction: rtl;
+}
+
+.assess-multiselect-trigger {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    border: 1px solid var(--border, rgba(128,128,128,.25));
+    border-radius: 12px;
+    background: var(--surface, #19201c);
+    color: var(--text, #edf2eb);
+    font: inherit;
+    font-size: 13px;
+    text-align: right;
+    cursor: pointer;
+}
+
+.assess-multiselect-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.assess-multiselect-arrow {
+    flex: 0 0 auto;
+    color: var(--accent, #9bcb55);
+    font-size: 20px;
+    line-height: 1;
+    transition: transform .2s ease;
+}
+
+.assess-multiselect.is-open .assess-multiselect-arrow {
+    transform: rotate(180deg);
+}
+
+.assess-multiselect-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    max-height: 270px;
+    overflow: auto;
+    padding: 8px;
+    border: 1px solid var(--border, rgba(128,128,128,.25));
+    border-radius: 12px;
+    background: var(--surface, #19201c);
+    color: var(--text, #edf2eb);
+    box-shadow: 0 14px 35px rgba(0,0,0,.22);
+    z-index: 9999;
+}
+
+.assess-multiselect-menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.assess-multiselect-menu li {
+    margin: 0;
+    padding: 0;
+}
+
+.assess-multiselect-menu label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    color: var(--text, #edf2eb);
+    cursor: pointer;
+}
+
+.assess-multiselect-menu label:hover {
+    background: var(--bg, rgba(120,150,100,.12));
+}
+
+.assess-multiselect-menu input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    accent-color: var(--accent, #9bcb55);
+}
+
+/* Dropdown must not get clipped by the form card. */
+.assess-card,
+.assess-panel-wrap,
+.assess-step,
+.assess-choices {
+    overflow: visible !important;
+}
+

@@ -2,8 +2,8 @@
 {% load static %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/assessment-result.css' %}?v=20261009-3">
-<link rel="stylesheet" href="{% static 'css/exercise-library.css' %}?v=20261009-3">
+<link rel="stylesheet" href="{% static 'css/assessment-result.css' %}?v=20261010-1">
+<link rel="stylesheet" href="{% static 'css/exercise-library.css' %}?v=20261010-1">
 {% endblock %}
 
 {% block extra_js %}
@@ -16,16 +16,28 @@
 
     <!-- ================= HERO ================= -->
     <section class="result-hero">
+
+        <img
+            class="result-hero-image"
+            src="/static/images/result-hero.png"
+            alt=""
+            aria-hidden="true"
+        >
+
         <div class="result-hero-content">
             <span class="result-eyebrow">MYFIT SMART ENGINE</span>
+
             <h1>برنامه‌ات آماده‌ست</h1>
+
             <p>
                 MyFit اطلاعات ارزیابیت رو تحلیل کرد و مسیر تمرینی اختصاصی تو رو ساخت.
             </p>
         </div>
+
         <div class="result-hero-icon">
             <i class="fa-solid fa-dumbbell"></i>
         </div>
+
     </section>
 
     <p>{% if fitness_profile.analysis_data.decision_source == 'local_ml' %}برنامه با مدل محلی و کنترل محدودیت‌های تمرین ساخته شد.{% else %}این برنامه با قواعد تمرینی ساخته شد.{% endif %}</p>

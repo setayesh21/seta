@@ -131,7 +131,8 @@ class WorkoutGenerator:
             'recovery_score': profile['recovery_score'], 'recovery_level': profile['recovery_level'],
             'training_capacity': profile['training_capacity'], 'recommended_split': split['type'],
             'volume_multiplier': profile['volume_multiplier'], 'intensity_multiplier': profile['intensity_multiplier'],
-            'recommended_volume': count, 'recommended_intensity': profile['intensity_multiplier'],
+            'recommended_volume': str(count),
+            'recommended_intensity': str(profile['intensity_multiplier']),
             'summary': profile['summary'], 'analysis_data': profile, 'engine_version': model.version})
         ProgramGeneration.objects.create(user=self.assessment.user, assessment=self.assessment, program=program,
             engine_version=model.version, status='completed', result_data={'input': profile, 'split': split, 'decisions': decisions})
