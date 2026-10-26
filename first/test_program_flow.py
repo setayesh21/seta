@@ -40,7 +40,7 @@ class ProgramFlowTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'نقشهٔ درگیری عضلات')
         self.assertNotContains(response, 'pd-exercise-check')
-        self.assertContains(response, 'افزودن به پروفایل', status_code=200) if False else None
+        self.assertContains(response, 'ورود و افزودن به پروفایل')
 
     def test_login_required_and_get_is_read_only(self):
         response = self.client.post(self.add_url)

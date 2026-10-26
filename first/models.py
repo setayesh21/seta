@@ -510,6 +510,12 @@ class Program(models.Model):
         auto_now=True
     )
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['athlete', 'source_public_program'],
+                                    name='one_public_program_per_athlete'),
+        ]
+
     def __str__(self):
         return f"{self.title} - {self.athlete.username if self.athlete else 'عمومی'}"
 

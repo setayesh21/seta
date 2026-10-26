@@ -35,7 +35,7 @@
     <div class="pf-analytics" aria-label="نمودارهای تحلیلی هدف تمرینی">
       <div class="pf-analytics-heading"><span>PROGRAM DNA</span><strong>پروفایل عملکرد</strong><small>نمایش راهنما بر اساس هدف برنامه</small></div>
       <div class="pf-donut-area">
-        <div class="pf-donut" style="--first:{{ goal_mix.0.1 }};--second:{{ goal_mix.1.1 }};" role="img" aria-label="ترکیب نسبی اهداف برنامه"><div><i class="fa-solid fa-chart-pie"></i><strong>{{ program.get_goal_display }}</strong><small>هدف اصلی</small></div></div>
+        <div class="pf-donut" style="--first:{{ goal_mix.0.1 }}%;--second-end:{{ goal_mix.0.1|add:goal_mix.1.1 }}%;" role="img" aria-label="ترکیب نسبی اهداف برنامه"><div><i class="fa-solid fa-chart-pie"></i><strong>{{ program.get_goal_display }}</strong><small>هدف اصلی</small></div></div>
         <div class="pf-legend">
           {% for label, value in goal_mix %}
           <div class="pf-legend-row"><span class="pf-legend-dot pf-color-{{ forloop.counter }}"></span><span>{{ label }}</span><strong>{{ value }}٪</strong></div>

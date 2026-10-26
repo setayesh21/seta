@@ -9,6 +9,10 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        migrations.AddConstraint(model_name='program',
+            constraint=models.UniqueConstraint(fields=('athlete', 'source_public_program'),
+                name='one_public_program_per_athlete')),
+
         migrations.AddField(
             model_name='program',
             name='source_public_program',
