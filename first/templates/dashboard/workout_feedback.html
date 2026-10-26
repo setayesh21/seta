@@ -1,0 +1,103 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% load static %}
+{% block title %}بازخورد تمرین | MyFit{% endblock %}
+
+{% block dashboard_extra_css %}
+<link rel="stylesheet" href="{% static 'css/workout-feedback.css' %}?v=2">
+{% endblock %}
+
+{% block dashboard_content %}
+<section class="workout-feedback-page">
+  <div class="wf-main">
+    <header class="wf-hero">
+      <div class="wf-hero-copy">
+        <p class="wf-eyebrow">MYFIT / TRAINING FEEDBACK</p>
+        <h1>بازخورد تمرین</h1>
+        <p>لطفاً بعد از اتمام تمرین، حس و شرایط خود را با ما به اشتراک بگذار.</p>
+      </div>
+      <div class="wf-date">
+        <span class="wf-date-icon" aria-hidden="true">▦</span>
+        <span><small>تاریخ تمرین</small><strong>{{ workout_log.date|date:"Y/m/d" }}</strong></span>
+      </div>
+    </header>
+
+    {% if messages %}
+      {% for message in messages %}<div class="wf-message">{{ message }}</div>{% endfor %}
+    {% endif %}
+
+    <div class="wf-layout">
+      <main class="wf-form-card">
+        <div class="wf-card-heading">
+          <h2><span class="wf-title-icon" aria-hidden="true">▤</span> ثبت بازخورد تمرین</h2>
+          <span class="wf-form-kicker">SESSION REVIEW</span>
+        </div>
+
+        <form method="post" class="wf-form">
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+
+          <div class="wf-fields">
+            {% for field in form %}
+              <div class="wf-field {% if field.name == 'notes' or field.name == 'comment' or field.name == 'comments' or field.name == 'description' %}wf-field-wide{% endif %}">
+                <label for="{{ field.id_for_label }}">
+                  {% if 'intensity' in field.name or 'difficulty' in field.name or 'شدت' in field.label %}<span class="wf-label-icon" aria-hidden="true">ϟ</span>
+                  {% elif 'fatigue' in field.name or 'tired' in field.name or 'خست' in field.label %}<span class="wf-label-icon" aria-hidden="true">☻</span>
+                  {% elif 'sleep' in field.name or 'خواب' in field.label %}<span class="wf-label-icon" aria-hidden="true">☾</span>
+                  {% elif 'energy' in field.name or 'انرژی' in field.label %}<span class="wf-label-icon" aria-hidden="true">ϟ</span>
+                  {% elif 'nutrition' in field.name or 'غذ' in field.label %}<span class="wf-label-icon" aria-hidden="true">♜</span>
+                  {% elif field.field.widget.input_type == 'checkbox' %}<span class="wf-label-icon" aria-hidden="true">✓</span>
+                  {% elif field.name == 'notes' or field.name == 'comment' or field.name == 'comments' or field.name == 'description' %}<span class="wf-label-icon" aria-hidden="true">✎</span>
+                  {% endif %}
+                  {{ field.label }}{% if field.field.required %}<span aria-hidden="true" style="color:#dc5261"> *</span>{% endif %}
+                </label>
+
+                {% if field.field.widget.input_type == 'checkbox' %}
+                  <label class="wf-check" for="{{ field.id_for_label }}">{{ field }} <span>تمرین را طبق برنامه انجام دادم</span></label>
+                {% elif field.name == 'intensity' or field.name == 'rating' or field.name == 'workout_rating' %}
+                  {{ field }}
+                {% else %}
+                  {{ field }}
+                {% endif %}
+
+                {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                {% if field.errors %}<div class="wf-error">{{ field.errors }}</div>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="wf-actions">
+            <a href="{% url 'first:athlete_dashboard' %}" class="wf-btn wf-btn-secondary"><span aria-hidden="true">←</span> بازگشت به داشبورد</a>
+            <button type="submit" class="wf-btn wf-btn-primary">ثبت بازخورد <span aria-hidden="true">➤</span></button>
+          </div>
+        </form>
+      </main>
+
+      <aside class="wf-side-card">
+        <div class="wf-side-head"><span class="wf-status-dot"></span> جزئیات تمرین امروز</div>
+        <div class="wf-muscle">
+          <small>▮▮ گروه عضلانی</small>
+          <strong>{% firstof workout_log.workout.name workout_log.workout.title workout_log.title "تمرین امروز" %}</strong>
+        </div>
+        <div class="wf-stats">
+          <div class="wf-stat">
+            <span class="wf-stat-symbol" aria-hidden="true">◴</span>
+            <small>مدت زمان</small>
+            <strong>{% firstof workout_log.duration "—" %}{% if workout_log.duration %} دقیقه{% endif %}</strong>
+          </div>
+          <div class="wf-stat">
+            <span class="wf-stat-symbol" aria-hidden="true">♨</span>
+            <small>کالری تقریبی</small>
+            <strong>{% firstof workout_log.calories_burned workout_log.calories "—" %}{% if workout_log.calories_burned or workout_log.calories %} کالری{% endif %}</strong>
+          </div>
+        </div>
+        <div class="wf-quote">
+          <p>هر تلاشی که امروز می‌کنی، سرمایه‌ای برای فردای قوی‌تر توست.</p>
+          <div class="wf-quote-foot">MyFit <span></span></div>
+          <div class="wf-quote-land" aria-hidden="true"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block footer %}{% endblock %}

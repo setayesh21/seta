@@ -1,0 +1,96 @@
+/* MyFit workout feedback — compact, responsive, RTL */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --mf-bg:#f4f7f5; --mf-surface:#fff; --mf-surface-soft:#f7faf7;
+  --mf-text:#18251f; --mf-muted:#7b8981; --mf-line:#e6ece7;
+  --mf-green:#6a9f35; --mf-green-dark:#4f7e25; --mf-green-pale:#edf5e7;
+  --mf-shadow:0 12px 35px rgba(29,54,38,.07);
+  --mf-radius:22px;
+}
+html[data-theme="dark"], body.dark-mode{
+  --mf-bg:#101712; --mf-surface:#17221b; --mf-surface-soft:#1b2920;
+  --mf-text:#f0f5f0; --mf-muted:#a4b2a7; --mf-line:#2c3b30;
+  --mf-green:#9bc75f; --mf-green-dark:#7eaa42; --mf-green-pale:#24351f;
+  --mf-shadow:0 12px 35px rgba(0,0,0,.18);
+}
+.workout-feedback-page,.workout-feedback-page *{box-sizing:border-box}
+.workout-feedback-page{direction:rtl;background:var(--mf-bg);color:var(--mf-text);font-family:"Vazirmatn",Tahoma,sans-serif;padding:0!important;margin:0!important;min-height:0}
+.workout-feedback-page a{color:inherit;text-decoration:none}
+.wf-main{width:100%;max-width:none;margin:0;padding:0}
+.wf-hero{position:relative;isolation:isolate;overflow:hidden;min-height:125px;border-radius:14px;margin:0 0 10px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(105deg,rgba(10,23,17,.92),rgba(20,40,26,.73)),radial-gradient(ellipse at 20% 15%,#6e815e 0,transparent 32%),linear-gradient(120deg,#101812,#344832 60%,#17251a);color:#fff}
+.wf-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.24;background:repeating-linear-gradient(125deg,transparent 0 28px,rgba(255,255,255,.09) 29px 30px),radial-gradient(ellipse at 30% 110%,#a3b58d,transparent 48%)}
+.wf-hero:after{content:"";position:absolute;right:-45px;top:-65px;width:270px;height:260px;border:28px solid rgba(142,178,105,.18);border-radius:48%;transform:rotate(-28deg);z-index:-1}
+.wf-hero-copy{max-width:70%}
+.wf-eyebrow{font-size:10px;letter-spacing:2px;color:#a9cf72;font-weight:800;margin:0 0 8px;text-transform:uppercase}
+.wf-hero h1{font-size:clamp(22px,2.1vw,32px);line-height:1.4;margin:0 0 6px;font-weight:800}
+.wf-hero p{margin:0;color:#d3ddd4;font-size:12px}
+.wf-date{background:rgba(13,28,20,.72);border:1px solid rgba(255,255,255,.11);border-radius:15px;padding:13px 17px;min-width:170px;display:flex;align-items:center;gap:12px}
+.wf-date-icon{width:48px;height:48px;border-radius:12px;background:rgba(115,166,62,.25);display:grid;place-items:center;color:#a6d56a;font-size:25px}
+.wf-date small,.wf-date strong{display:block}.wf-date small{font-size:11px;color:#c1cfc4;margin-bottom:4px}.wf-date strong{font-size:14px;direction:ltr}
+.wf-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;align-items:start}
+.wf-form-card,.wf-side-card{background:var(--mf-surface);border:1px solid var(--mf-line);border-radius:var(--mf-radius);box-shadow:var(--mf-shadow)}
+.wf-form-card{padding:14px 16px 14px;min-width:0}
+.wf-card-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--mf-line)}
+.wf-card-heading h2{font-size:19px;margin:0;font-weight:800;display:flex;align-items:center;gap:10px}
+.wf-title-icon{color:var(--mf-green);font-size:22px}
+.wf-card-heading:after{content:"";position:absolute}
+.wf-form-kicker{font-size:10px;color:var(--mf-green);font-weight:800;letter-spacing:1.6px}
+.wf-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wf-field{min-width:0;padding:13px 14px 12px;border:1px solid var(--mf-line);border-radius:16px;background:var(--mf-surface);transition:border-color .2s,box-shadow .2s}
+.wf-field:focus-within{border-color:var(--mf-green);box-shadow:0 0 0 3px color-mix(in srgb,var(--mf-green) 13%,transparent)}
+.wf-field-wide{grid-column:1/-1}
+.wf-field label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin:0 0 10px;color:var(--mf-text)}
+.wf-field label .wf-label-icon{font-size:16px;color:var(--mf-green)}
+.wf-field input:not([type=checkbox]),.wf-field select,.wf-field textarea,.workout-feedback-page form select,.workout-feedback-page form input:not([type=checkbox]),.workout-feedback-page form textarea{width:100%;font:inherit;color:var(--mf-text);background:var(--mf-surface-soft);border:1px solid var(--mf-line);border-radius:12px;outline:none;padding:11px 13px;font-size:12px;min-height:44px}
+.wf-field select{cursor:pointer}.wf-field textarea{resize:vertical;min-height:105px;line-height:1.9}
+.wf-field input::placeholder,.wf-field textarea::placeholder{color:#a5b0a8}
+.wf-field input:focus,.wf-field select:focus,.wf-field textarea:focus{border-color:var(--mf-green)}
+.wf-rating{display:flex;gap:7px;direction:ltr;align-items:center;padding:1px 0 0}
+.wf-rating label{margin:0;cursor:pointer;font-size:27px;line-height:1;color:#d7ded8;transition:transform .18s,color .18s}
+.wf-rating input{position:absolute;opacity:0;pointer-events:none}
+.wf-rating label:has(input:checked),.wf-rating label:has(input:checked)~label{color:#d7ded8}
+.wf-rating label:has(input:checked){color:var(--mf-green)}
+.wf-rating label:hover,.wf-rating label:has(input:checked){transform:translateY(-2px)}
+.wf-check{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;cursor:pointer;padding:10px 2px 0}
+.wf-check input{accent-color:var(--mf-green);width:17px;height:17px}
+.wf-char-count{font-size:10px;color:var(--mf-muted);text-align:left;margin-top:6px}
+.wf-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.wf-btn{min-height:46px;padding:0 20px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:inherit;font-weight:700;font-size:12px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.wf-btn:hover{transform:translateY(-2px)}
+.wf-btn-primary{background:var(--mf-green);border:1px solid var(--mf-green);color:#fff;min-width:220px;box-shadow:0 7px 15px rgba(106,159,53,.17)}
+.wf-btn-primary:hover{background:var(--mf-green-dark)}
+.wf-btn-secondary{background:transparent;border:1px solid #cbdcc1;color:var(--mf-green-dark);min-width:190px}
+.wf-side-card{padding:10px;overflow:hidden}
+.wf-side-head{padding:13px 15px;background:var(--mf-green-pale);border-radius:14px;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;margin-bottom:13px}
+.wf-status-dot{width:9px;height:9px;border-radius:50%;background:var(--mf-green);flex:none}
+.wf-muscle{padding:7px 10px 14px}
+.wf-muscle small{display:block;color:var(--mf-muted);font-size:11px;margin-bottom:6px}
+.wf-muscle strong{font-size:17px}
+.wf-stats{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--mf-line);border-radius:15px;padding:15px 10px;margin-bottom:13px}
+.wf-stat{padding:2px 10px}.wf-stat+.wf-stat{border-right:1px solid var(--mf-line)}
+.wf-stat-symbol{font-size:19px;color:var(--mf-green);display:block;margin-bottom:8px}
+.wf-stat small{display:block;color:var(--mf-muted);font-size:10px;margin-bottom:5px}.wf-stat strong{font-size:14px}
+.wf-quote{position:relative;min-height:250px;border-radius:16px;background:linear-gradient(160deg,var(--mf-green-pale),var(--mf-surface-soft));padding:24px 18px 15px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.wf-quote:before{content:"“";font-family:Georgia,serif;font-size:65px;line-height:.7;color:var(--mf-green);opacity:.85}
+.wf-quote p{font-size:12px;line-height:2.1;margin:10px 0 22px;font-weight:600;position:relative;z-index:1}
+.wf-quote-foot{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800;position:relative;z-index:1}
+.wf-quote-foot span{height:1px;width:80px;background:var(--mf-green)}
+.wf-quote-land{position:absolute;left:-5%;right:-5%;bottom:-2px;height:65px;opacity:.34;background:linear-gradient(145deg,transparent 38%,#a7cc8c 39% 54%,transparent 55%),linear-gradient(35deg,transparent 35%,#b8d6a1 36% 58%,transparent 59%);background-size:130px 70px,190px 75px;background-position:left bottom,right bottom;background-repeat:repeat-x}
+.wf-message{padding:11px 14px;border-radius:12px;background:var(--mf-green-pale);margin-bottom:14px;font-size:12px}
+.wf-error{color:#c53c48;font-size:11px;margin-top:6px}
+@media(max-width:1050px){.wf-layout{grid-template-columns:minmax(0,1fr) 270px}.wf-form-card{padding:20px}.wf-quote{min-height:220px}}
+@media(max-width:760px){.workout-feedback-page{padding:0!important;margin:0!important}.wf-hero{padding:18px 16px;min-height:126px;margin-bottom:12px;border-radius:16px;gap:12px}.wf-hero-copy{max-width:100%}.wf-hero h1{font-size:22px}.wf-hero p{font-size:11px;max-width:330px}.wf-date{min-width:0;padding:8px 10px;gap:8px}.wf-date-icon{width:36px;height:36px;font-size:19px}.wf-date small{font-size:9px}.wf-date strong{font-size:11px}.wf-layout{grid-template-columns:1fr;gap:12px}.wf-side-card{order:2}.wf-form-card{order:1;padding:16px 13px;border-radius:17px}.wf-card-heading{padding-bottom:13px;margin-bottom:13px}.wf-card-heading h2{font-size:16px}.wf-form-kicker{font-size:8px}.wf-fields{gap:9px}.wf-field{padding:11px;border-radius:13px}.wf-field label{font-size:11px}.wf-field select,.wf-field input:not([type=checkbox]),.wf-field textarea,.workout-feedback-page form select,.workout-feedback-page form input:not([type=checkbox]),.workout-feedback-page form textarea{font-size:12px;min-height:42px;padding:10px}.wf-rating label{font-size:24px}.wf-actions{gap:8px}.wf-btn{padding:0 12px;min-width:0;flex:1;font-size:11px}.wf-side-card{padding:10px}.wf-quote{min-height:150px}.wf-quote-land{height:45px}}
+@media(max-width:430px){.wf-hero{align-items:flex-start;flex-direction:column}.wf-hero-copy{max-width:100%}.wf-date{align-self:flex-start}.wf-fields{grid-template-columns:1fr}.wf-field-wide{grid-column:auto}.wf-card-heading{align-items:flex-start;flex-direction:column;gap:4px}.wf-actions{flex-direction:column-reverse}.wf-btn{width:100%;flex:none}}
+
+/* Hard reset: remove inherited dashboard gutters that create the marked empty strip */
+.workout-feedback-page,
+.workout-feedback-page > .wf-main,
+.workout-feedback-page .wf-main,
+.workout-feedback-page .wf-layout { margin-inline:0!important; }
+.workout-feedback-page { width:100%; }
+.workout-feedback-page .wf-hero { margin-top:0!important; }
+.workout-feedback-page .wf-layout { gap:10px!important; }
+@media (min-width:761px) {
+  .workout-feedback-page { padding-inline:0!important; }
+}

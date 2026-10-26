@@ -426,3 +426,38 @@ class ProfileEditForm(forms.ModelForm):
                 "autocomplete": "email",
             }),
         }
+
+
+from django import forms
+from .models import WorkoutFeedback
+
+
+class WorkoutFeedbackForm(forms.ModelForm):
+    class Meta:
+        model = WorkoutFeedback
+        fields = [
+            "difficulty",
+            "satisfaction",
+            "completed_as_planned",
+            "comment",
+        ]
+        labels = {
+            "difficulty": "سختی تمرین",
+            "satisfaction": "رضایت از تمرین",
+            "completed_as_planned": "تمرین را طبق برنامه انجام دادم",
+            "comment": "توضیحات (اختیاری)",
+        }
+        widgets = {
+            "difficulty": forms.Select(attrs={"class": "form-control"}),
+            "satisfaction": forms.Select(attrs={"class": "form-control"}),
+            "completed_as_planned": forms.CheckboxInput(),
+            "comment": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 3,
+                "maxlength": 500,
+                "placeholder": "نظرت درباره این تمرین چیست؟",
+            }),
+        }
+
+
+        

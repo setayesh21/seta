@@ -5,7 +5,8 @@
     داشبورد | MyFit
 {% endblock %}
 
-{% block dashboard_extra_css %}<link rel="stylesheet" href="{% static 'css/exercise-library.css' %}?v=20261009-3">{% endblock %}
+{% block dashboard_extra_css %}<link rel="stylesheet" href="{% static 'css/exercise-library.css' %}?v=20261009-3">
+<link rel="stylesheet" href="{% static 'css/athlete-dashboard.css' %}?v=20261012-1">{% endblock %}
 
 {% block dashboard_content %}
 
@@ -79,10 +80,26 @@
                         {% endfor %}
                     </ul>
 
-                    <a href="#" class="dashboard-btn">
-                        شروع تمرین
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
+                    
+                {% if active_workout_log %}
+                    <form method="post"
+                        action="{% url 'first:finish_workout' active_workout_log.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="dashboard-btn">
+                            پایان تمرین و ثبت
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'first:start_workout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="dashboard-btn">
+                            شروع تمرین
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                    </form>
+                {% endif %}
+
 
                 {% else %}
 

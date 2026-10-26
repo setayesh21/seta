@@ -1,794 +1,109 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}
-    داشبورد متخصص | MyFit
-{% endblock %}
-
+{% block title %}داشبورد متخصص | MyFit{% endblock %}
 
 {% block extra_css %}
-
 <link rel="stylesheet" href="{% static 'css/home.css' %}">
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
-
-
-<style>
-
-.expert-dashboard-page {
-    min-height: calc(100vh - 100px);
-    padding: 35px 0 70px;
-}
-
-.expert-dashboard-layout {
-    width: min(1250px, calc(100% - 40px));
-    margin: 0 auto;
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 250px;
-    gap: 24px;
-
-    align-items: start;
-}
-
-
-/* ================= SIDEBAR ================= */
-
-.expert-sidebar {
-    position: sticky;
-    top: 25px;
-
-    background: var(--surface);
-    border: 1px solid rgba(123,174,63,.13);
-    border-radius: 22px;
-
-    padding: 14px;
-
-    box-shadow:
-        0 14px 38px rgba(23,33,29,.07);
-}
-
-.expert-sidebar-brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-
-    padding: 12px 10px 18px;
-
-    border-bottom: 1px solid rgba(23,33,29,.08);
-    margin-bottom: 10px;
-}
-
-.expert-sidebar-brand-icon {
-    width: 38px;
-    height: 38px;
-
-    border-radius: 12px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--accent-light, #DCECCB);
-    color: var(--accent);
-}
-
-.expert-sidebar-brand strong {
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 900;
-}
-
-.expert-sidebar-brand span {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 2px;
-}
-
-
-.expert-sidebar-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.expert-sidebar-menu a {
-    min-height: 46px;
-
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 0 13px;
-
-    border-radius: 13px;
-
-    color: var(--muted);
-    text-decoration: none;
-
-    font-size: 12px;
-    font-weight: 700;
-
-    transition: .2s ease;
-}
-
-.expert-sidebar-menu a i {
-    width: 20px;
-    text-align: center;
-    font-size: 16px;
-}
-
-.expert-sidebar-menu a:hover {
-    color: var(--accent);
-    background: rgba(123,174,63,.08);
-}
-
-.expert-sidebar-menu a.active {
-    color: var(--accent);
-    background: rgba(123,174,63,.12);
-}
-
-.expert-sidebar-divider {
-    height: 1px;
-    background: rgba(23,33,29,.08);
-    margin: 9px 4px;
-}
-
-.expert-sidebar-menu a.logout {
-    color: #a55;
-}
-
-.expert-sidebar-menu a.logout:hover {
-    background: rgba(180,50,50,.07);
-    color: #c44;
-}
-
-
-/* ================= MAIN ================= */
-
-.expert-main {
-    min-width: 0;
-}
-
-.expert-dashboard-heading {
-    margin-bottom: 25px;
-}
-
-.expert-dashboard-heading h1 {
-    margin: 0 0 7px;
-    color: var(--text);
-    font-size: 30px;
-    font-weight: 900;
-}
-
-.expert-dashboard-heading p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-
-/* ================= MESSAGE ================= */
-
-.expert-message {
-    margin-bottom: 20px;
-    padding: 13px 17px;
-
-    border-radius: 13px;
-
-    background: rgba(123,174,63,.10);
-    border: 1px solid rgba(123,174,63,.20);
-
-    color: var(--accent);
-
-    font-size: 12px;
-}
-
-
-/* ================= STATS ================= */
-
-.expert-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-
-    margin-bottom: 22px;
-}
-
-.expert-stat {
-    min-height: 120px;
-
-    padding: 20px;
-
-    border-radius: 19px;
-
-    background: var(--surface);
-    border: 1px solid rgba(123,174,63,.11);
-
-    box-shadow: 0 12px 32px rgba(23,33,29,.05);
-
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.expert-stat i {
-    color: var(--accent);
-    font-size: 20px;
-}
-
-.expert-stat strong {
-    color: var(--text);
-    font-size: 27px;
-    font-weight: 900;
-}
-
-.expert-stat span {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-
-/* ================= CARDS ================= */
-
-.expert-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.expert-card {
-    background: var(--surface);
-    border: 1px solid rgba(123,174,63,.11);
-    border-radius: 20px;
-    padding: 22px;
-
-    box-shadow: 0 12px 32px rgba(23,33,29,.05);
-}
-
-.expert-card-title {
-    margin: 0 0 18px;
-
-    color: var(--text);
-
-    font-size: 15px;
-    font-weight: 900;
-
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-.expert-card-title i {
-    color: var(--accent);
-}
-
-.expert-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.expert-list li {
-    min-height: 46px;
-
-    padding: 9px 11px;
-
-    border-radius: 12px;
-
-    background: rgba(123,174,63,.045);
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-
-    color: var(--text);
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.expert-list-actions {
-    display: flex;
-    gap: 6px;
-}
-
-.expert-action {
-    border: 0;
-    min-height: 32px;
-    padding: 0 11px;
-
-    border-radius: 9px;
-
-    background: var(--accent);
-    color: #fff;
-
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 800;
-
-    cursor: pointer;
-}
-
-.expert-action.reject {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid rgba(23,33,29,.12);
-}
-
-.expert-empty {
-    margin: 0;
-    padding: 25px 10px;
-
-    text-align: center;
-
-    color: var(--muted);
-    font-size: 11px;
-}
-
-
-/* ================= QUICK LINKS ================= */
-
-.expert-quick-links {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-
-    margin-top: 18px;
-}
-
-.expert-quick-links a {
-    min-height: 100px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-
-    border-radius: 17px;
-
-    background: var(--surface);
-    border: 1px solid rgba(123,174,63,.11);
-
-    color: var(--muted);
-    text-decoration: none;
-
-    font-size: 10px;
-    font-weight: 800;
-
-    transition: .2s ease;
-}
-
-.expert-quick-links a i {
-    color: var(--accent);
-    font-size: 21px;
-}
-
-.expert-quick-links a:hover {
-    color: var(--accent);
-    transform: translateY(-2px);
-}
-
-
-/* ================= DARK ================= */
-
-[data-theme="dark"] .expert-sidebar,
-[data-theme="dark"] .expert-stat,
-[data-theme="dark"] .expert-card,
-[data-theme="dark"] .expert-quick-links a {
-    border-color: rgba(155,203,85,.10);
-
-    box-shadow:
-        0 18px 42px rgba(0,0,0,.20);
-}
-
-[data-theme="dark"] .expert-sidebar-brand,
-[data-theme="dark"] .expert-sidebar-divider {
-    border-color: rgba(255,255,255,.08);
-}
-
-[data-theme="dark"] .expert-list li {
-    background: rgba(155,203,85,.045);
-}
-
-[data-theme="dark"] .expert-action.reject {
-    border-color: rgba(255,255,255,.10);
-}
-
-
-/* ================= MOBILE ================= */
-
-@media (max-width: 950px) {
-
-    .expert-dashboard-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .expert-sidebar {
-        position: static;
-    }
-
-    .expert-sidebar-menu {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .expert-sidebar-divider {
-        grid-column: 1 / -1;
-    }
-
-}
-
-
-@media (max-width: 700px) {
-
-    .expert-dashboard-page {
-        padding-top: 25px;
-    }
-
-    .expert-dashboard-layout {
-        width: calc(100% - 24px);
-    }
-
-    .expert-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .expert-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .expert-quick-links {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .expert-sidebar-menu {
-        grid-template-columns: 1fr;
-    }
-
-    .expert-dashboard-heading h1 {
-        font-size: 25px;
-    }
-
-}
-
-
-</style>
-
+<link rel="stylesheet" href="{% static 'css/expert-dashboard.css' %}">
 {% endblock %}
-
 
 {% block content %}
-
-<section class="expert-dashboard-page">
-
-    <div class="expert-dashboard-layout">
-
-
-        <!-- ================= SIDEBAR ================= -->
-
-        <aside class="expert-sidebar">
-
-            <div class="expert-sidebar-brand">
-
-                <div class="expert-sidebar-brand-icon">
-                    <i class="fa-solid fa-user-tie"></i>
-                </div>
-
-                <div>
-                    <strong>MyFit</strong>
-                    <span>پنل متخصص</span>
-                </div>
-
-            </div>
-
-
-            <nav class="expert-sidebar-menu">
-
-                <a
-                    href="{% url 'first:expert_dashboard' %}"
-                    class="active"
-                >
-                    <i class="fa-solid fa-house"></i>
-                    <span>داشبورد</span>
-                </a>
-
-
-                <a href="#">
-                    <i class="fa-solid fa-users"></i>
-                    <span>ورزشکاران</span>
-                </a>
-
-
-                <a href="#">
-                    <i class="fa-solid fa-dumbbell"></i>
-                    <span>برنامه‌های تمرینی</span>
-                </a>
-
-
-                <a href="#">
-                    <i class="fa-solid fa-utensils"></i>
-                    <span>برنامه‌های غذایی</span>
-                </a>
-
-
-                <a href="#">
-                    <i class="fa-solid fa-video"></i>
-                    <span>ویدئوهای من</span>
-                </a>
-
-
-                <a href="#">
-                    <i class="fa-solid fa-bell"></i>
-                    <span>درخواست‌ها</span>
-                </a>
-
-
-                <a href="{% url 'first:profile_edit' %}">
-                    <i class="fa-solid fa-user-pen"></i>
-                    <span>پروفایل متخصص</span>
-                </a>
-
-
-                <div class="expert-sidebar-divider"></div>
-
-
-                <a href="{% url 'first:home' %}">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>بازگشت به سایت</span>
-                </a>
-
+<div class="mx-dashboard" dir="rtl">
+    
+    <div class="mx-layout">
+        <aside class="mx-sidebar" id="expertSidebar">
+            <div class="mx-sidebar-head"><span class="mx-avatar mx-avatar-lg">{{ user.first_name|default:user.username|slice:":1"|upper }}</span><div><b>{{ user.first_name|default:user.username }}</b><small>متخصص MyFit</small></div></div>
+            <nav class="mx-nav">
+                <a class="active" href="{% url 'first:expert_dashboard' %}"><i class="fa-solid fa-grid-2"></i><span>داشبورد</span></a>
+                <a href="#programs"><i class="fa-solid fa-layer-group"></i><span>مدیریت برنامه‌ها</span></a>
+                <a href="#requests"><i class="fa-solid fa-user-plus"></i><span>درخواست‌ها</span>{% if pending_requests %}<em>{{ pending_requests.count }}</em>{% endif %}</a>
+                <a href="#library"><i class="fa-solid fa-folder-open"></i><span>کتابخانه برنامه‌ها</span></a>
+                <a href="#videos"><i class="fa-solid fa-video"></i><span>ویدئوهای من</span></a>
+                <a href="{% url 'first:profile_edit' %}"><i class="fa-solid fa-user-pen"></i><span>پروفایل متخصص</span></a>
+                <div class="mx-nav-sep"></div>
+                <a href="{% url 'first:home' %}"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>بازگشت به سایت</span></a>
             </nav>
-
         </aside>
 
-
-        <!-- ================= MAIN ================= -->
-
-        <main class="expert-main">
-
-
-            <div class="expert-dashboard-heading">
-
-                <h1>
-                    سلام {{ user.first_name|default:user.username }} 👋
-                </h1>
-
-                <p>
-                    وضعیت ورزشکارها، برنامه‌ها و درخواست‌هات رو از اینجا مدیریت کن.
-                </p>
-
-            </div>
-
+        <main class="mx-main">
+            <section class="mx-hero">
+                <div class="mx-hero-copy">
+                    <span class="mx-kicker"><i class="fa-solid fa-sparkles"></i> مرکز مدیریت متخصص</span>
+                    <h1>سلام {{ user.first_name|default:user.username }} 👋</h1>
+                    <p>برنامه‌های تمرینی و غذایی را سریع بساز، مدیریت کن و برای ورزشکارها اختصاص بده.</p>
+                    <div class="mx-hero-actions">
+                        <a class="mx-btn mx-btn-primary" href="#programs"><i class="fa-solid fa-plus"></i> ساخت برنامه جدید</a>
+                        <a class="mx-btn mx-btn-light" href="#library"><i class="fa-solid fa-folder-open"></i> کتابخانه</a>
+                    </div>
+                </div>
+                <div class="mx-hero-visual"><div class="mx-hero-ring"></div><div class="mx-hero-icon"><i class="fa-solid fa-dumbbell"></i></div><span><i class="fa-solid fa-check"></i> آماده مدیریت</span></div>
+            </section>
 
             {% if messages %}
-
-                {% for message in messages %}
-
-                    <div class="expert-message">
-                        {{ message }}
-                    </div>
-
-                {% endfor %}
-
+                {% for message in messages %}<div class="mx-alert"><i class="fa-solid fa-circle-check"></i>{{ message }}</div>{% endfor %}
             {% endif %}
 
+            <section class="mx-stats">
+                <article class="mx-stat stat-green"><span class="mx-stat-icon"><i class="fa-solid fa-users"></i></span><div><small>ورزشکاران تحت نظر</small><strong>{{ athlete_count|default:0 }}</strong><em>مراجع فعال</em></div></article>
+                <article class="mx-stat stat-blue"><span class="mx-stat-icon"><i class="fa-solid fa-layer-group"></i></span><div><small>برنامه‌های فعال</small><strong>{{ active_programs.count|default:0 }}</strong><em>تمرینی و غذایی</em></div></article>
+                <article class="mx-stat stat-orange"><span class="mx-stat-icon"><i class="fa-solid fa-bell"></i></span><div><small>درخواست جدید</small><strong>{{ pending_requests.count|default:0 }}</strong><em>در انتظار بررسی</em></div></article>
+                <article class="mx-stat stat-purple"><span class="mx-stat-icon"><i class="fa-solid fa-video"></i></span><div><small>ویدئوهای من</small><strong>{{ videos.count|default:0 }}</strong><em>محتوای آموزشی</em></div></article>
+            </section>
 
-            <!-- ================= STATS ================= -->
-
-            <div class="expert-stats">
-
-                <div class="expert-stat">
-
-                    <i class="fa-solid fa-users"></i>
-
-                    <strong>
-                        {{ athlete_count }}
-                    </strong>
-
-                    <span>
-                        ورزشکار تحت نظر
-                    </span>
-
+            <section class="mx-section" id="programs">
+                <div class="mx-section-head"><div><span>برنامه‌سازی</span><h2>مدیریت برنامه‌ها</h2></div><p>نوع برنامه را انتخاب کن و مستقیم وارد ساخت شو.</p></div>
+                <div class="mx-program-grid">
+                    <a class="mx-program-card training" href="#create-training" data-program-type="training"><div class="mx-program-top"><span class="mx-program-icon"><i class="fa-solid fa-dumbbell"></i></span><span class="mx-arrow"><i class="fa-solid fa-arrow-left"></i></span></div><div><small>تمرینی</small><h3>برنامه تمرینی</h3><p>جلسات، حرکات، ست، تکرار، استراحت و توضیحات برنامه.</p></div><b>ساخت برنامه <i class="fa-solid fa-plus"></i></b></a>
+                    <a class="mx-program-card nutrition" href="#create-nutrition" data-program-type="nutrition"><div class="mx-program-top"><span class="mx-program-icon"><i class="fa-solid fa-utensils"></i></span><span class="mx-arrow"><i class="fa-solid fa-arrow-left"></i></span></div><div><small>تغذیه</small><h3>برنامه غذایی</h3><p>وعده‌ها، مواد غذایی، مقدار مصرف و توضیحات هر وعده.</p></div><b>ساخت برنامه <i class="fa-solid fa-plus"></i></b></a>
+                    <a class="mx-program-card library" id="library" href="#library-list"><div class="mx-program-top"><span class="mx-program-icon"><i class="fa-solid fa-folder-open"></i></span><span class="mx-arrow"><i class="fa-solid fa-arrow-left"></i></span></div><div><small>کتابخانه</small><h3>برنامه‌های ذخیره‌شده</h3><p>برنامه‌های قبلی را ببین، ویرایش کن و دوباره استفاده کن.</p></div><b>مشاهده کتابخانه <i class="fa-solid fa-arrow-left"></i></b></a>
                 </div>
+            </section>
 
-
-                <div class="expert-stat">
-
-                    <i class="fa-solid fa-dumbbell"></i>
-
-                    <strong>
-                        {{ active_programs.count }}
-                    </strong>
-
-                    <span>
-                        برنامه فعال
-                    </span>
-
-                </div>
-
-
-                <div class="expert-stat">
-
-                    <i class="fa-solid fa-bell"></i>
-
-                    <strong>
-                        {{ pending_requests.count }}
-                    </strong>
-
-                    <span>
-                        درخواست جدید
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <!-- ================= CONTENT ================= -->
-
-            <div class="expert-grid">
-
-
-                <!-- REQUESTS -->
-
-                <div class="expert-card">
-
-                    <h2 class="expert-card-title">
-                        <i class="fa-solid fa-bell"></i>
-                        درخواست‌های جدید
-                    </h2>
-
-
+            <section class="mx-two-col">
+                <article class="mx-panel" id="requests">
+                    <div class="mx-panel-head"><div><span>نیازمند توجه</span><h2>درخواست‌های جدید</h2></div><a href="#requests">مشاهده همه <i class="fa-solid fa-arrow-left"></i></a></div>
                     {% if pending_requests %}
+                    <div class="mx-request-list">
+                        {% for req in pending_requests %}
+                        <div class="mx-request-row" data-search="{{ req.athlete.first_name|default:req.athlete.username }}">
+                            <div class="mx-person"><span class="mx-person-avatar">{{ req.athlete.first_name|default:req.athlete.username|slice:":1"|upper }}</span><div><b>{{ req.athlete.first_name|default:req.athlete.username }}</b><small>درخواست همکاری جدید</small></div></div>
+                            <form method="post" class="mx-request-actions">{% csrf_token %}<input type="hidden" name="request_id" value="{{ req.id }}"><button name="action" value="accept" class="mx-accept"><i class="fa-solid fa-check"></i> قبول</button><button name="action" value="reject" class="mx-reject">رد</button></form>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}<div class="mx-empty"><i class="fa-regular fa-circle-check"></i><b>درخواستی برای بررسی نداری</b><span>درخواست‌های همکاری جدید اینجا نمایش داده می‌شوند.</span></div>{% endif %}
+                </article>
 
-                        <ul class="expert-list">
-
-                            {% for req in pending_requests %}
-
-                                <li>
-
-                                    <span>
-                                        {{ req.athlete.first_name|default:req.athlete.username }}
-                                    </span>
-
-
-                                    <form
-                                        method="post"
-                                        class="expert-list-actions"
-                                    >
-
-                                        {% csrf_token %}
-
-                                        <input
-                                            type="hidden"
-                                            name="request_id"
-                                            value="{{ req.id }}"
-                                        >
-
-
-                                        <button
-                                            type="submit"
-                                            name="action"
-                                            value="accept"
-                                            class="expert-action"
-                                        >
-                                            قبول
-                                        </button>
-
-
-                                        <button
-                                            type="submit"
-                                            name="action"
-                                            value="reject"
-                                            class="expert-action reject"
-                                        >
-                                            رد
-                                        </button>
-
-                                    </form>
-
-                                </li>
-
+                <article class="mx-panel" id="library-list">
+                    <div class="mx-panel-head"><div><span>آخرین فعالیت</span><h2>برنامه‌های اخیر</h2></div><a href="#library">کتابخانه <i class="fa-solid fa-arrow-left"></i></a></div>
+                    <div class="mx-program-list">
+                        {% if active_programs %}
+                            {% for program in active_programs|slice:":5" %}
+                            <div class="mx-program-row" data-search="{{ program.name|default:'برنامه' }}"><span class="mx-mini-icon {% if program.type == 'nutrition' %}food{% else %}workout{% endif %}"><i class="fa-solid {% if program.type == 'nutrition' %}fa-utensils{% else %}fa-dumbbell{% endif %}"></i></span><div><b>{{ program.name|default:'برنامه بدون نام' }}</b><small>{{ program.get_type_display|default:'برنامه فعال' }}</small></div><span class="mx-status">فعال</span></div>
                             {% endfor %}
+                        {% else %}
+                            <div class="mx-empty"><i class="fa-regular fa-folder-open"></i><b>هنوز برنامه‌ای ثبت نشده</b><span>اولین برنامه تمرینی یا غذایی خودت را بساز.</span></div>
+                        {% endif %}
+                    </div>
+                </article>
+            </section>
 
-                        </ul>
-
-                    {% else %}
-
-                        <p class="expert-empty">
-                            درخواست جدیدی نداری.
-                        </p>
-
-                    {% endif %}
-
-                </div>
-
-
-                <!-- ATHLETES -->
-
-                <div class="expert-card">
-
-                    <h2 class="expert-card-title">
-                        <i class="fa-solid fa-users"></i>
-                        ورزشکاران من
-                    </h2>
-
-
-                    {% if managed_athletes %}
-
-                        <ul class="expert-list">
-
-                            {% for athlete in managed_athletes %}
-
-                                <li>
-
-                                    <span>
-                                        {{ athlete.first_name|default:athlete.username }}
-                                    </span>
-
-                                    <span>
-                                        {{ athlete.athlete_profile.sport|default:"—" }}
-                                    </span>
-
-                                </li>
-
-                            {% endfor %}
-
-                        </ul>
-
-                    {% else %}
-
-                        <p class="expert-empty">
-                            هنوز ورزشکاری زیر نظرت نیست.
-                        </p>
-
-                    {% endif %}
-
-                </div>
-
-            </div>
-
-
-            <!-- ================= QUICK LINKS ================= -->
-
-            <div class="expert-quick-links">
-
-                <a href="#">
-                    <i class="fa-solid fa-dumbbell"></i>
-                    <span>برنامه‌های تمرینی</span>
-                </a>
-
-                <a href="#">
-                    <i class="fa-solid fa-utensils"></i>
-                    <span>برنامه‌های غذایی</span>
-                </a>
-
-                <a href="#">
-                    <i class="fa-solid fa-video"></i>
-                    <span>ویدئوهای من</span>
-                </a>
-
-                <a href="{% url 'first:profile_edit' %}">
-                    <i class="fa-solid fa-user-pen"></i>
-                    <span>ویرایش پروفایل</span>
-                </a>
-
-            </div>
-
+            <section class="mx-quick" id="videos">
+                <div><span>دسترسی سریع</span><h2>کارهای پرکاربرد</h2></div>
+                <div class="mx-quick-grid"><a href="#programs"><i class="fa-solid fa-dumbbell"></i><span>ساخت برنامه تمرینی</span></a><a href="#programs"><i class="fa-solid fa-utensils"></i><span>ساخت برنامه غذایی</span></a><a href="#library"><i class="fa-solid fa-folder-open"></i><span>کتابخانه برنامه‌ها</span></a><a href="#videos"><i class="fa-solid fa-video"></i><span>مدیریت ویدئوها</span></a></div>
+            </section>
         </main>
-
     </div>
 
-</section>
-
+    <button class="mx-mobile-menu" id="mobileMenu" type="button" aria-label="منو"><i class="fa-solid fa-bars"></i></button>
+    <div class="mx-mobile-overlay" id="mobileOverlay"></div>
+</div>
 {% endblock %}
 
-
+{% block extra_js %}
+<script src="{% static 'js/expert-dashboard.js' %}"></script>
+{% endblock %}
 {% block footer %}
 {% endblock %}

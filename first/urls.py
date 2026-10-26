@@ -27,11 +27,15 @@ urlpatterns = [
 
     # داشبوردها و متخصصان
     path('dashboard/', views.athlete_dashboard_view, name='athlete_dashboard'),
+    path( 'dashboard/workout/<int:workout_log_id>/feedback/', views.workout_feedback_view, name='workout_feedback',),
     path('expert-dashboard/', views.expert_dashboard_view, name='expert_dashboard'),
+    path( "dashboard/workout/start/", views.start_workout_view, name="start_workout",),
+    path( "dashboard/workout/<int:workout_log_id>/finish/", views.finish_workout_view, name="finish_workout",),
     path('expert/verification/', views.expert_verification_status_view, name='expert_verification_status'),
     path('experts/', views.experts_list_view, name='experts_list'),
     path('request-coaching/<int:expert_id>/', views.request_coaching_view, name='request_coaching'),
     path('programs/', views.programs_view, name='programs'),
+    path('programs/<int:program_id>/',views.public_program_detail_view,name='public_program_detail',),
     path('experts-page/', views.experts_page_view, name='experts_page'),
     path('experts-page/<int:expert_id>/', views.expert_detail_view, name='expert_detail'),
 

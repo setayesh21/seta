@@ -37,6 +37,8 @@ from .models import (
     Article,
     SiteCustomization,
     PublicProgram,
+    PublicWorkoutDay,
+    PublicExercise,
 
 )
 from .smart_engine.workout_generator import WorkoutGenerator
@@ -55,10 +57,15 @@ from .models import Article, ExpertProfile, Program, WorkoutLog
 def home(request):
 
     context = {
+        'public_programs': PublicProgram.objects.filter(is_active=True)[:3],
         'articles': Article.objects.order_by('-published_at')[:3],
-        'featured_experts': ExpertProfile.objects.select_related('user').filter(
-            is_featured=True
-        )[:4] or ExpertProfile.objects.select_related('user')[:4],
+        'featured_experts': list(
+    ExpertProfile.objects.select_related('user').filter(
+                is_featured=True
+            )[:4]
+        ) or list(
+            ExpertProfile.objects.select_related('user')[:4]
+        ),
         'is_personalized': False,
     }
 
@@ -70,11 +77,12 @@ def home(request):
 
             user = request.user
 
-            my_programs = Program.objects.filter(
+            programs_qs = Program.objects.filter(
                 athlete=user, is_active=True
-            )[:3]
+            ).order_by('-id')
 
-            active_program = my_programs.first()
+            my_programs = programs_qs[:3]
+            active_program = programs_qs.first()
 
             weekly_progress_percent = 0
             completed_count = WorkoutLog.objects.filter(athlete=user).count()
@@ -379,9 +387,9 @@ def profile_setup_view(request):
 
 def forgot_password_view(request):
     if request.method == 'POST':
-        email = request.POST.get('email')
+        email = (request.POST.get("email") or "").strip()
         try:
-            user = User.objects.get(email=email)
+            user = User.objects.get(email__iexact=email.strip())
         except User.DoesNotExist:
             user = None
 
@@ -413,7 +421,7 @@ def reset_password_view(request):
         password2 = request.POST.get('password2', '')
 
         try:
-            user = User.objects.get(email=email)
+            user = User.objects.get(email__iexact=email.strip())
             reset_code = PasswordResetCode.objects.filter(
                 user=user, code=entered_code, is_used=False
             ).latest('created_at')
@@ -492,6 +500,13 @@ def athlete_dashboard_view(request):
         if total_planned > 0:
             weekly_progress_percent = min(round((done_this_week / total_planned) * 100), 100)
 
+    
+    active_workout_log = WorkoutLog.objects.filter(
+        athlete=user,
+        completed=False,
+    ).first()
+            
+
     context = {
         'weekly_progress_percent': weekly_progress_percent,
         'active_program': active_program,
@@ -503,6 +518,7 @@ def athlete_dashboard_view(request):
         'weight_change': weight_change,
         'progress_entries': progress_entries,
         'expert': expert,
+        "active_workout_log": active_workout_log,
     }
     return render(request, 'dashboard/athlete_dashboard.html', context)
 
@@ -663,16 +679,19 @@ def reject_expert_view(
 
 
 def programs_view(request):
-
+    # دریافت فیلتر هدف تمرینی از آدرس صفحه
     goal = request.GET.get('goal', 'all')
 
-    programs = PublicProgram.objects.filter(
-        is_active=True
-    )
+    # هدف‌های معتبر
+    valid_goals = {
+        'mass',
+        'fat_loss',
+        'strength',
+        'fitness',
+    }
 
-    # فیلتر بر اساس هدف
-    if goal in ['mass', 'fat_loss', 'strength', 'fitness']:
-        programs = programs.filter(goal=goal)
+    if goal not in valid_goals:
+        goal = 'all'
 
     goal_titles = {
         'all': 'همه برنامه‌ها',
@@ -682,16 +701,120 @@ def programs_view(request):
         'fitness': 'برنامه‌های تناسب اندام',
     }
 
+    programs = PublicProgram.objects.filter(
+        is_active=True
+    ).order_by('-created_at')
+
+    if goal != 'all':
+        programs = programs.filter(goal=goal)
+
+
+    card_settings = [
+        {
+            'title': 'ساخت عضله',
+            'category': 'muscle',
+            'category_label': 'عضله‌سازی',
+        },
+        {
+            'title': 'چربی‌سوزی اصولی',
+            'category': 'fat-loss',
+            'category_label': 'چربی‌سوزی',
+        },
+        {
+            'title': 'قدرت بیشتر',
+            'category': 'strength',
+            'category_label': 'قدرت',
+        },
+        {
+            'title': 'افزایش حجم',
+            'category': 'volume',
+            'category_label': 'افزایش حجم',
+        },
+        {
+            'title': 'استقامت و عملکرد',
+            'category': 'endurance',
+            'category_label': 'استقامت',
+        },
+        {
+            'title': 'شروع از صفر',
+            'category': 'beginner',
+            'category_label': 'مبتدی',
+        },
+        {
+            'title': 'برنامه بانوان',
+            'category': 'endurance',
+            'category_label': 'ویژه بانوان',
+        },
+        {
+            'title': 'برنامه ترکیبی',
+            'category': 'beginner',
+            'category_label': 'ترکیبی',
+        },
+    ]
+
+    all_active_programs = PublicProgram.objects.filter(
+        is_active=True
+    )
+
+    programs_by_title = {
+        program.title: program
+        for program in all_active_programs
+    }
+
+    program_cards = []
+
+    for index, settings in enumerate(card_settings, start=1):
+        program = programs_by_title.get(settings['title'])
+
+        if program is None:
+            continue
+
+
+        if goal != 'all' and program.goal != goal:
+            continue
+
+        program_cards.append({
+            'program': program,
+            'card_number': index,
+            'category': settings['category'],
+            'category_label': settings['category_label'],
+            'image_day': (
+                f'images/programs/cards/program-{index:02d}-day.webp'
+            ),
+            'image_night': (
+                f'images/programs/cards/program-{index:02d}-night.webp'
+            ),
+        })
+
     context = {
         'programs': programs,
+        'program_cards': program_cards,
         'selected_goal': goal,
-        'page_title': goal_titles.get(goal, 'همه برنامه‌ها'),
+        'page_title': goal_titles[goal],
     }
+
+    return render(request, 'programs.html', context)
+
+
+def public_program_detail_view(request, program_id):
+    program = get_object_or_404(
+        PublicProgram.objects.prefetch_related(
+            'workout_days__exercises'
+        ),
+        id=program_id,
+        is_active=True,
+    )
+
+    print("PROGRAM ID:", program.id)
+    print("PROGRAM TITLE:", program.title)
+    print("WORKOUT DAYS:", list(
+        program.workout_days.values_list('title', flat=True)
+    ))
 
     return render(
         request,
-        'programs.html',
-        context
+        'public_program_detail.html',
+        {'program': program},
     )
 
 
@@ -1242,6 +1365,7 @@ def profile_edit_view(request):
             "form": form,
         }
     )    
+
 
 @login_required
 def expert_verification_status_view(request):
@@ -2380,4 +2504,120 @@ def login_view(request):
         {
             'form': form
         }
+    )
+
+
+from .models import WorkoutLog, WorkoutFeedback
+from .forms import WorkoutFeedbackForm
+
+
+@login_required
+def workout_feedback_view(request, workout_log_id):
+    workout_log = get_object_or_404(
+        WorkoutLog,
+        pk=workout_log_id,
+        athlete=request.user,
+    )
+
+    feedback = WorkoutFeedback.objects.filter(
+        workout_log=workout_log
+    ).first()
+
+    if request.method == "POST":
+        form = WorkoutFeedbackForm(
+            request.POST,
+            instance=feedback,
+        )
+
+        if form.is_valid():
+            saved_feedback = form.save(commit=False)
+            saved_feedback.workout_log = workout_log
+            saved_feedback.save()
+
+            messages.success(request, "بازخورد تمرین با موفقیت ثبت شد.")
+            return redirect("first:athlete_dashboard")
+    else:
+        form = WorkoutFeedbackForm(instance=feedback)
+
+    return render(
+        request,
+        "dashboard/workout_feedback.html",
+        {
+            "form": form,
+            "workout_log": workout_log,
+        },
+    )
+
+
+@login_required
+def start_workout_view(request):
+    if request.method != "POST":
+        return redirect("first:athlete_dashboard")
+
+    user = request.user
+    today_weekday = timezone.localtime().weekday()
+
+    # اگر تمرینی شروع شده و هنوز تمام نشده، تمرین جدید نساز.
+    unfinished = WorkoutLog.objects.filter(
+        athlete=user,
+        completed=False,
+    ).first()
+
+    if unfinished:
+        messages.info(request, "یک تمرین ناتمام داری؛ ابتدا همان را تمام کن.")
+        return redirect("first:athlete_dashboard")
+
+    active_program = Program.objects.filter(
+        athlete=user,
+        is_active=True,
+    ).first()
+
+    if not active_program:
+        messages.error(request, "برنامهٔ فعال برای شروع تمرین پیدا نشد.")
+        return redirect("first:athlete_dashboard")
+
+    today_workout = active_program.workout_days.filter(
+        weekday=today_weekday
+    ).first()
+
+    if not today_workout:
+        messages.error(request, "برای امروز تمرینی تعریف نشده است.")
+        return redirect("first:athlete_dashboard")
+
+    WorkoutLog.objects.create(
+        athlete=user,
+        workout_day=today_workout,
+        completed=False,
+        started_at=timezone.now(),
+    )
+
+    messages.success(request, "تمرین شروع شد! موفق باشی 💪")
+    return redirect("first:athlete_dashboard")
+
+
+@login_required
+def finish_workout_view(request, workout_log_id):
+    if request.method != "POST":
+        return redirect("first:athlete_dashboard")
+
+    workout_log = get_object_or_404(
+        WorkoutLog,
+        pk=workout_log_id,
+        athlete=request.user,
+        completed=False,
+    )
+
+    now = timezone.now()
+
+    if workout_log.started_at:
+        elapsed = (now - workout_log.started_at).total_seconds()
+        workout_log.duration_minutes = max(0, int(elapsed // 60))
+
+    workout_log.completed = True
+    workout_log.save(update_fields=["completed", "duration_minutes"])
+
+    messages.success(request, "تمرین ثبت شد! حالا می‌توانی بازخورد بدهی.")
+    return redirect(
+        "first:workout_feedback",
+        workout_log_id=workout_log.pk,
     )

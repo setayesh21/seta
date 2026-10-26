@@ -197,140 +197,107 @@
      PERSONALIZED / POPULAR PROGRAMS
 ========================================================= -->
 <section class="popular-programs-section" id="programs">
-    <div class="container">
+    <div class="programs-grid">
 
-        <div class="section-header-row">
-            <div class="section-heading">
-                <span class="section-label">
-                    {% if is_personalized %}
-                        سلام {{ request.user.first_name|default:request.user.username }} 👋
-                    {% else %}
-                        شروع ساده
-                    {% endif %}
-                </span>
+        {% for program in public_programs %}
+            <article class="program-card">
 
-                <h2>
-                    {% if is_personalized %}
-                        برنامه‌های مناسب مسیرت
-                    {% else %}
-                        از کجا شروع کنیم؟
-                    {% endif %}
-                </h2>
+                <div class="program-image-wrapper">
+                    <img
+                        src="{% static program.image %}"
+                        alt="{{ program.title }}"
+                        class="program-image"
+                        loading="lazy"
+                    >
 
-                <p>
-                    {% if is_personalized %}
-                        برنامه‌ات را ادامه بده یا برای ساختن یک مسیر جدید ارزیابی شو.
-                    {% else %}
-                        اگر هنوز نمی‌دانی چه برنامه‌ای برایت مناسب است، MyFit کمکت می‌کند.
-                    {% endif %}
-                </p>
+                    <span class="program-badge">
+                        {{ program.get_goal_display }}
+                    </span>
+                </div>
+
+                <div class="program-content">
+                    <span class="program-category">
+                        {{ program.get_goal_display }}
+                    </span>
+
+                    <h3>{{ program.title }}</h3>
+
+                    <p>
+                        {% if program.description %}
+                            {{ program.description|truncatewords:15 }}
+                        {% else %}
+                            جزئیات این برنامه را مشاهده کن.
+                        {% endif %}
+                    </p>
+
+                    <div class="program-meta">
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            {{ program.sessions_per_week }} جلسه در هفته
+                        </span>
+
+                        <span>
+                            <i class="fa-regular fa-clock"></i>
+                            {{ program.duration_weeks }} هفته
+                        </span>
+                    </div>
+
+                    <a
+                        href="{% url 'first:public_program_detail' program.id %}"
+                        class="card-link"
+                    >
+                        مشاهده برنامه
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </div>
+
+            </article>
+        {% empty %}
+            <p class="programs-empty">
+                در حال حاضر برنامه‌ای برای نمایش وجود ندارد.
+            </p>
+        {% endfor %}
+
+        <!-- کارت پیدا کردن برنامه شخصی‌سازی‌شده -->
+        <article class="program-card">
+            <div class="program-image-wrapper">
+                <img
+                    src="{% static 'images/program-4.webp' %}"
+                    alt="پیدا کردن برنامه مناسب"
+                    class="program-image"
+                    loading="lazy"
+                >
             </div>
 
-            <a href="{% url 'first:show_all' 'programs' %}" class="section-link">
-                همه برنامه‌ها
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
-        </div>
+            <div class="program-content">
+                <span class="program-category">هنوز مطمئن نیستی؟</span>
 
-        <div class="programs-grid">
+                <h3>برنامه مناسب خودت رو پیدا نکردی؟</h3>
 
-            <article class="program-card">
-                <div class="program-image-wrapper">
-                    <img
-                        src="{% static 'images/program-1.webp' %}"
-                        alt="برنامه افزایش قدرت"
-                        class="program-image"
-                    >
-                    <span class="program-badge">قدرت</span>
-                </div>
-                <div class="program-content">
-                    <span class="program-category">قدرت و استقامت</span>
-                    <h3>افزایش قدرت</h3>
-                    <p>برنامه‌ای برای افزایش قدرت و بهبود عملکرد ورزشی.</p>
-                    <div class="program-meta">
-                        <span><i class="fa-regular fa-calendar"></i> ۴ جلسه در هفته</span>
-                        <span><i class="fa-regular fa-clock"></i> ۶ هفته</span>
-                    </div>
-                    <a href="#" class="card-link">
-                        شروع برنامه
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </article>
+                <p>
+                    چند سؤال کوتاه جواب بده تا مسیر مناسب تو را پیدا کنیم.
+                </p>
 
-            <article class="program-card">
-                <div class="program-image-wrapper">
-                    <img
-                        src="{% static 'images/program-2.webp' %}"
-                        alt="برنامه کاهش وزن"
-                        class="program-image"
-                    >
-                    <span class="program-badge">چربی‌سوزی</span>
+                <div class="program-meta">
+                    <span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        شخصی‌سازی‌شده
+                    </span>
+                    <span>
+                        <i class="fa-regular fa-clock"></i>
+                        چند دقیقه
+                    </span>
                 </div>
-                <div class="program-content">
-                    <span class="program-category">چربی‌سوزی</span>
-                    <h3>کاهش وزن</h3>
-                    <p>تمرین‌های هدفمند برای کاهش چربی و حفظ عضلات.</p>
-                    <div class="program-meta">
-                        <span><i class="fa-regular fa-calendar"></i> ۴ جلسه در هفته</span>
-                        <span><i class="fa-regular fa-clock"></i> ۸ هفته</span>
-                    </div>
-                    <a href="#" class="card-link">
-                        شروع برنامه
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </article>
 
-            <article class="program-card">
-                <div class="program-image-wrapper">
-                    <img
-                        src="{% static 'images/program-3.webp' %}"
-                        alt="برنامه تناسب اندام"
-                        class="program-image"
-                    >
-                    <span class="program-badge">تناسب</span>
-                </div>
-                <div class="program-content">
-                    <span class="program-category">تناسب اندام</span>
-                    <h3>فرم بهتر بدن</h3>
-                    <p>ترکیبی از تمرین‌های کاربردی برای بدن متناسب‌تر.</p>
-                    <div class="program-meta">
-                        <span><i class="fa-regular fa-calendar"></i> ۳ جلسه در هفته</span>
-                        <span><i class="fa-regular fa-clock"></i> ۶ هفته</span>
-                    </div>
-                    <a href="#" class="card-link">
-                        شروع برنامه
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </article>
+                <a href="{% url 'first:programs' %}" class="card-link">
+                    پیدا کردن برنامه من
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </div>
+        </article>
 
-            <article class="program-card">
-                <div class="program-image-wrapper">
-                    <img
-                        src="{% static 'images/program-4.webp' %}"
-                        alt="پیدا کردن برنامه مناسب"
-                        class="program-image"
-                    >
-                </div>
-                <div class="program-content">
-                    <span class="program-category">هنوز مطمئن نیستی؟</span>
-                    <h3>برنامه مناسب خودت رو پیدا نکردی؟</h3>
-                    <p>چند سؤال کوتاه جواب بده تا مسیر مناسب تو را پیدا کنیم.</p>
-                    <div class="program-meta">
-                        <span><i class="fa-solid fa-wand-magic-sparkles"></i> شخصی‌سازی‌شده</span>
-                        <span><i class="fa-regular fa-clock"></i> چند دقیقه</span>
-                    </div>
-                    <a href="#" class="card-link">
-                        پیدا کردن برنامه من
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </article>
-
-        </div>
     </div>
+
 </section>
 
 
@@ -546,7 +513,7 @@
                 <div class="article-content">
                     <span class="article-category">تمرین</span>
                     <h3>چطور یک برنامه تمرینی مناسب انتخاب کنیم؟</h3>
-                    <a href="#" class="card-link">
+                    <a href="{% url 'first:article_detail_general' %}#article-00" class="card-link">
                         مطالعه مقاله
                         <i class="fa-solid fa-arrow-left"></i>
                     </a>
@@ -558,7 +525,7 @@
                 <div class="article-content">
                     <span class="article-category">سبک زندگی</span>
                     <h3>چرا خواب برای پیشرفت ورزشی مهم است؟</h3>
-                    <a href="#" class="card-link">
+                    <a href="{% url 'first:article_detail_general' %}#article-01" class="card-link">
                         مطالعه مقاله
                         <i class="fa-solid fa-arrow-left"></i>
                     </a>
@@ -570,7 +537,7 @@
                 <div class="article-content">
                     <span class="article-category">تغذیه</span>
                     <h3>برای عضله‌سازی واقعاً چه چیزی بخوریم؟</h3>
-                    <a href="#" class="card-link">
+                    <a href="{% url 'first:article_detail_general' %}#article-00" class="card-link">
                         مطالعه مقاله
                         <i class="fa-solid fa-arrow-left"></i>
                     </a>

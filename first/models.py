@@ -1202,9 +1202,64 @@ class WorkoutLog(models.Model):
         blank=True
     )
 
+    started_at = models.DateTimeField(null=True, blank=True)
+
     def __str__(self):
         return f"{self.athlete.username} - {self.date}"
 
+
+class WorkoutFeedback(models.Model):
+    DIFFICULTY_CHOICES = [
+        (1, 'خیلی آسان'),
+        (2, 'آسان'),
+        (3, 'متوسط'),
+        (4, 'سخت'),
+        (5, 'خیلی سخت'),
+    ]
+
+    SATISFACTION_CHOICES = [
+        (1, 'خیلی ناراضی'),
+        (2, 'ناراضی'),
+        (3, 'معمولی'),
+        (4, 'راضی'),
+        (5, 'خیلی راضی'),
+    ]
+
+    workout_log = models.OneToOneField(
+        'WorkoutLog',
+        on_delete=models.CASCADE,
+        related_name='feedback',
+    )
+
+    difficulty = models.PositiveSmallIntegerField(
+        choices=DIFFICULTY_CHOICES,
+    )
+
+    satisfaction = models.PositiveSmallIntegerField(
+        choices=SATISFACTION_CHOICES,
+    )
+
+    completed_as_planned = models.BooleanField(
+        default=True,
+    )
+
+    comment = models.CharField(
+        max_length=500,
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return (
+            f'Feedback for workout log '
+            f'{self.workout_log_id}'
+        )
 
 # =========================================================
 # PROGRESS ENTRY
@@ -1484,3 +1539,103 @@ class PublicProgram(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class PublicWorkoutDay(models.Model):
+    WEEKDAY_CHOICES = [
+        (0, 'دوشنبه'),
+        (1, 'سه‌شنبه'),
+        (2, 'چهارشنبه'),
+        (3, 'پنج‌شنبه'),
+        (4, 'جمعه'),
+        (5, 'شنبه'),
+        (6, 'یکشنبه'),
+    ]
+
+    program = models.ForeignKey(
+        PublicProgram,
+        on_delete=models.CASCADE,
+        related_name='workout_days',
+        verbose_name='برنامه'
+    )
+
+    weekday = models.PositiveSmallIntegerField(
+        choices=WEEKDAY_CHOICES,
+        verbose_name='روز هفته'
+    )
+
+    title = models.CharField(
+        max_length=150,
+        verbose_name='عنوان جلسه'
+    )
+
+    focus = models.CharField(
+        max_length=150,
+        blank=True,
+        verbose_name='تمرکز تمرین'
+    )
+
+    estimated_minutes = models.PositiveIntegerField(
+        default=45,
+        verbose_name='مدت جلسه به دقیقه'
+    )
+
+    order = models.PositiveIntegerField(
+        default=1,
+        verbose_name='ترتیب نمایش'
+    )
+
+    class Meta:
+        ordering = ['order', 'weekday']
+        verbose_name = 'روز برنامه عمومی'
+        verbose_name_plural = 'روزهای برنامه عمومی'
+
+    def __str__(self):
+        return f'{self.program.title} - {self.title}'
+
+
+class PublicExercise(models.Model):
+    workout_day = models.ForeignKey(
+        PublicWorkoutDay,
+        on_delete=models.CASCADE,
+        related_name='exercises',
+        verbose_name='جلسه تمرینی'
+    )
+
+    name = models.CharField(
+        max_length=150,
+        verbose_name='نام حرکت'
+    )
+
+    sets = models.PositiveIntegerField(
+        default=3,
+        verbose_name='تعداد ست'
+    )
+
+    reps = models.PositiveIntegerField(
+        default=12,
+        verbose_name='تعداد تکرار'
+    )
+
+    rest_seconds = models.PositiveIntegerField(
+        default=90,
+        verbose_name='استراحت بین ست‌ها (ثانیه)'
+    )
+
+    notes = models.TextField(
+        blank=True,
+        verbose_name='نکات اجرای حرکت'
+    )
+
+    order = models.PositiveIntegerField(
+        default=1,
+        verbose_name='ترتیب نمایش'
+    )
+
+    class Meta:
+        ordering = ['order', 'id']
+        verbose_name = 'حرکت برنامه عمومی'
+        verbose_name_plural = 'حرکات برنامه عمومی'
+
+    def __str__(self):
+        return self.name

@@ -98,3 +98,65 @@ for model in [Muscle, Equipment, MovementPattern, Restriction, Assessment, Fitne
 @admin.register(WorkoutEngineSettings)
 class WorkoutEngineSettingsAdmin(admin.ModelAdmin):
     form = EngineSettingsForm
+
+
+from .models import PublicProgram, PublicWorkoutDay, PublicExercise
+
+
+class PublicExerciseInline(admin.TabularInline):
+    model = PublicExercise
+    extra = 1
+
+
+class PublicWorkoutDayInline(admin.StackedInline):
+    model = PublicWorkoutDay
+    extra = 1
+
+
+@admin.register(PublicProgram)
+class PublicProgramAdmin(admin.ModelAdmin):
+    list_display = (
+        'title',
+        'goal',
+        'level',
+        'duration_weeks',
+        'sessions_per_week',
+        'is_active',
+    )
+
+    list_filter = (
+        'goal',
+        'level',
+        'is_active',
+    )
+
+    search_fields = ('title', 'description')
+    inlines = [PublicWorkoutDayInline]
+
+
+@admin.register(PublicWorkoutDay)
+class PublicWorkoutDayAdmin(admin.ModelAdmin):
+    list_display = (
+        'title',
+        'program',
+        'weekday',
+        'order',
+    )
+
+    list_filter = ('weekday',)
+    search_fields = ('title', 'program__title')
+    inlines = [PublicExerciseInline]
+
+
+@admin.register(PublicExercise)
+class PublicExerciseAdmin(admin.ModelAdmin):
+    list_display = (
+        'name',
+        'workout_day',
+        'sets',
+        'reps',
+        'rest_seconds',
+        'order',
+    )
+
+    search_fields = ('name', 'workout_day__title')
