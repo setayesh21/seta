@@ -1,0 +1,3 @@
+# MuscleMap anatomy assets
+
+The SVG human-anatomy outlines and muscle paths in `first/templates/partials/anatomy_front.html` and `anatomy_back.html` are adapted from the [MuscleMap](https://github.com/Jsplice/MuscleMap) project by Jsplice / MuscleMap contributors, licensed under MIT. They are used as static Django template partials without React or a runtime network dependency. Original diagram source: `packages/assets/src/male-front.ts` and `male-back.ts`. The license is included in this directory. Intensity overlays derive from MyFit's approximate movement-name matching, not direct muscle-load measurement.

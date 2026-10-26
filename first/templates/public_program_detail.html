@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ program.title }} | MyFit{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=1">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=2">{% endblock %}
 {% block content %}
 <main class="pf-page" dir="rtl">
   <nav class="pf-breadcrumb"><a href="{% url 'first:programs' %}"><i class="fa-solid fa-arrow-right"></i> همه برنامه‌ها</a><span>/</span><span>{{ program.title }}</span></nav>
@@ -16,7 +16,6 @@
       <div class="pf-chips"><span>{{ program.get_goal_display }}</span><span>{{ program.get_level_display }}</span><span>{{ program.duration_weeks }} هفته</span></div>
       <h1 id="pf-title">{{ program.title }}</h1>
       <p class="pf-description">{{ program.description|default:"یک نقشهٔ تمرین برای ساخت عادت پایدار و حرکت به سوی هدف ورزشی." }}</p>
-      <div class="pf-numbers"><div><strong>{{ program.sessions_per_week|stringformat:"02d" }}</strong><small>جلسه در هفته</small></div><div><strong>{{ total_exercises|stringformat:"02d" }}</strong><small>حرکت در کل برنامه</small></div><div><strong>{{ program.duration_weeks|stringformat:"02d" }}</strong><small>هفته همراهی</small></div></div>
       <div class="pf-action-row">
         {% if saved_program %}
           <a class="pf-button pf-button-primary" href="{% url 'first:athlete_dashboard' %}#saved-programs"><i class="fa-solid fa-arrow-left"></i> برو به پروفایل و شروع کن</a>
@@ -44,34 +43,26 @@
       </div>
       <div class="pf-timeline"><div class="pf-timeline-title">توزیع تمرکز برنامه <small>شاخص تقریبی، نه سنجش کالری‌سوزی</small></div><div class="pf-segments" aria-hidden="true">{% for label, value in goal_mix %}<span class="pf-segment pf-color-bg-{{ forloop.counter }}" style="width:{{ value }}%"></span>{% endfor %}</div></div>
     </div>
+    <div class="pf-metrics" role="group" aria-label="شاخص‌های اصلی برنامه">
+      <div class="pf-metric pf-metric-sessions"><span class="pf-metric-icon"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></span><div class="pf-metric-copy"><strong>{{ program.sessions_per_week|stringformat:"02d" }}</strong><span>جلسه در هفته</span><small>ریتم تمرین</small></div></div>
+      <div class="pf-metric pf-metric-movements"><span class="pf-metric-icon"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span><div class="pf-metric-copy"><strong>{{ total_exercises|stringformat:"02d" }}</strong><span>حرکت تمرینی</span><small>در کل برنامه</small></div></div>
+      <div class="pf-metric pf-metric-duration"><span class="pf-metric-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span><div class="pf-metric-copy"><strong>{{ program.duration_weeks|stringformat:"02d" }}</strong><span>هفته همراهی</span><small>مدت دوره</small></div></div>
+      <div class="pf-metric pf-metric-level"><span class="pf-metric-icon"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span><div class="pf-metric-copy"><strong class="pf-metric-level-value">{{ program.get_level_display }}</strong><span>سطح تمرین</span><small>مناسب برای شما؟</small></div></div>
+    </div>
   </section>
   <section class="pf-deep-dive" aria-label="تحلیل بدن و تمرکز تمرین">
     <div class="pf-body-card">
       <div class="pf-card-head"><div><small>BODY IMPACT MAP</small><h2>نقشهٔ درگیری عضلات</h2></div><span class="pf-tag">تخمینی</span></div>
       <p class="pf-card-desc">هر چه یک ناحیه پررنگ‌تر باشد، سهم بیشتری از حرکات فهرست‌شده احتمالاً آن را درگیر می‌کند.</p>
       <div class="pf-figures">
-        <figure><svg class="pf-anatomy" viewBox="0 0 230 350" role="img" aria-labelledby="front-title">
-          <title id="front-title">نمای روبه‌رو، نمایش تخمینی درگیری گروه‌های عضلانی</title>
-          <g stroke="#839b97" stroke-width="2.5" stroke-linejoin="round"><circle cx="115" cy="28" r="20" fill="#d6e3df"/><path d="M99 46 L99 58 L80 66 L63 86 L53 148 L71 154 L82 115 L85 176 L73 228 L84 326 L102 326 L109 230 L121 230 L128 326 L146 326 L157 228 L145 176 L148 115 L159 154 L177 148 L167 86 L150 66 L131 58 L131 46 Z" fill="#dbe7e3"/></g>
-          <g stroke="#fff" stroke-width="2" stroke-linejoin="round">
-            <path d="M96 67 Q110 73 115 85 Q120 73 134 67 L145 96 L117 116 L85 96 Z" style="fill:color-mix(in srgb,#f05063 {{ body_load.chest }}%,#c5d7d2)"/>
-            <path d="M82 66 L67 87 L61 121 L77 126 L90 94 Z M148 66 L162 87 L169 121 L153 126 L139 94 Z" style="fill:color-mix(in srgb,#f05063 {{ body_load.shoulders }}%,#c5d7d2)"/>
-            <path d="M61 122 L54 148 L71 151 L79 128 Z M151 128 L159 151 L176 148 L169 122 Z" style="fill:color-mix(in srgb,#f05063 {{ body_load.arms }}%,#c5d7d2)"/>
-            <path d="M89 115 L115 119 L142 115 L141 177 L115 196 L89 177 Z" style="fill:color-mix(in srgb,#f05063 {{ body_load.core }}%,#c5d7d2)"/>
-            <path d="M85 179 L114 200 L108 228 L101 320 L84 320 L73 229 Z M116 200 L145 179 L157 229 L146 320 L129 320 L122 228 Z" style="fill:color-mix(in srgb,#f05063 {{ body_load.legs }}%,#c5d7d2)"/>
-          </g><g opacity=".35" stroke="#fff" stroke-width="1" fill="none"><path d="M115 125V189M92 139H138M92 157H138M90 176H140"/></g>
-        </svg><figcaption>نمای جلو</figcaption></figure>
-        <figure><svg class="pf-anatomy" viewBox="0 0 230 350" role="img" aria-labelledby="back-title">
-          <title id="back-title">نمای پشت بدن با نمایش تخمینی عضلات فعال</title>
-          <g stroke="#839b97" stroke-width="2.5" stroke-linejoin="round"><circle cx="115" cy="28" r="20" fill="#d6e3df"/><path d="M99 46 L99 58 L80 66 L63 86 L53 148 L71 154 L82 115 L85 176 L73 228 L84 326 L102 326 L109 230 L121 230 L128 326 L146 326 L157 228 L145 176 L148 115 L159 154 L177 148 L167 86 L150 66 L131 58 L131 46 Z" fill="#dbe7e3"/></g>
-          <g stroke="#fff" stroke-width="2" stroke-linejoin="round">
-            <path d="M101 64 L115 84 L129 64 L144 88 L115 117 L86 88 Z" style="fill:color-mix(in srgb,#f05063 {{ body_load.shoulders }}%,#c5d7d2)"/>
-            <path d="M87 92 L114 116 L143 92 L147 146 L115 177 L83 146 Z" style="fill:color-mix(in srgb,#f05063 {{ body_load.back }}%,#c5d7d2)"/>
-            <path d="M66 118 L54 147 L71 153 L80 124 Z M150 124 L159 153 L176 147 L164 118 Z" style="fill:color-mix(in srgb,#f05063 {{ body_load.arms }}%,#c5d7d2)"/>
-            <path d="M87 149 L115 180 L143 149 L146 194 L115 211 L84 194 Z" style="fill:color-mix(in srgb,#f05063 {{ body_load.core }}%,#c5d7d2)"/>
-            <path d="M84 198 L114 213 L108 230 L101 320 L84 320 L73 229 Z M116 213 L146 198 L157 229 L146 320 L129 320 L122 230 Z" style="fill:color-mix(in srgb,#f05063 {{ body_load.legs }}%,#c5d7d2)"/>
-          </g><path d="M115 115V198" stroke="#fff" stroke-width="2" stroke-dasharray="6 7"/>
-        </svg><figcaption>نمای پشت</figcaption></figure>
+        <figure class="pf-body-figure">
+          <div class="pf-body-figure-art">{% include "partials/anatomy_front.html" %}</div>
+          <figcaption><span class="pf-body-figure-dot"></span> نمای روبه‌رو</figcaption>
+        </figure>
+        <figure class="pf-body-figure">
+          <div class="pf-body-figure-art">{% include "partials/anatomy_back.html" %}</div>
+          <figcaption><span class="pf-body-figure-dot"></span> نمای پشت</figcaption>
+        </figure>
       </div>
       <p class="pf-disclaimer"><i class="fa-solid fa-shield-heart"></i> این نقشه از نام و توضیح حرکات استنباط شده؛ جایگزین ارزیابی تخصصی آناتومی یا تشخیص فشار مفصل نیست.</p>
     </div>
