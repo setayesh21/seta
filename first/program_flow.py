@@ -54,7 +54,7 @@ def _region_scores(program):
             hits = [key for key, (_, words) in REGIONS.items() if any(w in name for w in words)]
             if not hits:
                 hits = [key for key, (_, words) in REGIONS.items() if any(w in fallback for w in words)]
-            for key in (hits or ['core']):  # Unknown region is displayed as low-confidence.
+            for key in hits:  # Unknown movements do not get an invented muscle region.
                 scores[key] += 1
     maximum = max(scores.values(), default=0)
     return [{'key': key, 'label': label, 'score': round(scores[key] / maximum * 100) if maximum else 0}

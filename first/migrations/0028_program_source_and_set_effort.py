@@ -9,9 +9,6 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.AddConstraint(model_name='program',
-            constraint=models.UniqueConstraint(fields=('athlete', 'source_public_program'),
-                name='one_public_program_per_athlete')),
 
         migrations.AddField(
             model_name='program',
@@ -21,6 +18,10 @@ class Migration(migrations.Migration):
                 related_name='athlete_copies', to='first.publicprogram',
                 help_text='Source of this saved public training plan'),
         ),
+        migrations.AddConstraint(model_name='program',
+            constraint=models.UniqueConstraint(fields=('athlete', 'source_public_program'),
+                name='one_public_program_per_athlete')),
+
         migrations.CreateModel(
             name='WorkoutSetEffort',
             fields=[

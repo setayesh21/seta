@@ -24,9 +24,11 @@
     'در حرکت مقاومتی هنگام زور زدن بازدم کن؛ نگه‌داشتن نفس می‌تواند فشار خون را بالا ببرد.',
     'اگر درد غیرمعمول، سرگیجه یا تنگی نفس داری، تمرین را متوقف کن و از متخصص کمک بگیر.',
   ];
-  // Sources: https://www.acsm.org/docs/default-source/files-for-resource-library/exercise-intensity-infographic.pdf
+  // Evidence for these general coaching tips:
+  // https://www.cdc.gov/physicalactivity/basics/measuring/index.html
+  // https://my.clevelandclinic.org/health/articles/17450-rated-perceived-exertion-rpe-scale
   // https://pmc.ncbi.nlm.nih.gov/articles/PMC11209834/
-  // https://www.healthywomen.org/content/article/breathing-during-exercise
+  // https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/strength-and-resistance-training-exercise
   const storageKey = 'myfit-session-timer:' + root.dataset.recordUrl;
   const btn = {start: el('gd-start'), done: el('gd-done-set'), save: el('gd-save'), skip: el('gd-skip-rest')};
   const progress = el('gd-progress-fill');
@@ -66,17 +68,17 @@
       node.controls = true; node.playsInline = true; node.preload = 'metadata';
       node.src = media.video;
       if (media.image) node.poster = media.image;
-    } else if (media.gif || media.image) {
-      node = document.createElement('img');
-      node.src = media.gif || media.image;
-      node.loading = 'lazy';
-      node.alt = 'تصویر اجرای ' + exercise.name;
     } else if (media.embed) {
       node = document.createElement('iframe');
       node.src = media.embed;
       node.loading = 'lazy';
       node.title = 'آموزش ' + exercise.name;
       node.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    } else if (media.gif || media.image) {
+      node = document.createElement('img');
+      node.src = media.gif || media.image;
+      node.loading = 'lazy';
+      node.alt = 'تصویر اجرای ' + exercise.name;
     } else {
       node = document.createElement('div');
       node.className = 'pf-media-empty';
