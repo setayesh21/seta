@@ -6,7 +6,8 @@
 {% endblock %}
 
 {% block dashboard_extra_css %}<link rel="stylesheet" href="{% static 'css/exercise-library.css' %}?v=20261009-3">
-<link rel="stylesheet" href="{% static 'css/athlete-dashboard.css' %}?v=20261012-1">{% endblock %}
+<link rel="stylesheet" href="{% static 'css/athlete-dashboard.css' %}?v=20261012-1">
+<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=1">{% endblock %}
 
 {% block dashboard_content %}
 
@@ -21,6 +22,41 @@
             <p>بیا ببینیم امروز چه کاری در انتظارته.</p>
         </div>
 
+
+
+        <section class="pf-saved-section" id="saved-programs" aria-labelledby="pf-saved-title">
+          <div class="pf-saved-heading"><div><small>MY TRAINING PLANS</small><h2 id="pf-saved-title">برنامه‌های من</h2><p>برنامه را انتخاب کن و برای هر جلسه وارد مربی تمرین شو.</p></div><a href="{% url 'first:programs' %}">کشف برنامه‌ها <i class="fa-solid fa-arrow-left"></i></a></div>
+          {% if active_workout_log %}
+            <div class="pf-resume"><i class="fa-solid fa-stopwatch"></i><span>یک جلسهٔ ناتمام داری. ادامهٔ تمرین و تایمر از همان جلسه در دسترس است.</span><a href="{% url 'first:workout_session' active_workout_log.id %}">ادامهٔ تمرین <i class="fa-solid fa-arrow-left"></i></a></div>
+          {% endif %}
+          <div class="pf-saved-grid">
+            {% for saved in saved_programs %}
+            <article class="pf-saved-card {% if saved.is_active %}pf-saved-current{% endif %}">
+              <div class="pf-saved-top"><span>{% if saved.is_active %}<i class="fa-solid fa-circle-check"></i> برنامه فعال{% else %}برنامه ذخیره‌شده{% endif %}</span><small>{{ saved.duration_weeks }} هفته</small></div>
+              <h3>{{ saved.title }}</h3><p>{{ saved.description|truncatechars:110 }}</p>
+              <div class="pf-saved-meta"><span><i class="fa-solid fa-calendar-days"></i> {{ saved.sessions_per_week }} جلسه در هفته</span><span><i class="fa-solid fa-layer-group"></i> {{ saved.workout_days.count }} جلسه تعریف‌شده</span></div>
+              {% if saved.is_active %}
+              <div class="pf-day-picker">
+                {% for day in saved.workout_days.all %}
+                <form method="post" action="{% url 'first:start_workout' %}">
+                        <input type="hidden" name="day_id" value="{{ today_workout.id }}">
+                  {% csrf_token %}<input type="hidden" name="day_id" value="{{ day.id }}">
+                  <button type="submit" {% if active_workout_log %}disabled title="ابتدا جلسه ناتمام را ادامه بده"{% endif %}><i class="fa-solid fa-play"></i> {{ day.title|default:"جلسه تمرینی" }}</button>
+                </form>
+                {% empty %}<p>برای این برنامه هنوز جلسه‌ای ثبت نشده است.</p>{% endfor %}
+              </div>
+              {% elif not active_workout_log %}
+              <form method="post" action="{% url 'first:activate_saved_program' saved.id %}">{% csrf_token %}<button class="pf-activate" type="submit">انتخاب به‌عنوان برنامهٔ فعال</button></form>
+              {% endif %}
+            </article>
+            {% empty %}
+            <div class="pf-saved-empty"><i class="fa-solid fa-dumbbell"></i><strong>هنوز برنامه‌ای به پروفایلت اضافه نکردی.</strong><a href="{% url 'first:programs' %}">مشاهده برنامه‌ها</a></div>
+            {% endfor %}
+          </div>
+          {% if training_advice %}
+          <div class="pf-ai-advice"><div class="pf-ai-symbol"><i class="fa-solid fa-brain"></i></div><div><small>{{ training_advice.source }}</small><h3>پیشنهاد هوشمند جلسهٔ بعد</h3><p>{{ training_advice.message }}</p>{% if training_advice.average %}<span>میانگین سختی ثبت‌شده: {{ training_advice.average }} از ۱۰</span>{% endif %}</div></div>
+          {% endif %}
+        </section>
 
         <!-- ================= STATUS SUMMARY ================= -->
 
@@ -82,14 +118,9 @@
 
                     
                 {% if active_workout_log %}
-                    <form method="post"
-                        action="{% url 'first:finish_workout' active_workout_log.id %}">
-                        {% csrf_token %}
-                        <button type="submit" class="dashboard-btn">
-                            پایان تمرین و ثبت
-                            <i class="fa-solid fa-check"></i>
-                        </button>
-                    </form>
+                    <a href="{% url 'first:workout_session' active_workout_log.id %}" class="dashboard-btn">
+                        ادامهٔ تمرین با مربی هوشمند <i class="fa-solid fa-arrow-left"></i>
+                    </a>
                 {% else %}
                     <form method="post" action="{% url 'first:start_workout' %}">
                         {% csrf_token %}
