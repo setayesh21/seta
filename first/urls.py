@@ -2,6 +2,7 @@ from django.urls import path
 # from django.contrib.auth.views import LoginView
 from first import views
 from first import exercise_views
+from first import program_flow
 
 app_name = 'first'
 
@@ -27,15 +28,19 @@ urlpatterns = [
 
     # داشبوردها و متخصصان
     path('dashboard/', views.athlete_dashboard_view, name='athlete_dashboard'),
+    path('dashboard/programs/<int:program_id>/activate/', program_flow.activate_program, name='activate_saved_program'),
+    path('programs/<int:program_id>/add/', program_flow.add_public_program, name='add_public_program'),
+    path('dashboard/workout/<int:workout_log_id>/session/', program_flow.workout_session, name='workout_session'),
+    path('dashboard/workout/<int:workout_log_id>/set/', program_flow.record_set_effort, name='record_set_effort'),
     path( 'dashboard/workout/<int:workout_log_id>/feedback/', views.workout_feedback_view, name='workout_feedback',),
     path('expert-dashboard/', views.expert_dashboard_view, name='expert_dashboard'),
-    path( "dashboard/workout/start/", views.start_workout_view, name="start_workout",),
-    path( "dashboard/workout/<int:workout_log_id>/finish/", views.finish_workout_view, name="finish_workout",),
+    path( "dashboard/workout/start/", program_flow.start_workout, name="start_workout",),
+    path( "dashboard/workout/<int:workout_log_id>/finish/", program_flow.finish_workout, name="finish_workout",),
     path('expert/verification/', views.expert_verification_status_view, name='expert_verification_status'),
     path('experts/', views.experts_list_view, name='experts_list'),
     path('request-coaching/<int:expert_id>/', views.request_coaching_view, name='request_coaching'),
     path('programs/', views.programs_view, name='programs'),
-    path('programs/<int:program_id>/',views.public_program_detail_view,name='public_program_detail',),
+    path('programs/<int:program_id>/',program_flow.public_program_detail,name='public_program_detail',),
     path('experts-page/', views.experts_page_view, name='experts_page'),
     path('experts-page/<int:expert_id>/', views.expert_detail_view, name='expert_detail'),
 

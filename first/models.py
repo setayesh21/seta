@@ -460,6 +460,12 @@ class Program(models.Model):
         max_length=150
     )
 
+    source_public_program = models.ForeignKey(
+        'PublicProgram', on_delete=models.SET_NULL, null=True, blank=True,
+        related_name='athlete_copies',
+        help_text='Source of this saved public training plan',
+    )
+
     # اطلاعات مربوط به Smart Engine
     program_type = models.CharField(
         max_length=20,
@@ -1206,6 +1212,28 @@ class WorkoutLog(models.Model):
 
     def __str__(self):
         return f"{self.athlete.username} - {self.date}"
+
+
+class WorkoutSetEffort(models.Model):
+    """Per-set perceived exertion recorded only during an authenticated workout."""
+    workout_log = models.ForeignKey('WorkoutLog', on_delete=models.CASCADE, related_name='set_efforts')
+    exercise = models.ForeignKey('Exercise', on_delete=models.CASCADE, related_name='set_efforts')
+    set_number = models.PositiveSmallIntegerField()
+    difficulty = models.PositiveSmallIntegerField(help_text='RPE from 1 to 10')
+    elapsed_seconds = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['workout_log', 'exercise', 'set_number'],
+                                    name='unique_effort_per_workout_set'),
+            models.CheckConstraint(condition=models.Q(difficulty__gte=1, difficulty__lte=10),
+                                   name='valid_workout_set_rpe'),
+        ]
+        ordering = ['exercise__order', 'set_number']
+
+    def __str__(self):
+        return f'{self.workout_log_id}/{self.exercise_id} #{self.set_number}: {self.difficulty}'
 
 
 class WorkoutFeedback(models.Model):

@@ -504,10 +504,16 @@ def athlete_dashboard_view(request):
     active_workout_log = WorkoutLog.objects.filter(
         athlete=user,
         completed=False,
-    ).first()
+    ).order_by('-started_at').first()
             
 
+    from .program_flow import training_advice
+    saved_programs = Program.objects.filter(athlete=user).order_by('-is_active', '-created_at')
+    recommendation = training_advice(user, active_program) if active_program else None
+
     context = {
+        'saved_programs': saved_programs,
+        'training_advice': recommendation,
         'weekly_progress_percent': weekly_progress_percent,
         'active_program': active_program,
         'today_workout': today_workout,
