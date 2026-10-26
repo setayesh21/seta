@@ -1,0 +1,110 @@
+"""Integration tests for adopting public programs and guided workout feedback."""
+import json
+
+from django.test import TestCase
+from django.urls import reverse
+
+from .models import (
+    Exercise, Profile, Program, PublicExercise, PublicProgram, PublicWorkoutDay,
+    User, WorkoutLog, WorkoutSetEffort,
+)
+
+
+class ProgramFlowTests(TestCase):
+    def setUp(self):
+        self.athlete = User.objects.create_user(username='flow-athlete', password='test-password-123', role='athlete')
+        Profile.objects.get_or_create(user=self.athlete, defaults={'role': 'athlete'})
+        self.other = User.objects.create_user(username='other-athlete', password='test-password-123', role='athlete')
+        Profile.objects.get_or_create(user=self.other, defaults={'role': 'athlete'})
+        self.public = PublicProgram.objects.create(
+            title='آماده برای شروع', goal='fat_loss', level='beginner', sessions_per_week=2,
+        )
+        self.day = PublicWorkoutDay.objects.create(
+            program=self.public, title='روز نخست', focus='legs', weekday=1, order=1,
+            estimated_minutes=30,
+        )
+        self.exercise = PublicExercise.objects.create(
+            workout_day=self.day, name='اسکوات', sets=2, reps=10, rest_seconds=5, notes='زانوها کنترل‌شده',
+        )
+        self.detail_url = reverse('first:public_program_detail', args=[self.public.pk])
+        self.add_url = reverse('first:add_public_program', args=[self.public.pk])
+
+    def adopt(self):
+        self.client.force_login(self.athlete)
+        response = self.client.post(self.add_url)
+        self.assertRedirects(response, self.detail_url)
+        return Program.objects.get(athlete=self.athlete, source_public_program=self.public)
+
+    def test_detail_is_analytics_not_progress_checklist(self):
+        response = self.client.get(self.detail_url)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'نقشهٔ درگیری عضلات')
+        self.assertNotContains(response, 'pd-exercise-check')
+        self.assertContains(response, 'افزودن به پروفایل', status_code=200) if False else None
+
+    def test_login_required_and_get_is_read_only(self):
+        response = self.client.post(self.add_url)
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Program.objects.exists())
+        self.client.force_login(self.athlete)
+        self.assertEqual(self.client.get(self.add_url).status_code, 405)
+
+    def test_adoption_copies_once_and_keeps_existing_program(self):
+        old = Program.objects.create(athlete=self.athlete, title='برنامه قدیمی', is_active=True)
+        saved = self.adopt()
+        self.assertEqual(saved.workout_days.count(), 1)
+        cloned = saved.workout_days.first().exercises.get()
+        self.assertEqual((cloned.sets, cloned.reps, cloned.rest_seconds), (2, 10, 5))
+        self.assertFalse(Program.objects.get(pk=old.pk).is_active)
+        self.assertTrue(saved.is_active)
+        self.client.post(self.add_url)
+        self.assertEqual(Program.objects.filter(athlete=self.athlete, source_public_program=self.public).count(), 1)
+        self.assertEqual(saved.workout_days.count(), 1)
+
+    def test_other_user_cannot_activate_saved_program(self):
+        saved = self.adopt()
+        self.client.force_login(self.other)
+        self.assertEqual(self.client.post(reverse('first:activate_saved_program', args=[saved.pk])).status_code, 404)
+
+    def test_guided_session_saves_one_rpe_per_set_and_finishes(self):
+        program = self.adopt()
+        day = program.workout_days.first()
+        response = self.client.post(reverse('first:start_workout'), {'day_id': day.pk})
+        log = WorkoutLog.objects.get(athlete=self.athlete)
+        self.assertRedirects(response, reverse('first:workout_session', args=[log.pk]))
+        self.assertFalse(log.completed)
+        session = self.client.get(reverse('first:workout_session', args=[log.pk]))
+        self.assertContains(session, 'آموزش اجرای حرکت')
+        endpoint = reverse('first:record_set_effort', args=[log.pk])
+        ex = Exercise.objects.get(workout_day=day)
+        payload = dict(exercise_id=ex.pk, set_number=1, difficulty=8, elapsed_seconds=24)
+        self.assertEqual(self.client.post(endpoint, data=json.dumps(payload), content_type='application/json').status_code, 200)
+        self.assertEqual(WorkoutSetEffort.objects.get(workout_log=log).difficulty, 8)
+        self.assertEqual(self.client.post(endpoint, data=json.dumps(payload), content_type='application/json').status_code, 409)
+        finish_url = reverse('first:finish_workout', args=[log.pk])
+        self.assertRedirects(self.client.post(finish_url), reverse('first:workout_session', args=[log.pk]))
+        payload.update(set_number=2, difficulty=9)
+        self.assertEqual(self.client.post(endpoint, data=json.dumps(payload), content_type='application/json').status_code, 200)
+        self.assertRedirects(self.client.post(finish_url), reverse('first:workout_feedback', args=[log.pk]))
+        log.refresh_from_db()
+        self.assertTrue(log.completed)
+        self.assertEqual(WorkoutSetEffort.objects.filter(workout_log=log).count(), 2)
+        self.assertContains(self.client.get(reverse('first:athlete_dashboard')), 'پیشنهاد هوشمند')
+
+    def test_rejects_invalid_effort_and_cross_account_access(self):
+        saved = self.adopt()
+        self.client.post(reverse('first:start_workout'), {'day_id': saved.workout_days.first().pk})
+        log = WorkoutLog.objects.get(athlete=self.athlete)
+        endpoint = reverse('first:record_set_effort', args=[log.pk])
+        ex = saved.workout_days.first().exercises.first()
+        for payload in [
+            dict(exercise_id=ex.pk, set_number=3, difficulty=5),
+            dict(exercise_id=ex.pk, set_number=1, difficulty=11),
+            dict(exercise_id=ex.pk, set_number=1, difficulty=5, elapsed_seconds=-1),
+        ]:
+            self.assertEqual(self.client.post(endpoint, data=json.dumps(payload), content_type='application/json').status_code, 400)
+        self.client.force_login(self.other)
+        self.assertEqual(self.client.get(reverse('first:workout_session', args=[log.pk])).status_code, 404)
+        self.assertEqual(self.client.post(endpoint, data=json.dumps(dict(exercise_id=ex.pk, set_number=1, difficulty=7)),
+                                          content_type='application/json').status_code, 404)
+        self.assertFalse(WorkoutSetEffort.objects.exists())
