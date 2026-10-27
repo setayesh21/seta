@@ -33,7 +33,7 @@
   const storageKey = 'myfit-session-timer:' + root.dataset.recordUrl;
   const btn = {start: el('gd-start'), done: el('gd-done-set'), save: el('gd-save'), skip: el('gd-skip-rest')};
   const progress = el('gd-progress-fill');
-  const bar = root.querySelector('.pf-coach-progressbar');
+  const bar = root.querySelector('.gw-session-progress');
   const rating = el('gd-rpe');
   let current = steps.findIndex(step => !completed.has(key(step)));
   let phase = 'ready';
@@ -96,7 +96,7 @@
     const percent = total ? Math.round(completed.size / total * 100) : 0;
     el('gd-progress-text').textContent = toFa(completed.size) + ' / ' + toFa(total);
     progress.style.width = percent + '%';
-    bar.setAttribute('aria-valuenow', String(percent));
+    if (bar) bar.setAttribute('aria-valuenow', String(percent));
   }
   function render() {
     root.dataset.phase = phase;
@@ -108,6 +108,8 @@
     visible(btn.skip, !done && phase === 'rest');
     visible(el('gd-rate-panel'), !done && phase === 'rate');
     visible(el('gd-rest-adjust'), !done && phase === 'rest');
+    visible(el('gd-rest-coach'), !done && phase === 'rest');
+    if (!done && phase === 'rest') el('gd-rest-coach').open = true;
     visible(el('gd-finish-form'), done);
     if (done) {
       el('gd-phase-label').textContent = 'همهٔ ست‌ها انجام شد';
@@ -183,13 +185,6 @@
     const exercise = steps[current].exercise;
     elapsedSeconds = 0;
     beginCountdown(exercise.hold_seconds || Math.max(12, exercise.reps * 3), 'running');
-    if (window.matchMedia('(max-width: 768px)').matches) {
-      const media = el('gd-coaching-media');
-      if (media) window.requestAnimationFrame(() => media.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'start'
-      }));
-    }
   });
   btn.done.addEventListener('click', () => {
     if (phase !== 'running') return;
@@ -243,7 +238,7 @@
   function adjustRest(delta) {
     if (phase !== 'rest') return;
     const remaining = Math.max(0, (endsAt - Date.now()) / 1000);
-    const revised = Math.max(5, Math.ceil(remaining) + delta);
+    const revised = Math.min(1200, Math.max(5, Math.ceil(remaining) + delta));
     const elapsed = Math.max(0, totalSeconds - remaining);
     totalSeconds = elapsed + revised;
     endsAt = Date.now() + revised * 1000;

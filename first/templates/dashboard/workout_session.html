@@ -2,7 +2,7 @@
 {% load static %}
 {% block title %}همراه تمرین | {{ workout_log.workout_day.title }}{% endblock %}
 {% block dashboard_extra_css %}
-<link rel="stylesheet" href="{% static 'css/guided_workout_app.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/guided_workout_app.css' %}?v=3">
 {% endblock %}
 {% block dashboard_content %}
 <div class="gw-session" dir="rtl" id="guided-session" data-record-url="{% url 'first:record_set_effort' workout_log.id %}" data-phase="ready">
@@ -25,24 +25,6 @@
         <h2 id="gd-exercise-title">آمادهٔ شروع</h2>
         <p id="gd-exercise-notes">حرکت بعدی را آماده کن.</p>
       </div>
-      <div class="gw-media-frame">
-        <div class="gw-media-heading"><span><i class="fa-solid fa-circle-play" aria-hidden="true"></i> راهنمای تصویری حرکت</span><span>فرم صحیح اولویت دارد</span></div>
-        <div id="gd-media" class="gw-media-stage"><div class="gw-media-empty"><i class="fa-solid fa-person-running" aria-hidden="true"></i> آموزش حرکت اینجا نمایش داده می‌شود.</div></div>
-      </div>
-      <details class="gw-details gw-technique">
-        <summary><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> نکات اجرای صحیح و آموزش متنی</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <p id="gd-instructions">برای دیدن نکات اجرای حرکت، این بخش را باز کن.</p>
-      </details>
-      <details class="gw-details gw-recovery">
-        <summary><span><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> نکتهٔ مربی و ریکاوری</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <p id="gd-tip" aria-live="polite">بین ست‌ها نفس را حبس نکن. هنگام قسمت سخت حرکت بازدم داشته باش و در برگشت، آرام دم بگیر.</p>
-        <small>راهنمای عمومی بر اساس <a href="https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/strength-and-resistance-training-exercise" target="_blank" rel="noopener noreferrer">انجمن قلب آمریکا</a>، <a href="https://www.cdc.gov/physicalactivity/basics/measuring/index.html" target="_blank" rel="noopener noreferrer">CDC</a> و <a href="https://my.clevelandclinic.org/health/articles/17450-rated-perceived-exertion-rpe-scale" target="_blank" rel="noopener noreferrer">Cleveland Clinic</a>.</small>
-      </details>
-      {% if advice %}<aside class="gw-advice"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><div><strong>پیشنهاد جلسهٔ اخیر</strong><p>{{ advice.message }}</p></div></aside>{% endif %}
-      <p class="gw-safety"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> در صورت درد غیرمعمول، سرگیجه یا تنگی‌نفس، تمرین را متوقف کن. تایمر جایگزین قضاوت بدنی و توصیهٔ مربی نیست.</p>
-    </section>
-
-    <aside class="gw-command" aria-label="کنترل تمرین و تایمر">
       <section class="gw-movement-summary" aria-labelledby="gw-details-title">
         <div class="gw-command-heading"><span class="gw-eyebrow">SET DETAILS</span><h2 id="gw-details-title">ست فعلی</h2></div>
         <div class="gw-movement-metrics">
@@ -51,7 +33,27 @@
           <div><span>استراحت</span><strong id="gd-rest">–</strong></div>
         </div>
       </section>
+      <div class="gw-media-frame">
+        <div class="gw-media-heading"><span><i class="fa-solid fa-circle-play" aria-hidden="true"></i> راهنمای تصویری حرکت</span><span>فرم صحیح اولویت دارد</span></div>
+        <div id="gd-media" class="gw-media-stage"><div class="gw-media-empty"><i class="fa-solid fa-person-running" aria-hidden="true"></i> آموزش حرکت اینجا نمایش داده می‌شود.</div></div>
+      </div>
+      <details class="gw-details gw-technique">
+        <summary><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> نکات اجرای صحیح و آموزش متنی</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <p id="gd-instructions">برای دیدن نکات اجرای حرکت، این بخش را باز کن.</p>
+      </details>
+
+      <details class="gw-safety"><summary><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> نکتهٔ ایمنی</summary><p>در صورت درد غیرمعمول، سرگیجه یا تنگی‌نفس، تمرین را متوقف کن. تایمر جایگزین قضاوت بدنی و توصیهٔ مربی نیست.</p></details>
+    </section>
+
+    <aside class="gw-command" aria-label="کنترل تمرین و تایمر">
+
       <div class="gw-dock">
+        <details class="gw-rest-coach" id="gd-rest-coach" hidden>
+          <summary><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><strong>نکتهٔ مربی و ریکاوری</strong><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p id="gd-tip" aria-live="polite">در استراحت، تنفس طبیعی و آرام داشته باش.</p>
+          <small>راهنمای عمومی؛ در صورت درد غیرمعمول تمرین را متوقف کن.</small>
+          {% if advice %}<p class="gw-rest-recommendation">{{ advice.message }}</p>{% endif %}
+        </details>
         <div class="gw-timer" id="gd-timer-ring" style="--pct:0%">
           <div class="gw-timer-reading">
             <div class="gw-time-copy"><small id="gd-clock-label">مدت پیشنهادی</small><strong id="gd-clock" role="timer" aria-live="off">۰۰:۰۰</strong></div>
@@ -84,4 +86,4 @@
   {{ recorded_sets|json_script:"gd-recorded-data" }}
 </div>
 {% endblock %}
-{% block dashboard_extra_js %}<script src="{% static 'js/guided_workout.js' %}?v=10" defer></script>{% endblock %}
+{% block dashboard_extra_js %}<script src="{% static 'js/guided_workout.js' %}?v=11" defer></script>{% endblock %}
