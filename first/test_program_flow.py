@@ -52,7 +52,7 @@ class ProgramFlowTests(TestCase):
         self.assertContains(response, 'pf-movement-entrance')
         self.assertContains(response, 'pf-section-intro pf-reveal')
         self.assertContains(response, 'pf-day pf-reveal')
-        self.assertContains(response, "js/program_detail.js' %}?v=8")
+        self.assertContains(response, 'program_detail.js?v=8')
         self.assertNotContains(response, 'pf-metric-copy')
         self.assertNotContains(response, 'pf-deep-dive')
         self.assertNotContains(response, 'pf-region-list')
