@@ -175,3 +175,40 @@
 @media(prefers-reduced-motion:reduce){
  .pf-page .pf-hero-v4 *, .pf-page .pf-reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
 }
+
+/* v5: editorial program introduction and saved state underneath the actions. */
+.pf-hero-v4 .pf-overview{
+  background:
+    radial-gradient(circle at 88% 8%,color-mix(in srgb,var(--pf-main) 21%,transparent) 0,transparent 37%),
+    repeating-linear-gradient(135deg,transparent 0,transparent 38px,color-mix(in srgb,var(--pf-main) 2.7%,transparent) 39px,color-mix(in srgb,var(--pf-main) 2.7%,transparent) 40px),
+    linear-gradient(145deg,color-mix(in srgb,var(--pf-main) 5%,var(--pf-surface)),var(--pf-surface) 75%);
+}
+.pf-hero-v4 .pf-overview::before{width:235px;height:235px;inset:-104px -94px auto auto;border:1px solid color-mix(in srgb,var(--pf-main) 17%,transparent)}
+.pf-hero-v4 .pf-overview::after{width:168px;height:168px;inset:-70px -58px auto auto;border:1px solid color-mix(in srgb,var(--pf-main) 15%,transparent)}
+.pf-hero-v4 .pf-intro-top{gap:10px;position:relative;z-index:1}
+.pf-hero-v4 .pf-intro-emblem{width:38px;height:38px;flex:0 0 38px;border-radius:13px;background:linear-gradient(145deg,var(--pf-main),color-mix(in srgb,var(--pf-main) 70%,#244d42));font-size:1rem;box-shadow:0 7px 19px color-mix(in srgb,var(--pf-main) 22%,transparent)}
+.pf-hero-v4 .pf-intro-kicker{display:grid;gap:2px;min-width:0;line-height:1.3}
+.pf-hero-v4 .pf-intro-kicker strong{font-weight:900;color:var(--pf-ink);font-size:.83rem}
+.pf-hero-v4 .pf-intro-kicker small{font-size:.65rem;color:var(--pf-muted);white-space:nowrap}
+.pf-hero-v4 .pf-intro-tag{display:inline-flex;align-items:center;gap:7px;max-width:45%;font-weight:900;border:1px solid color-mix(in srgb,var(--pf-main) 22%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--pf-main) 7%,transparent)}
+.pf-hero-v4 .pf-intro-tag i{font-size:.75rem;flex:0 0 auto}
+.pf-hero-v4 .pf-intro-content{margin:18px 0}
+.pf-hero-v4 .pf-intro-eyebrow{display:flex;align-items:center;gap:9px;color:var(--pf-main);font-weight:900;letter-spacing:.02em}
+.pf-hero-v4 .pf-intro-eyebrow-rule{display:block;width:21px;height:2px;flex:0 0 21px;border-radius:5px;background:var(--pf-main)}
+.pf-hero-v4 .pf-overview h1{max-width:100%;line-height:1.4;margin:0 0 13px;padding-bottom:11px;display:block}
+.pf-hero-v4 .pf-overview h1::after{bottom:0;right:0;height:3px;width:56px;box-shadow:20px 0 0 color-mix(in srgb,var(--pf-main) 20%,transparent)}
+.pf-hero-v4 .pf-intro-suitability{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--pf-main) 10%,var(--pf-surface)),color-mix(in srgb,var(--pf-main) 3%,var(--pf-surface)));border-color:color-mix(in srgb,var(--pf-main) 15%,var(--pf-line))}
+.pf-hero-v4 .pf-suitability-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid color-mix(in srgb,var(--pf-main) 15%,var(--pf-line));border-radius:10px;background:var(--pf-surface);color:var(--pf-main)}
+.pf-hero-v4 .pf-suitability-copy{display:grid;min-width:0;gap:3px}
+.pf-hero-v4 .pf-suitability-copy small{font-size:.68rem;line-height:1.4;color:var(--pf-muted)}
+.pf-hero-v4 .pf-suitability-copy strong{font-size:.77rem;line-height:1.65;color:var(--pf-ink);font-weight:850}
+.pf-hero-v4 .pf-saved-status{display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;margin-top:11px;padding:8px 11px;border:1px solid color-mix(in srgb,var(--pf-main) 22%,var(--pf-line));border-radius:11px;background:color-mix(in srgb,var(--pf-main) 7%,var(--pf-surface));font-size:.72rem;line-height:1.65;color:var(--pf-ink)}
+.pf-hero-v4 .pf-saved-status i{color:var(--pf-main);font-size:.86rem}
+.pf-hero-v4 .pf-saved-status span{overflow-wrap:anywhere}
+@media(max-width:520px){
+  .pf-hero-v4 .pf-intro-top{flex-wrap:wrap;gap:7px}
+  .pf-hero-v4 .pf-intro-topline{flex:1}
+  .pf-hero-v4 .pf-intro-tag{max-width:100%}
+  .pf-hero-v4 .pf-intro-kicker small{white-space:normal}
+  .pf-hero-v4 .pf-overview h1{padding-bottom:9px}
+}

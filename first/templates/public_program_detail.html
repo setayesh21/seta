@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ program.title }} | MyFit{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=4">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=5">{% endblock %}
 {% block content %}
 <main class="pf-page" dir="rtl">
   <nav class="pf-breadcrumb pf-reveal"><a href="{% url 'first:programs' %}"><i class="fa-solid fa-arrow-right"></i> همه برنامه‌ها</a><span>/</span><span>{{ program.title }}</span></nav>
@@ -13,13 +13,13 @@
   <section class="pf-hero pf-hero-compact pf-hero-v4" aria-labelledby="pf-title">
     <div class="pf-overview pf-entrance">
       <div class="pf-intro-top pf-intro-step" style="--intro-order:1">
-        <span class="pf-intro-emblem"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
-        <span>برنامهٔ تمرینی تو</span>
+        <span class="pf-intro-emblem"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span>
+        <span class="pf-intro-kicker"><strong>مسیر تمرینی تو</strong><small>یک انتخاب، یک مسیر تازه</small></span>
         <span class="pf-intro-topline" aria-hidden="true"></span>
-        <span class="pf-intro-tag">{{ program.get_goal_display }}</span>
+        <span class="pf-intro-tag"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> {{ program.get_goal_display }}</span>
       </div>
       <div class="pf-intro-content">
-        <p class="pf-intro-eyebrow pf-intro-step" style="--intro-order:2">یک قدم نزدیک‌تر به هدف</p>
+        <p class="pf-intro-eyebrow pf-intro-step" style="--intro-order:2"><span class="pf-intro-eyebrow-rule" aria-hidden="true"></span> قدم اول، شناخت برنامه</p>
         <h1 id="pf-title" class="pf-intro-step" style="--intro-order:3">{{ program.title }}</h1>
         <p class="pf-description pf-intro-step" style="--intro-order:4">{{ program.description|default:"یک برنامهٔ تمرینی ساختارمند برای حرکت به سوی هدف ورزشی."|truncatechars:175 }}</p>
         {% if program.description|length > 175 %}
@@ -29,15 +29,14 @@
         </details>
         {% endif %}
         <div class="pf-intro-suitability pf-intro-step" style="--intro-order:5">
-          <i class="fa-solid fa-check" aria-hidden="true"></i>
-          <span>مناسب سطح <strong>{{ program.get_level_display }}</strong> · قابل اجرا در <strong>{{ program.sessions_per_week }}</strong> جلسه در هفته</span>
+          <span class="pf-suitability-icon" aria-hidden="true"><i class="fa-solid fa-user-check"></i></span>
+          <span class="pf-suitability-copy"><small>این برنامه برای چه کسانی است؟</small><strong>ورزشکاران سطح {{ program.get_level_display }} با هدف {{ program.get_goal_display }}</strong></span>
         </div>
       </div>
       <div class="pf-intro-bottom pf-intro-step" style="--intro-order:6">
         <div class="pf-action-row">
           {% if saved_program %}
           <a class="pf-button pf-button-primary" href="{% url 'first:athlete_dashboard' %}#saved-programs"><span>شروع از پروفایل</span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
-          <span class="pf-added"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ذخیره‌شده</span>
           {% elif user.is_authenticated %}
           <form method="post" action="{% url 'first:add_public_program' program.id %}">{% csrf_token %}
             <button class="pf-button pf-button-primary" type="submit"><span>افزودن به پروفایل</span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
@@ -47,6 +46,9 @@
           {% endif %}
           <a class="pf-button pf-button-soft" href="#pf-sessions">مشاهده جلسات <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>
+        {% if saved_program %}
+        <div class="pf-saved-status" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>این برنامه در پروفایل شما ذخیره شده است.</span></div>
+        {% endif %}
         <p class="pf-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> اجرای تمرین، تایمر و ثبت ست‌ها در پروفایل انجام می‌شود.</p>
       </div>
     </div>

@@ -58,6 +58,24 @@ class ProgramFlowTests(TestCase):
         self.assertNotContains(response, 'pd-exercise-check')
         self.assertContains(response, 'ورود و افزودن به پروفایل')
 
+    def test_saved_status_is_below_actions_not_next_to_button(self):
+        self.adopt()
+        response = self.client.get(self.detail_url)
+        self.assertContains(response, 'pf-saved-status')
+        self.assertContains(response, 'این برنامه در پروفایل شما ذخیره شده است.')
+        content = response.content.decode()
+        action_start = content.index('<div class="pf-action-row">')
+        action_end = content.index('</div>', action_start)
+        saved_start = content.index('<div class="pf-saved-status"', action_end)
+        self.assertLess(action_end, saved_start)
+        self.assertLess(saved_start, content.index('<p class="pf-hint">', action_end))
+        self.assertNotIn('pf-saved-status', content[action_start:action_end])
+
+    def test_public_page_does_not_show_saved_badge(self):
+        response = self.client.get(self.detail_url)
+        self.assertNotContains(response, 'pf-saved-status')
+        self.assertContains(response, 'pf-intro-kicker')
+
     def test_login_required_and_get_is_read_only(self):
         response = self.client.post(self.add_url)
         self.assertEqual(response.status_code, 302)
