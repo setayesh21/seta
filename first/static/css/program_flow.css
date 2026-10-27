@@ -40,31 +40,87 @@
 @media(max-width:650px){.pf-page{width:calc(100% - 24px);padding-top:15px}.pf-lead,.pf-analytics,.pf-body-card,.pf-muscle-card{padding:22px;border-radius:22px}.pf-donut-area{gap:12px}.pf-donut{width:46%}.pf-legend-row{gap:5px}.pf-figures figure{width:50%}.pf-section-intro{align-items:start}.pf-outline-pill{display:none}.pf-movement{flex-wrap:wrap;padding:16px;gap:10px}.pf-movement-dose{width:100%;padding-right:47px}.pf-day summary{gap:10px;padding:13px}.pf-day-duration{font-size:.67rem}.pf-bottom-cta{align-items:start;flex-direction:column}.pf-coach-aside{grid-template-columns:1fr}.pf-coach-main{padding:18px}.pf-coach-head{align-items:start}.pf-saved-heading{align-items:start;flex-direction:column}.pf-resume{flex-wrap:wrap}.pf-resume>span{flex-basis:70%}}
 @media(prefers-reduced-motion:reduce){.pf-page *,.pf-coach *{transition:none!important;animation:none!important}}
 
-/* Program detail v2 · readable four-up summary and licensed muscle illustrations. */
-.pf-hero{column-gap:18px;row-gap:18px}
-.pf-metrics{display:grid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pf-metric{display:flex;align-items:center;gap:15px;min-width:0;min-height:118px;padding:20px 19px;border:1px solid var(--pf-line);border-radius:22px;background:var(--pf-surface);box-shadow:0 14px 38px rgba(20,47,37,.035);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.pf-metric:hover{transform:translateY(-3px);box-shadow:0 19px 40px rgba(20,47,37,.09);border-color:color-mix(in srgb,var(--pf-main) 36%,var(--pf-line))}
-.pf-metric-icon{width:53px;height:53px;flex:0 0 53px;display:grid;place-items:center;border-radius:17px;font-size:1.18rem;background:color-mix(in srgb,var(--pf-metric-accent) 12%,var(--pf-surface));color:var(--pf-metric-accent)}
-.pf-metric-sessions{--pf-metric-accent:#3baf8c}
-.pf-metric-movements{--pf-metric-accent:#5b88e6}
-.pf-metric-duration{--pf-metric-accent:#b48b4a}
-.pf-metric-level{--pf-metric-accent:#ae77c4}
-.pf-metric-copy{display:grid;align-content:center;gap:4px;min-width:0}
-.pf-metric-copy strong{font-size:clamp(1.35rem,2vw,2.05rem);line-height:1.25;font-weight:900;color:var(--pf-ink);font-variant-numeric:tabular-nums}
-.pf-metric-copy strong.pf-metric-level-value{font-size:clamp(1.05rem,1.4vw,1.5rem);overflow-wrap:anywhere}
-.pf-metric-copy span{color:var(--pf-ink);font-size:.85rem;font-weight:780}
-.pf-metric-copy small{font-size:.7rem;color:var(--pf-muted)}
-/* Body figure is a vector traced from an anatomical reference, not a stick-figure. */
-.pf-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:13px;padding:0;background:none}
-.pf-body-figure{margin:0!important;max-width:none!important;width:100%!important;min-width:0;padding:14px 10px 11px;border:1px solid var(--pf-line);border-radius:20px;background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--pf-main) 9%,var(--pf-surface)),var(--pf-surface) 75%);text-align:center}
-.pf-body-figure-art{display:grid;place-items:center;min-height:310px;overflow:hidden}
-.pf-figures .pf-anatomy{display:block;width:100%;height:clamp(268px,27vw,368px);max-height:none;max-width:100%;overflow:visible;filter:drop-shadow(0 11px 13px rgba(35,65,55,.085))}
+
+/* Compact public program details v3 — a single information-dense hero. */
+.pf-page .pf-breadcrumb{margin-bottom:12px}
+.pf-page .pf-hero-compact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr) minmax(0,.68fr);grid-template-areas:"overview anatomy goals" "metrics metrics metrics";align-items:stretch;gap:0;overflow:hidden;border:1px solid var(--pf-line);border-radius:24px;background:var(--pf-surface);box-shadow:0 14px 45px rgba(24,49,39,.05)}
+.pf-hero-compact .pf-overview{grid-area:overview;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(20px,2.1vw,30px)}
+.pf-hero-compact .pf-overline{font-size:.68rem;letter-spacing:.4px}
+.pf-hero-compact .pf-overview-slash{color:var(--pf-muted)}
+.pf-hero-compact .pf-overview h1{font-size:clamp(1.65rem,2.25vw,2.55rem);letter-spacing:-.4px;line-height:1.45;margin:13px 0 10px}
+.pf-hero-compact .pf-overview .pf-description{font-size:.87rem;line-height:1.9;margin:0 0 14px;min-height:0;max-width:none;color:var(--pf-muted)}
+.pf-description-more{margin:-2px 0 12px;font-size:.78rem;line-height:1.9;color:var(--pf-muted)}
+.pf-description-more summary{display:inline-flex;align-items:center;gap:7px;color:var(--pf-main);font-weight:800;cursor:pointer;list-style:none}
+.pf-description-more summary::-webkit-details-marker{display:none}
+.pf-description-more[open] summary i{transform:rotate(180deg)}
+.pf-description-more p{margin:6px 0 0}
+.pf-hero-compact .pf-action-row{gap:8px}
+.pf-hero-compact .pf-button{min-height:39px;padding:9px 12px;font-size:.78rem;border-radius:10px;white-space:normal;line-height:1.6}
+.pf-hero-compact .pf-hint{margin:10px 0 0;font-size:.69rem;line-height:1.65}
+.pf-hero-compact .pf-added{font-size:.71rem}
+.pf-hero-anatomy{grid-area:anatomy;min-width:0;padding:17px 17px 13px;border-inline:1px solid var(--pf-line);background:color-mix(in srgb,var(--pf-main) 3%,var(--pf-surface))}
+.pf-hero-goals{grid-area:goals;min-width:0;padding:17px 17px 13px}
+.pf-compact-heading{display:flex;justify-content:space-between;align-items:center;gap:9px;min-height:27px}
+.pf-compact-heading h2{margin:0;font-size:.93rem;font-weight:900;line-height:1.4}
+.pf-compact-heading>span{border:1px solid var(--pf-line);border-radius:999px;padding:3px 8px;font-size:.61rem;color:var(--pf-muted);white-space:nowrap}
+.pf-hero-compact .pf-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:0;margin:5px 0 0;background:none}
+.pf-hero-compact .pf-body-figure{width:100%;max-width:none;margin:0;min-width:0;text-align:center;border:0;background:none;padding:0}
+.pf-hero-compact .pf-body-figure-art{display:grid;place-items:center;height:229px;min-height:0;overflow:hidden}
+.pf-hero-compact .pf-anatomy{display:block;width:100%;max-width:100%;height:225px;max-height:none;overflow:visible;filter:drop-shadow(0 7px 10px rgba(30,60,48,.085))}
 .pf-anatomy-outline{fill:#e2eae6;stroke:#b8cbc3;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.pf-anatomy-surfaces .pf-anatomy-surface{fill:#c7d8d2;fill:color-mix(in srgb,#ed5368 var(--pf-intensity,0%),#c6d8d2);stroke:color-mix(in srgb,var(--pf-surface) 80%,#adc2b8);stroke-width:3;stroke-linejoin:round;transition:fill .2s ease}
-.pf-body-figure figcaption{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:32px;margin-top:4px!important;padding:6px 14px;border-radius:999px;color:var(--pf-ink);font-size:.76rem;font-weight:800;background:color-mix(in srgb,var(--pf-main) 8%,var(--pf-surface))}
-.pf-body-figure-dot{width:7px;height:7px;border-radius:50%;background:#eb6270;box-shadow:0 0 0 4px rgba(235,98,112,.11)}
-@media(max-width:1080px){.pf-metric{padding:17px 14px;gap:10px}.pf-metric-icon{width:44px;height:44px;flex-basis:44px;border-radius:14px}}
-@media(max-width:760px){.pf-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pf-metric{min-height:102px;padding:14px 12px;border-radius:18px}.pf-body-figure-art{min-height:270px}.pf-figures .pf-anatomy{height:315px}}
-@media(max-width:430px){.pf-metric{gap:9px}.pf-metric-icon{width:38px;height:38px;flex-basis:38px;font-size:1rem}.pf-metric-copy strong{font-size:1.38rem}.pf-metric-copy strong.pf-metric-level-value{font-size:1.05rem}.pf-metric-copy span{font-size:.75rem}.pf-metric-copy small{font-size:.65rem}.pf-figures{gap:8px}.pf-body-figure{padding:10px 5px 8px}.pf-body-figure-art{min-height:245px}.pf-figures .pf-anatomy{height:255px}.pf-body-figure figcaption{font-size:.68rem;padding:5px 9px}}
-@media(prefers-reduced-motion:reduce){.pf-metric,.pf-anatomy-surfaces .pf-anatomy-surface{transition:none}}
+.pf-anatomy-surfaces .pf-anatomy-surface{fill:#c7d8d2;fill:color-mix(in srgb,#ed5368 var(--pf-intensity,0%),#c6d8d2);stroke:color-mix(in srgb,var(--pf-surface) 80%,#adc2b8);stroke-width:3;stroke-linejoin:round}
+.pf-hero-compact .pf-body-figure figcaption{display:block;min-height:0;margin-top:2px;padding:0;font-size:.69rem;font-weight:700;line-height:1.5;color:var(--pf-muted);background:none;border:0}
+.pf-compact-note{margin:9px 0 0;color:var(--pf-muted);font-size:.64rem;line-height:1.7}
+.pf-hero-compact .pf-donut-area{display:flex;align-items:center;flex-direction:column;gap:14px;padding:12px 0 0}
+.pf-hero-compact .pf-donut{width:112px;height:112px;flex:0 0 auto}
+.pf-hero-compact .pf-donut>div{gap:2px}
+.pf-hero-compact .pf-donut strong{font-size:.76rem;line-height:1.4}
+.pf-hero-compact .pf-donut small{font-size:.61rem}
+.pf-hero-compact .pf-legend{display:grid;width:100%;gap:8px;min-width:0}
+.pf-hero-compact .pf-legend-row{gap:7px;font-size:.71rem}
+.pf-hero-compact .pf-legend-row strong{font-size:.73rem}
+.pf-hero-compact .pf-metrics{grid-area:metrics;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--pf-line);background:color-mix(in srgb,var(--pf-main) 2%,var(--pf-surface))}
+.pf-hero-compact .pf-metric{display:flex;align-items:center;justify-content:center;gap:11px;min-width:0;min-height:70px;padding:10px 15px;border-inline-end:1px solid var(--pf-line)}
+.pf-hero-compact .pf-metric:last-child{border-inline-end:0}
+.pf-hero-compact .pf-metric-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;font-size:.95rem;border-radius:11px;background:color-mix(in srgb,var(--pf-main) 10%,var(--pf-surface));color:var(--pf-main)}
+.pf-hero-compact .pf-metric-copy{display:grid;gap:1px;min-width:0}
+.pf-hero-compact .pf-metric-copy strong{color:var(--pf-ink);font-size:1.4rem;line-height:1.2;font-weight:950;font-variant-numeric:tabular-nums}
+.pf-hero-compact .pf-metric-copy strong.pf-metric-level-value{font-size:1.1rem;overflow-wrap:anywhere}
+.pf-hero-compact .pf-metric-copy span{color:var(--pf-muted);font-size:.72rem;line-height:1.4}
+.pf-page .pf-session-index{margin-top:26px}
+.pf-page .pf-section-intro{margin-bottom:14px}
+.pf-page .pf-section-intro h2{font-size:clamp(1.25rem,2.2vw,1.8rem);margin:4px 0}
+.pf-page .pf-section-intro p{font-size:.79rem}
+@media(max-width:1180px){
+  .pf-page .pf-hero-compact{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"overview anatomy" "goals goals" "metrics metrics"}
+  .pf-hero-compact .pf-hero-goals{display:flex;align-items:center;gap:24px;border-top:1px solid var(--pf-line);padding:13px 20px}
+  .pf-hero-compact .pf-hero-goals .pf-compact-heading{flex:0 0 160px}
+  .pf-hero-compact .pf-hero-goals .pf-donut-area{flex:1;flex-direction:row;justify-content:center;gap:24px;padding:0}
+  .pf-hero-compact .pf-hero-goals .pf-donut{width:96px;height:96px}
+  .pf-hero-compact .pf-hero-goals .pf-legend{max-width:320px}
+}
+@media(max-width:710px){
+  .pf-page .pf-hero-compact{grid-template-columns:minmax(0,1fr);grid-template-areas:"overview" "metrics" "anatomy" "goals";border-radius:19px}
+  .pf-hero-compact .pf-overview{padding:20px 18px}
+  .pf-hero-compact .pf-overview h1{font-size:1.7rem;margin:10px 0}
+  .pf-hero-compact .pf-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-hero-compact .pf-metric{justify-content:flex-start;min-height:62px;padding:10px 13px;border-bottom:1px solid var(--pf-line)}
+  .pf-hero-compact .pf-metric:nth-child(even){border-inline-end:0}
+  .pf-hero-compact .pf-metric:nth-last-child(-n+2){border-bottom:0}
+  .pf-hero-compact .pf-hero-anatomy{border-inline:0;border-top:1px solid var(--pf-line);padding:15px 18px}
+  .pf-hero-compact .pf-body-figure-art{height:192px}
+  .pf-hero-compact .pf-anatomy{height:188px}
+  .pf-hero-compact .pf-hero-goals{display:block;padding:16px 18px}
+  .pf-hero-compact .pf-hero-goals .pf-donut-area{display:flex;flex-direction:row;gap:19px;align-items:center;justify-content:flex-start;padding:12px 0 0}
+  .pf-hero-compact .pf-hero-goals .pf-compact-heading{display:flex}
+  .pf-hero-compact .pf-hero-goals .pf-legend{max-width:none}
+  .pf-page .pf-session-index{margin-top:22px}
+}
+@media(max-width:380px){
+  .pf-hero-compact .pf-button{font-size:.72rem}
+  .pf-hero-compact .pf-metric-icon{flex-basis:29px;width:29px;height:29px}
+  .pf-hero-compact .pf-metric{gap:7px;padding-inline:9px}
+  .pf-hero-compact .pf-metric-copy strong{font-size:1.2rem}
+  .pf-hero-compact .pf-metric-copy strong.pf-metric-level-value{font-size:.95rem}
+  .pf-hero-compact .pf-hero-goals .pf-donut{width:90px;height:90px}
+}
