@@ -1,0 +1,24 @@
+/* MyFit bottom navigation: one consistent mobile app experience. */
+.myfit-mobile-nav{display:none}
+@media(max-width:768px){
+  html{scroll-padding-top:82px}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+  .site-header{position:sticky;top:0;z-index:900;box-shadow:0 5px 16px rgba(15,35,25,.035)}
+  .site-header .header-container{min-height:55px}
+  .site-header button.hamburger-btn{display:none!important}
+  .site-header #mainNav,.site-header #mainNav.active{display:none!important;visibility:hidden!important;pointer-events:none!important;right:-150%!important}
+  #back-to-top{bottom:calc(87px + env(safe-area-inset-bottom))}
+  .myfit-mobile-nav{position:fixed;bottom:0;right:0;left:0;z-index:1200;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;align-items:center;min-height:calc(66px + env(safe-area-inset-bottom));padding:6px 9px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface,#fff) 96%,transparent);border-top:1px solid color-mix(in srgb,var(--text,#182721) 11%,transparent);box-shadow:0 -12px 36px rgba(15,30,20,.075);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .myfit-mobile-nav a{display:grid;justify-items:center;align-content:center;gap:5px;min-width:0;min-height:49px;border-radius:14px;padding:5px 2px;text-decoration:none;color:var(--muted,#728279);font-size:10px;font-weight:800;white-space:nowrap;transition:background .2s ease,color .2s ease}
+  .myfit-mobile-nav a i{font-size:19px;line-height:1.15}
+  .myfit-mobile-nav a[aria-current="page"]{background:color-mix(in srgb,var(--accent,#7bae3f) 13%,var(--surface,#fff));color:var(--accent,#7bae3f)}
+  .myfit-mobile-nav a:focus-visible{outline:2px solid var(--accent,#7bae3f);outline-offset:2px}
+  .dashboard-layout-athlete .dashboard-hamburger,.dashboard-layout-athlete .dashboard-sidebar,.dashboard-layout-athlete .dashboard-sidebar-overlay{display:none!important}
+  .dashboard-layout-athlete .dashboard-main{width:100%;min-width:0;padding:0 0 22px!important}
+}
+@media(max-width:360px){
+  .myfit-mobile-nav{padding-inline:4px}
+  .myfit-mobile-nav a{font-size:9px}
+  .myfit-mobile-nav a i{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.myfit-mobile-nav a{transition:none}}

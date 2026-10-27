@@ -9,7 +9,7 @@
 
 {% block content %}
 
-<div class="dashboard-layout">
+<div class="dashboard-layout {% if user.profile.role == 'athlete' %}dashboard-layout-athlete{% endif %}">
 
     <button type="button" class="dashboard-hamburger" id="dashboardHamburger" aria-label="باز کردن منو">
         <i class="fa-solid fa-bars"></i>
@@ -38,7 +38,7 @@
                     <i class="fa-solid fa-gauge"></i> خلاصه وضعیت
                 </a>
 
-                <a href="{% url 'first:athlete_dashboard' %}#today-workout" class="{% if active_section == 'workout' %}active{% endif %}">
+                <a href="{% url 'first:athlete_dashboard' %}#saved-programs" class="{% if active_section == 'workout' %}active{% endif %}">
                     <i class="fa-solid fa-dumbbell"></i> برنامه تمرینی من
                 </a>
 
@@ -96,8 +96,14 @@ document.addEventListener('DOMContentLoaded', function () {
         overlay.classList.toggle('show');
     }
 
-    hamburger.addEventListener('click', toggleSidebar);
-    overlay.addEventListener('click', toggleSidebar);
+    if (hamburger && sidebar && overlay) {
+      hamburger.addEventListener('click', toggleSidebar);
+      overlay.addEventListener('click', toggleSidebar);
+      sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+      }));
+    }
 
 });
 </script>

@@ -1,0 +1,89 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% load static %}
+{% block title %}همراه تمرین | {{ workout_log.workout_day.title }}{% endblock %}
+{% block dashboard_extra_css %}
+<link rel="stylesheet" href="{% static 'css/guided_workout_app.css' %}?v=3">
+{% endblock %}
+{% block dashboard_content %}
+<div class="gw-session" dir="rtl" id="guided-session" data-record-url="{% url 'first:record_set_effort' workout_log.id %}" data-phase="ready">
+  <header class="gw-header">
+    <div class="gw-topline">
+      <a class="gw-back" href="{% url 'first:athlete_dashboard' %}#saved-programs"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>برنامه‌های من</span></a>
+      <span class="gw-live"><i class="fa-solid fa-circle" aria-hidden="true"></i> همراه تمرین</span>
+    </div>
+    <div class="gw-session-heading">
+      <div><small class="gw-eyebrow">YOUR WORKOUT SESSION</small><h1>{{ workout_log.workout_day.title|default:"تمرین امروز" }}</h1><p>{{ workout_log.workout_day.program.title }} · {{ workout_log.workout_day.estimated_minutes }} دقیقهٔ برنامه‌ریزی‌شده</p></div>
+      <div class="gw-session-counter"><strong id="gd-progress-text">۰ / ۰</strong><span>ست ثبت‌شده</span></div>
+    </div>
+    <div class="gw-session-progress" role="progressbar" aria-label="پیشرفت ست‌های ثبت‌شده" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="gd-progress-fill"></div></div>
+  </header>
+
+  <div class="gw-workspace">
+    <section class="gw-guide" id="gd-coaching-media" aria-labelledby="gd-exercise-title">
+      <div class="gw-exercise-top">
+        <div class="gw-phase-line"><span class="gw-phase" id="gd-phase-label" aria-live="polite">آماده‌سازی</span><span class="gw-step" id="gd-step-label"></span></div>
+        <h2 id="gd-exercise-title">آمادهٔ شروع</h2>
+        <p id="gd-exercise-notes">حرکت بعدی را آماده کن.</p>
+      </div>
+      <section class="gw-movement-summary" aria-labelledby="gw-details-title">
+        <div class="gw-command-heading"><span class="gw-eyebrow">SET DETAILS</span><h2 id="gw-details-title">ست فعلی</h2></div>
+        <div class="gw-movement-metrics">
+          <div><span>شمارهٔ ست</span><strong id="gd-sets">–</strong></div>
+          <div><span>تکرار / نگه‌داشتن</span><strong id="gd-reps">–</strong></div>
+          <div><span>استراحت</span><strong id="gd-rest">–</strong></div>
+        </div>
+      </section>
+      <div class="gw-media-frame">
+        <div class="gw-media-heading"><span><i class="fa-solid fa-circle-play" aria-hidden="true"></i> راهنمای تصویری حرکت</span><span>فرم صحیح اولویت دارد</span></div>
+        <div id="gd-media" class="gw-media-stage"><div class="gw-media-empty"><i class="fa-solid fa-person-running" aria-hidden="true"></i> آموزش حرکت اینجا نمایش داده می‌شود.</div></div>
+      </div>
+      <details class="gw-details gw-technique">
+        <summary><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> نکات اجرای صحیح و آموزش متنی</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <p id="gd-instructions">برای دیدن نکات اجرای حرکت، این بخش را باز کن.</p>
+      </details>
+
+      <details class="gw-safety"><summary><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> نکتهٔ ایمنی</summary><p>در صورت درد غیرمعمول، سرگیجه یا تنگی‌نفس، تمرین را متوقف کن. تایمر جایگزین قضاوت بدنی و توصیهٔ مربی نیست.</p></details>
+    </section>
+
+    <aside class="gw-command" aria-label="کنترل تمرین و تایمر">
+
+      <div class="gw-dock">
+        <details class="gw-rest-coach" id="gd-rest-coach" hidden>
+          <summary><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><strong>نکتهٔ مربی و ریکاوری</strong><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p id="gd-tip" aria-live="polite">در استراحت، تنفس طبیعی و آرام داشته باش.</p>
+          <small>راهنمای عمومی؛ در صورت درد غیرمعمول تمرین را متوقف کن.</small>
+          {% if advice %}<p class="gw-rest-recommendation">{{ advice.message }}</p>{% endif %}
+        </details>
+        <div class="gw-timer" id="gd-timer-ring" style="--pct:0%">
+          <div class="gw-timer-reading">
+            <div class="gw-time-copy"><small id="gd-clock-label">مدت پیشنهادی</small><strong id="gd-clock" role="timer" aria-live="off">۰۰:۰۰</strong></div>
+            <small class="gw-time-hint" id="gd-clock-hint">برای شروع آماده شو</small>
+          </div>
+          <div class="gw-timer-progress" aria-hidden="true"><span></span></div>
+        </div>
+        <div id="gd-rate-panel" class="gw-rating" hidden>
+          <div class="gw-rating-label"><label for="gd-rpe">این ست چقدر سخت بود؟</label><output id="gd-rpe-value" for="gd-rpe">۵</output></div>
+          <input type="range" id="gd-rpe" min="1" max="10" value="5" step="1">
+          <small>۱ آسان · ۱۰ نهایت سختی؛ سختی هر ست جداگانه ثبت می‌شود.</small>
+        </div>
+        <div class="gw-rest-adjust" id="gd-rest-adjust" hidden>
+          <span>زمان استراحت</span><div><button type="button" id="gd-rest-minus" aria-label="۱۵ ثانیه کاهش استراحت"><i class="fa-solid fa-minus" aria-hidden="true"></i> ۱۵ ث</button><button type="button" id="gd-rest-plus" aria-label="۱۵ ثانیه افزایش استراحت"><i class="fa-solid fa-plus" aria-hidden="true"></i> ۱۵ ث</button></div>
+        </div>
+        <p class="gw-error" id="gd-error" role="alert" hidden></p>
+        <div class="gw-actions" id="gd-controls">
+          <button class="gw-action gw-action-primary" id="gd-start" type="button"><i class="fa-solid fa-play" aria-hidden="true"></i> شروع این ست</button>
+          <button class="gw-action gw-action-primary" id="gd-done-set" type="button" hidden><i class="fa-solid fa-check" aria-hidden="true"></i> پایان ست و ثبت سختی</button>
+          <button class="gw-action gw-action-primary" id="gd-save" type="button" hidden><i class="fa-solid fa-check-double" aria-hidden="true"></i> ذخیرهٔ ست و ادامه</button>
+          <button class="gw-action gw-action-secondary" id="gd-skip-rest" type="button" hidden>رد کردن استراحت <i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+          <form method="post" id="gd-finish-form" action="{% url 'first:finish_workout' workout_log.id %}" hidden>{% csrf_token %}<button class="gw-action gw-action-primary" type="submit"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> ثبت پایان جلسه و بازخورد</button></form>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <form id="gd-csrf" hidden>{% csrf_token %}</form>
+  {{ exercises_payload|json_script:"gd-exercises-data" }}
+  {{ recorded_sets|json_script:"gd-recorded-data" }}
+</div>
+{% endblock %}
+{% block dashboard_extra_js %}<script src="{% static 'js/guided_workout.js' %}?v=11" defer></script>{% endblock %}

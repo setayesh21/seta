@@ -1,220 +1,66 @@
 {% extends "dashboard/dashboard_base.html" %}
 {% load static %}
-
-{% block title %}
-    داشبورد | MyFit
-{% endblock %}
-
-{% block dashboard_extra_css %}<link rel="stylesheet" href="{% static 'css/exercise-library.css' %}?v=20261009-3">
-<link rel="stylesheet" href="{% static 'css/athlete-dashboard.css' %}?v=20261012-1">{% endblock %}
-
+{% block title %}باشگاه من | MyFit{% endblock %}
+{% block dashboard_extra_css %}<link rel="stylesheet" href="{% static 'css/athlete_app.css' %}?v=1">{% endblock %}
 {% block dashboard_content %}
-
-<section class="dashboard-section">
-
-    <div class="container">
-
-        <!-- ================= GREETING ================= -->
-
-        <div class="dashboard-greeting">
-            <h1>سلام {{ user.first_name|default:user.username }} 👋</h1>
-            <p>بیا ببینیم امروز چه کاری در انتظارته.</p>
-        </div>
-
-
-        <!-- ================= STATUS SUMMARY ================= -->
-
-        <div class="dashboard-stats-grid">
-
-            <div class="dashboard-stat-card">
-                <i class="fa-solid fa-dumbbell"></i>
-                <strong>{% if active_program %}{{ active_program.title }}{% else %}—{% endif %}</strong>
-                <span>برنامه فعال</span>
-            </div>
-
-            <div class="dashboard-stat-card">
-                <i class="fa-solid fa-check-circle"></i>
-                <strong>{{ completed_count }}</strong>
-                <span>تمرین انجام‌شده</span>
-            </div>
-
-            <div class="dashboard-stat-card">
-                <i class="fa-solid fa-fire"></i>
-                <strong>{{ streak }}</strong>
-                <span>روز متوالی</span>
-            </div>
-
-            <div class="dashboard-stat-card">
-                <i class="fa-solid fa-weight-scale"></i>
-                <strong>
-                    {% if latest_weight %}{{ latest_weight }} کیلو{% else %}—{% endif %}
-                </strong>
-                <span>آخرین وزن ثبت‌شده</span>
-            </div>
-
-        </div>
-
-
-        <div class="dashboard-grid">
-
-            <!-- ================= TODAY'S WORKOUT ================= -->
-
-            <div class="dashboard-card" id="today-workout">
-
-                <h3 class="dashboard-card-title">امروز چه تمرینی دارم؟</h3>
-
-                {% if today_workout %}
-
-                    <div class="today-workout-meta">
-                        <span><i class="fa-solid fa-bullseye"></i> {{ today_workout.muscle_group }}</span>
-                        <span><i class="fa-solid fa-list"></i> {{ exercises.count }} حرکت</span>
-                    </div>
-
-                    <ul class="exercise-list">
-                        {% for exercise in exercises %}
-                            <li>
-                                <span>{{ exercise.name }}</span>
-                                <span class="exercise-sets">{{ exercise.sets }} ست × {% if exercise.hold_seconds %}{{ exercise.hold_seconds }} ثانیه{% else %}{{ exercise.reps }} تکرار{% endif %}</span>
-                            </li>
-                            {% if exercise.template %}<li class="exercise-tutorial-row">{% include 'dashboard/exercise_media.html' with template=exercise.template %}</li>{% endif %}
-                        {% endfor %}
-                    </ul>
-
-                    
-                {% if active_workout_log %}
-                    <form method="post"
-                        action="{% url 'first:finish_workout' active_workout_log.id %}">
-                        {% csrf_token %}
-                        <button type="submit" class="dashboard-btn">
-                            پایان تمرین و ثبت
-                            <i class="fa-solid fa-check"></i>
-                        </button>
-                    </form>
-                {% else %}
-                    <form method="post" action="{% url 'first:start_workout' %}">
-                        {% csrf_token %}
-                        <button type="submit" class="dashboard-btn">
-                            شروع تمرین
-                            <i class="fa-solid fa-arrow-left"></i>
-                        </button>
-                    </form>
-                {% endif %}
-
-
-                {% else %}
-
-                    <p class="dashboard-empty">امروز برات تمرینی تعریف نشده. یه روز استراحته! 💤</p>
-
-                {% endif %}
-
-            </div>
-
-
-            <!-- ================= MY EXPERT ================= -->
-
-            <div class="dashboard-card" id="expert">
-
-                <h3 class="dashboard-card-title">متخصص من</h3>
-
-                {% if expert %}
-
-                    <div class="expert-mini-card">
-                        <div class="expert-mini-avatar">
-                            <i class="fa-solid fa-user-tie"></i>
-                        </div>
-                        <div>
-                            <strong>{{ expert.first_name|default:expert.username }}</strong>
-                            <span>{{ expert.expert_profile.get_expert_type_display }}</span>
-                        </div>
-                    </div>
-
-                {% else %}
-
-                    <p class="dashboard-empty">هنوز زیر نظر مربی خاصی نیستی.</p>
-                    <a href="{% url 'first:experts_list' %}" class="dashboard-btn">
-                        پیدا کردن متخصص
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-
-                {% endif %}
-
-            </div>
-
-        </div>
-
-
-        <!-- ================= PROGRESS (reusing the ring design) ================= -->
-
-        <div class="progress-card" id="progress" style="margin-top: 24px;">
-
-            <h3 class="progress-title">پیشرفت من</h3>
-
-            <div class="progress-body">
-
-                <div class="progress-ring-wrap">
-                    <div class="progress-ring" style="--percent: {{ weekly_progress_percent }};">
-                        <span>{{ weekly_progress_percent }}٪</span>
-                    </div>
-                    <p class="progress-goal">پیشرفت این هفته</p>
-                </div>
-
-                <div class="progress-stats-row">
-
-                    <div class="progress-stat">
-                        <i class="fa-solid fa-weight-scale"></i>
-                        <strong>{% if latest_weight %}{{ latest_weight }}{% else %}—{% endif %}</strong>
-                        <span>وزن فعلی (کیلو)</span>
-                    </div>
-
-                    <div class="progress-stat">
-                        <i class="fa-solid fa-arrow-trend-{% if weight_change and weight_change < 0 %}down{% else %}up{% endif %}"></i>
-                        <strong>{% if weight_change %}{{ weight_change }}{% else %}—{% endif %}</strong>
-                        <span>تغییر وزن</span>
-                    </div>
-
-                    <div class="progress-stat">
-                        <i class="fa-solid fa-fire"></i>
-                        <strong>{{ streak }}</strong>
-                        <span>روز متوالی</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- ================= QUICK ACCESS ================= -->
-
-        <div class="dashboard-quick-access">
-
-            <a href="{% url 'first:programs' %}">
-                <i class="fa-solid fa-dumbbell"></i>
-                <span>برنامه‌ها</span>
-            </a>
-
-            <a href="{% url 'first:experts_list' %}">
-                <i class="fa-solid fa-user-group"></i>
-                <span>متخصصان</span>
-            </a>
-
-            <a href="{% url 'first:show_all' 'articles' %}">
-                <i class="fa-solid fa-newspaper"></i>
-                <span>مقالات</span>
-            </a>
-
-            <a href="{% url 'first:profile_edit' %}">
-                <i class="fa-solid fa-user"></i>
-                <span>پروفایل</span>
-            </a>
-
-        </div>
-
-    </div>
-
+<div class="ath-app" id="athlete-app" dir="rtl"><div class="ath-container">
+<nav class="ath-tabs" aria-label="بخش‌های داشبورد"><a href="#overview" class="is-active"><i class="fa-solid fa-house" aria-hidden="true"></i> خلاصه وضعیت</a><a href="#saved-programs"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> برنامه تمرینی</a><a href="#progress"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> پیشرفت من</a><a href="#expert"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> متخصص</a></nav>
+<section class="ath-hero ath-reveal" id="overview" aria-labelledby="ath-title">
+ <div class="ath-hero-copy">
+  <div class="ath-eyebrow"><span class="ath-live-dot"></span> باشگاه شخصی من <span class="ath-eyebrow-sep"></span> MYFIT</div>
+  <h1 id="ath-title">سلام {{ user.first_name|default:user.username }} <span aria-hidden="true">👋</span></h1>
+  <p>هر حرکت یک قدم رو به جلوست. برنامه، تمرین امروز و روند پیشرفتت را از همین‌جا دنبال کن.</p>
+  <div class="ath-hero-tags"><span><i class="fa-solid fa-dumbbell"></i> {% if active_program %}{{ active_program.title }}{% else %}برنامه‌ای انتخاب نشده{% endif %}</span><span><i class="fa-solid fa-fire"></i> {{ streak }} روز متوالی</span></div>
+  <div class="ath-actions">
+   {% if active_workout_log %}<a class="ath-btn ath-primary" href="{% url 'first:workout_session' active_workout_log.id %}"><i class="fa-solid fa-play"></i> ادامهٔ تمرین</a>
+   {% elif today_workout %}<form method="post" action="{% url 'first:start_workout' %}">{% csrf_token %}<input type="hidden" name="day_id" value="{{ today_workout.id }}"><button class="ath-btn ath-primary" type="submit"><i class="fa-solid fa-play"></i> شروع تمرین امروز</button></form>
+   {% elif active_program %}<a class="ath-btn ath-primary" href="#saved-programs"><i class="fa-solid fa-calendar-days"></i> انتخاب جلسه</a>
+   {% else %}<a class="ath-btn ath-primary" href="{% url 'first:programs' %}"><i class="fa-solid fa-plus"></i> انتخاب برنامه</a>{% endif %}
+   <a class="ath-btn ath-outline" href="#progress">مشاهدهٔ پیشرفت <i class="fa-solid fa-arrow-down"></i></a>
+  </div>
+ </div>
+ <div class="ath-hero-chart"><div class="ath-ring" style="--percent:{{ weekly_progress_percent }}%;"><div><small>پیشرفت این هفته</small><strong>{{ weekly_progress_percent }}٪</strong><span>از هدف هفتگی</span></div></div></div>
 </section>
-
+<section class="ath-kpis ath-reveal" aria-label="آمار سریع">
+ <article class="ath-kpi"><span><i class="fa-solid fa-check-double"></i> تمرین تکمیل‌شده</span><strong>{{ completed_count }}</strong><small>جلسه</small></article>
+ <article class="ath-kpi"><span><i class="fa-solid fa-fire-flame-curved"></i> تداوم تمرین</span><strong>{{ streak }}</strong><small>روز متوالی</small></article>
+ <article class="ath-kpi"><span><i class="fa-solid fa-weight-scale"></i> آخرین وزن</span><strong>{% if latest_weight != None %}{{ latest_weight }}{% else %}—{% endif %}</strong><small>کیلوگرم</small></article>
+ <article class="ath-kpi"><span><i class="fa-solid fa-calendar-week"></i> جلسات هفتگی</span><strong>{% if active_program %}{{ active_program.sessions_per_week }}{% else %}—{% endif %}</strong><small>طبق برنامه فعال</small></article>
+</section>
+{% if active_workout_log %}<aside class="ath-resume ath-reveal"><i class="fa-solid fa-stopwatch"></i><div><strong>یک جلسهٔ ناتمام داری</strong><p>از همان جایی که ماندی ادامه بده.</p></div><a href="{% url 'first:workout_session' active_workout_log.id %}">ادامهٔ تمرین <i class="fa-solid fa-arrow-left"></i></a></aside>{% endif %}
+<div class="ath-feature-grid">
+ <section class="ath-panel ath-reveal" id="today-workout" aria-labelledby="ath-today-title">
+  <header class="ath-section-head"><div><small>TODAY'S WORKOUT</small><h2 id="ath-today-title">تمرین امروز</h2><p>حرکت‌ها و ست‌های امروز، آمادهٔ اجرا</p></div><i class="fa-solid fa-bolt"></i></header>
+  {% if today_workout %}
+  <div class="ath-today-highlight"><div><small>جلسهٔ امروز</small><strong>{{ today_workout.title|default:"تمرین امروز" }}</strong><span>{{ today_workout.muscle_group|default:"تمرین ترکیبی" }}</span></div><span>{{ exercises.count }} حرکت</span></div>
+  <div class="ath-exercise-list">{% for exercise in exercises|slice:":4" %}<div><b>{{ forloop.counter|stringformat:"02d" }}</b><span>{{ exercise.name }}</span><small>{{ exercise.sets }} ست × {% if exercise.hold_seconds %}{{ exercise.hold_seconds }} ثانیه{% else %}{{ exercise.reps }} تکرار{% endif %}</small></div>{% empty %}<p class="ath-muted">هنوز حرکتی ثبت نشده است.</p>{% endfor %}{% if exercises.count > 4 %}<small class="ath-muted">و {{ exercises.count|add:"-4" }} حرکت دیگر</small>{% endif %}</div>
+  {% if active_workout_log %}<a class="ath-btn ath-primary ath-wide" href="{% url 'first:workout_session' active_workout_log.id %}">ادامهٔ تمرین <i class="fa-solid fa-arrow-left"></i></a>{% else %}<form method="post" action="{% url 'first:start_workout' %}">{% csrf_token %}<input type="hidden" name="day_id" value="{{ today_workout.id }}"><button class="ath-btn ath-primary ath-wide" type="submit">شروع تمرین <i class="fa-solid fa-play"></i></button></form>{% endif %}
+  {% else %}
+  <div class="ath-empty"><i class="fa-solid fa-mug-hot"></i><strong>امروز جلسه‌ای نداری</strong><p>استراحت کن یا یکی از جلسه‌های برنامه‌ات را انتخاب کن.</p><a href="#saved-programs">مشاهدهٔ جلسات <i class="fa-solid fa-arrow-left"></i></a></div>
+  {% endif %}
+ </section>
+ <section class="ath-panel ath-reveal" aria-labelledby="ath-plan-title">
+  <header class="ath-section-head"><div><small>YOUR TRAINING PATH</small><h2 id="ath-plan-title">مسیر تمرینی</h2><p>برنامه‌ای که الان دنبال می‌کنی</p></div><i class="fa-solid fa-route"></i></header>
+  {% if active_program %}<div class="ath-current-plan"><span><i class="fa-solid fa-circle-check"></i> برنامه فعال</span><h3>{{ active_program.title }}</h3><p>{{ active_program.description|default:"برنامهٔ تمرینی انتخاب‌شدهٔ شما"|truncatechars:135 }}</p><div><small><i class="fa-regular fa-calendar"></i> {{ active_program.duration_weeks }} هفته</small><small><i class="fa-solid fa-dumbbell"></i> {{ active_program.sessions_per_week }} جلسه / هفته</small></div></div><a class="ath-text-link" href="#saved-programs">برنامه و جلسه‌ها <i class="fa-solid fa-arrow-left"></i></a>
+  {% else %}<div class="ath-empty"><i class="fa-solid fa-compass"></i><strong>برنامه‌ات را انتخاب کن</strong><p>از بین برنامه‌های آماده، مسیر مناسب هدفت را پیدا کن.</p><a href="{% url 'first:programs' %}">کشف برنامه‌ها <i class="fa-solid fa-arrow-left"></i></a></div>{% endif %}
+ </section>
+</div>
+<section class="ath-programs ath-reveal" id="saved-programs" aria-labelledby="ath-program-heading">
+ <header class="ath-section-head ath-outside"><div><small>MY TRAINING PLANS</small><h2 id="ath-program-heading">برنامه‌های تمرینی من</h2><p>جلسه را انتخاب کن، تمرین را شروع کن.</p></div><a class="ath-text-link" href="{% url 'first:programs' %}">کشف برنامه‌ها <i class="fa-solid fa-arrow-left"></i></a></header>
+ <div class="ath-program-grid">{% for saved in saved_programs %}
+  <article class="ath-program-card"><div class="ath-program-top"><span class="{% if saved.is_active %}ath-active-tag{% else %}ath-saved-tag{% endif %}">{% if saved.is_active %}<i class="fa-solid fa-circle-check"></i> برنامه فعال{% else %}ذخیره‌شده{% endif %}</span><small>{{ saved.duration_weeks }} هفته</small></div><h3>{{ saved.title }}</h3><p>{{ saved.description|truncatechars:110 }}</p><div class="ath-program-facts"><span><i class="fa-solid fa-calendar-days"></i> {{ saved.sessions_per_week }} جلسه در هفته</span><span><i class="fa-solid fa-layer-group"></i> {{ saved.workout_days.count }} جلسه</span></div>
+  {% if saved.is_active %}<div class="ath-session-picker">{% for day in saved.workout_days.all %}<form method="post" action="{% url 'first:start_workout' %}">{% csrf_token %}<input type="hidden" name="day_id" value="{{ day.id }}"><button type="submit" {% if active_workout_log %}disabled title="ابتدا تمرین ناتمام را ادامه بده"{% endif %}><span><i class="fa-solid fa-play"></i> {{ day.title|default:"جلسه تمرینی" }}</span><i class="fa-solid fa-arrow-left"></i></button></form>{% empty %}<p class="ath-muted">هنوز جلسه‌ای برای این برنامه ثبت نشده است.</p>{% endfor %}</div>
+  {% elif not active_workout_log %}<form method="post" action="{% url 'first:activate_saved_program' saved.id %}">{% csrf_token %}<button class="ath-btn ath-outline ath-wide" type="submit">فعال‌سازی این برنامه <i class="fa-solid fa-check"></i></button></form>{% endif %}
+  </article>
+ {% empty %}<div class="ath-empty ath-program-empty"><i class="fa-solid fa-dumbbell"></i><strong>هنوز برنامه‌ای ذخیره نکردی</strong><p>برنامه‌ای را به پروفایل اضافه کن تا جلسه‌هایش اینجا دیده شوند.</p><a href="{% url 'first:programs' %}">مشاهدهٔ برنامه‌ها <i class="fa-solid fa-arrow-left"></i></a></div>{% endfor %}</div>
+ {% if training_advice %}<aside class="ath-advice"><i class="fa-solid fa-lightbulb"></i><div><small>{{ training_advice.source }}</small><h3>پیشنهاد هوشمند جلسهٔ بعد</h3><p>{{ training_advice.message }}</p>{% if training_advice.average != None %}<small>میانگین سختی ثبت‌شده: {{ training_advice.average }} از ۱۰</small>{% endif %}</div></aside>{% endif %}
+</section>
+<section class="ath-progress-section ath-reveal" id="progress" aria-labelledby="ath-progress-heading">
+ <header class="ath-section-head ath-outside"><div><small>YOUR PROGRESS</small><h2 id="ath-progress-heading">پیشرفت من</h2><p>عملکردت را بر اساس تمرین‌های ثبت‌شده دنبال کن.</p></div><a class="ath-text-link" href="{% url 'first:profile_edit' %}">ویرایش پروفایل <i class="fa-solid fa-arrow-left"></i></a></header>
+ <div class="ath-progress-grid"><article class="ath-panel ath-progress-highlight"><div class="ath-ring" style="--percent:{{ weekly_progress_percent }}%;"><div><small>عملکرد هفته</small><strong>{{ weekly_progress_percent }}٪</strong><span>از هدف</span></div></div><div><h3>مسیر پیشرفتت ادامه دارد</h3><p>کیفیت اجرا، ثبات و استراحت کافی به اندازهٔ تعداد تمرین مهم‌اند.</p></div></article>
+ <div class="ath-progress-minis"><article class="ath-panel"><i class="fa-solid fa-weight-scale"></i><span>آخرین وزن</span><strong>{% if latest_weight != None %}{{ latest_weight }} <small>کیلو</small>{% else %}—{% endif %}</strong></article><article class="ath-panel"><i class="fa-solid fa-arrow-trend-up"></i><span>تغییر وزن</span><strong>{% if weight_change != None %}{{ weight_change }} <small>کیلو</small>{% else %}—{% endif %}</strong></article><article class="ath-panel"><i class="fa-solid fa-fire"></i><span>تداوم</span><strong>{{ streak }} <small>روز</small></strong></article><article class="ath-panel"><i class="fa-solid fa-circle-check"></i><span>تمرین تکمیل‌شده</span><strong>{{ completed_count }}</strong></article></div></div>
+</section>
+<section class="ath-panel ath-expert ath-reveal" id="expert" aria-labelledby="ath-expert-title"><header class="ath-section-head"><div><small>YOUR COACH</small><h2 id="ath-expert-title">متخصص من</h2><p>با راهنمایی درست، مطمئن‌تر پیش برو.</p></div><i class="fa-solid fa-user-doctor"></i></header><div class="ath-expert-body"><i class="fa-solid fa-user-tie"></i><div>{% if expert %}<strong>{{ expert.first_name|default:expert.username }}</strong><small>{{ expert.expert_profile.get_expert_type_display }}</small>{% else %}<strong>هنوز متخصصی انتخاب نکردی</strong><small>مربی مناسب خودت را پیدا کن.</small>{% endif %}</div>{% if not expert %}<a class="ath-btn ath-outline" href="{% url 'first:experts_list' %}">پیدا کردن متخصص <i class="fa-solid fa-arrow-left"></i></a>{% endif %}</div></section>
+</div></div>
 {% endblock %}
-{% block footer %}
-{% endblock %}
+{% block dashboard_extra_js %}<script src="{% static 'js/athlete_app.js' %}?v=1" defer></script>{% endblock %}

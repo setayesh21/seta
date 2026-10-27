@@ -473,7 +473,7 @@ def athlete_dashboard_view(request):
         if today_workout:
             exercises = today_workout.exercises.all()
 
-    completed_count = WorkoutLog.objects.filter(athlete=user).count()
+    completed_count = WorkoutLog.objects.filter(athlete=user, completed=True).count()
     progress_entries = ProgressEntry.objects.filter(athlete=user).order_by('date')
 
     latest_weight = progress_entries.last().weight if progress_entries else None
@@ -485,7 +485,7 @@ def athlete_dashboard_view(request):
 
     streak = 0
     check_date = timezone.now().date()
-    while WorkoutLog.objects.filter(athlete=user, date=check_date).exists():
+    while WorkoutLog.objects.filter(athlete=user, date=check_date, completed=True).exists():
         streak += 1
         check_date -= timezone.timedelta(days=1)
 
@@ -495,7 +495,7 @@ def athlete_dashboard_view(request):
     if active_program:
         total_planned = active_program.workout_days.count()
         week_start = timezone.now().date() - timezone.timedelta(days=timezone.now().weekday())
-        done_this_week = WorkoutLog.objects.filter(athlete=user, date__gte=week_start).count()
+        done_this_week = WorkoutLog.objects.filter(athlete=user, date__gte=week_start, completed=True).count()
 
         if total_planned > 0:
             weekly_progress_percent = min(round((done_this_week / total_planned) * 100), 100)
@@ -504,10 +504,16 @@ def athlete_dashboard_view(request):
     active_workout_log = WorkoutLog.objects.filter(
         athlete=user,
         completed=False,
-    ).first()
+    ).order_by('-started_at').first()
             
 
+    from .program_flow import training_advice
+    saved_programs = Program.objects.filter(athlete=user).order_by('-is_active', '-created_at')
+    recommendation = training_advice(user, active_program) if active_program else None
+
     context = {
+        'saved_programs': saved_programs,
+        'training_advice': recommendation,
         'weekly_progress_percent': weekly_progress_percent,
         'active_program': active_program,
         'today_workout': today_workout,

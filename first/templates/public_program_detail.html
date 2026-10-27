@@ -1,169 +1,160 @@
 {% extends "base.html" %}
 {% load static %}
-
 {% block title %}{{ program.title }} | MyFit{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/public_program_detail.css' %}">
-{% endblock %}
-
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=8">{% endblock %}
 {% block content %}
-<main class="program-detail" dir="rtl">
-    <div class="pd-topbar">
-        <a class="pd-back" href="{% url 'first:programs' %}">
-            <i class="fa-solid fa-arrow-right"></i><span>همه برنامه‌ها</span>
-        </a>
-        <span class="pd-brand"><span class="pd-brand-mark"><i class="fa-solid fa-bolt"></i></span> MYFIT <small></small></span>
+<main class="pf-page" dir="rtl">
+  <nav class="pf-breadcrumb pf-reveal"><a href="{% url 'first:programs' %}"><i class="fa-solid fa-arrow-right"></i> همه برنامه‌ها</a><span>/</span><span>{{ program.title }}</span></nav>
+  {% if messages %}
+  {% for message in messages %}
+    <div class="pf-notice" role="status"><i class="fa-solid fa-circle-check"></i><span>{{ message }}</span><a href="{% url 'first:athlete_dashboard' %}#saved-programs">رفتن به پروفایل <i class="fa-solid fa-arrow-left"></i></a></div>
+  {% endfor %}
+  {% endif %}
+  <section class="pf-hero pf-hero-compact pf-hero-v4" aria-labelledby="pf-title">
+    <div class="pf-overview pf-entrance">
+      <div class="pf-intro-top pf-intro-step" style="--intro-order:1">
+        <span class="pf-intro-emblem"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span>
+        <span class="pf-intro-kicker"><strong>مسیر تمرینی تو</strong><small>یک انتخاب، یک مسیر تازه</small></span>
+        <span class="pf-intro-topline" aria-hidden="true"></span>
+        <span class="pf-intro-tag"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> {{ program.get_goal_display }}</span>
+      </div>
+      <div class="pf-intro-content">
+        <p class="pf-intro-eyebrow pf-intro-step" style="--intro-order:2"><span class="pf-intro-eyebrow-rule" aria-hidden="true"></span> قدم اول، شناخت برنامه</p>
+        <h1 id="pf-title" class="pf-intro-step" style="--intro-order:3">{{ program.title }}</h1>
+        <p class="pf-description pf-intro-step" style="--intro-order:4">{{ program.description|default:"یک برنامهٔ تمرینی ساختارمند برای حرکت به سوی هدف ورزشی."|truncatechars:175 }}</p>
+        {% if program.description|length > 175 %}
+        <details class="pf-description-more pf-intro-step" style="--intro-order:5">
+          <summary>توضیحات کامل <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p>{{ program.description }}</p>
+        </details>
+        {% endif %}
+        <div class="pf-intro-suitability pf-intro-step" style="--intro-order:5">
+          <span class="pf-suitability-icon" aria-hidden="true"><i class="fa-solid fa-user-check"></i></span>
+          <span class="pf-suitability-copy"><small>این برنامه برای چه کسانی است؟</small><strong>ورزشکاران سطح {{ program.get_level_display }} با هدف {{ program.get_goal_display }}</strong></span>
+        </div>
+      </div>
+      <div class="pf-intro-bottom pf-intro-step" style="--intro-order:6">
+        <div class="pf-action-row">
+          {% if saved_program %}
+          <a class="pf-button pf-button-primary" href="{% url 'first:athlete_dashboard' %}#saved-programs"><span>شروع از پروفایل</span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+          {% elif user.is_authenticated %}
+          <form method="post" action="{% url 'first:add_public_program' program.id %}">{% csrf_token %}
+            <button class="pf-button pf-button-primary" type="submit"><span>افزودن به پروفایل</span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+          </form>
+          {% else %}
+          <a class="pf-button pf-button-primary" href="{% url 'first:login' %}?next={{ request.path|urlencode }}"><span>ورود و افزودن به پروفایل</span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+          {% endif %}
+          <a class="pf-button pf-button-soft" href="#pf-sessions">مشاهده جلسات <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+        </div>
+        {% if saved_program %}
+        <div class="pf-saved-status" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>این برنامه در پروفایل شما ذخیره شده است.</span></div>
+        {% endif %}
+        <p class="pf-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> اجرای تمرین، تایمر و ثبت ست‌ها در پروفایل انجام می‌شود.</p>
+      </div>
     </div>
-
-    <section class="pdx-hero" aria-labelledby="program-title">
-        <div class="pdx-copy">
-            <div class="pdx-chips">
-                <span><i class="fa-solid fa-bullseye" aria-hidden="true"></i>{{ program.get_goal_display }}</span>
-                <span><i class="fa-solid fa-signal" aria-hidden="true"></i>{{ program.get_level_display }}</span>
-            </div>
-
-            <h1 id="program-title">{{ program.title }}</h1>
-            <p class="pdx-desc">{% if program.description %}{{ program.description }}{% else %}با یک مسیر مشخص تمرین کن، پیشرفتت رو دنبال کن و قدم‌به‌قدم به هدفت نزدیک شو.{% endif %}</p>
-
-            <div class="pdx-cta">
-                <a class="pdx-btn pdx-btn-primary" href="#pd-workouts">
-                    <i class="fa-solid fa-play" aria-hidden="true"></i>شروع برنامه
-                </a>
-                <a class="pdx-btn pdx-btn-ghost" href="{% url 'first:programs' %}">برنامه‌های دیگر</a>
-            </div>
-
-            <div class="pdx-facts" aria-label="خلاصه برنامه">
-                <div><strong>{{ program.duration_weeks }}</strong><span>هفته</span></div>
-                <div><strong>{{ program.sessions_per_week }}</strong><span>جلسه در هفته</span></div>
-                <div><strong>{{ program.workout_days.count }}</strong><span>جلسه ثبت‌شده</span></div>
-            </div>
+    <aside class="pf-hero-anatomy pf-entrance" aria-labelledby="pf-anatomy-heading">
+      <div class="pf-compact-heading">
+        <div class="pf-section-label"><span class="pf-section-accent" aria-hidden="true"></span><h2 id="pf-anatomy-heading">نقشهٔ درگیری عضلات</h2></div>
+        <span class="pf-hint-badge">تخمینی</span>
+      </div>
+      <div class="pf-figures">
+        <figure class="pf-body-figure">
+          <div class="pf-body-figure-art">{% include "partials/anatomy_front.html" %}</div>
+          <figcaption>نمای جلو</figcaption>
+        </figure>
+        <figure class="pf-body-figure">
+          <div class="pf-body-figure-art">{% include "partials/anatomy_back.html" %}</div>
+          <figcaption>نمای پشت</figcaption>
+        </figure>
+      </div>
+      <p class="pf-compact-note"><span class="pf-note-indicator" aria-hidden="true"></span> رنگ بیشتر = سهم تخمینی بیشتر از حرکات برنامه</p>
+    </aside>
+    <aside class="pf-hero-goals pf-entrance" aria-labelledby="pf-goals-heading">
+      <div class="pf-compact-heading">
+        <div class="pf-section-label"><span class="pf-section-accent" aria-hidden="true"></span><h2 id="pf-goals-heading">ترکیب اهداف</h2></div>
+        <span class="pf-hint-badge">راهنمایی</span>
+      </div>
+      <div class="pf-donut-area">
+        <div class="pf-donut" style="--first:{{ goal_mix.0.1 }}%;--second-end:{{ goal_mix.0.1|add:goal_mix.1.1 }}%;" role="img" aria-label="ترکیب نسبی اهداف تمرینی">
+          <div>
+            <span class="pf-donut-caption">هدف اصلی</span>
+            <strong>{{ program.get_goal_display }}</strong>
+            <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+          </div>
         </div>
-
-        <div class="pdx-visual">
-            {% with first_day=program.workout_days.all|first %}
-                <div class="pdx-card">
-                    <div class="pdx-card-head">
-                        <span class="pdx-card-icon"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span>
-                        <div class="pdx-card-title">
-                            <small>اولین جلسه</small>
-                            <strong>{% if first_day %}{{ first_day.title }}{% else %}{{ program.title }}{% endif %}</strong>
-                        </div>
-                        {% if first_day %}
-                            <span class="pdx-card-time"><i class="fa-regular fa-clock" aria-hidden="true"></i>{{ first_day.estimated_minutes }} دقیقه</span>
-                        {% endif %}
-                    </div>
-
-                    <div class="pdx-week">
-                        <div class="pdx-week-label">
-                            <span>تمرین در هفته</span>
-                            <strong>{{ program.sessions_per_week }} جلسه</strong>
-                        </div>
-                        <div class="pdx-week-bars" aria-hidden="true">
-                            {% for i in "1234567" %}<span{% if forloop.counter <= program.sessions_per_week %} class="is-on"{% endif %}></span>{% endfor %}
-                        </div>
-                    </div>
-
-                    {% if first_day %}
-                        {% with exercises=first_day.exercises.all %}
-                            <ul class="pdx-list">
-                                {% for exercise in exercises|slice:":3" %}
-                                    <li>
-                                        <span class="pdx-ring" aria-hidden="true"></span>
-                                        <span class="pdx-ex-name">{{ exercise.name }}</span>
-                                        <span class="pdx-ex-meta">{{ exercise.sets }} × {{ exercise.reps }}</span>
-                                    </li>
-                                {% empty %}
-                                    <li class="pdx-empty">هنوز حرکتی برای این جلسه ثبت نشده است.</li>
-                                {% endfor %}
-                            </ul>
-                            <p class="pdx-card-foot">{{ exercises|length }} حرکت در این جلسه</p>
-                        {% endwith %}
-                    {% else %}
-                        <p class="pdx-card-foot">هنوز جلسه‌ای برای این برنامه ثبت نشده است.</p>
-                    {% endif %}
-                </div>
-            {% endwith %}
+        <div class="pf-legend" aria-label="درصد ترکیب اهداف">
+          {% for label, value in goal_mix %}
+          <div class="pf-legend-row"><span class="pf-legend-dot pf-color-{{ forloop.counter }}" aria-hidden="true"></span><span>{{ label }}</span><strong>{{ value }}٪</strong></div>
+          {% endfor %}
         </div>
-    </section>
-
-    <section class="pd-workout-layout" id="pd-workouts">
-        <aside class="pd-side">
-            <div class="pd-side-card">
-                <span class="pd-side-label">YOUR PLAN</span>
-                <h2>مسیر تمرین</h2>
-                <p>جلسه‌ها رو به‌ترتیب انجام بده و پیشرفتت رو علامت بزن.</p>
-                <div class="pd-progress-head"><span>پیشرفت برنامه</span><strong id="pd-progress-text">۰٪</strong></div>
-                <div class="pd-progress-track"><span id="pd-progress-bar"></span></div>
-                <div class="pd-progress-foot"><span id="pd-completed-count">۰ حرکت کامل‌شده</span><span id="pd-total-count">۰ حرکت</span></div>
-                <button type="button" class="pd-reset" id="pd-reset-progress"><i class="fa-solid fa-rotate-left"></i> شروع دوباره</button>
-            </div>
-            <div class="pd-tip">
-                <span class="pd-tip-icon"><i class="fa-regular fa-lightbulb"></i></span>
-                <div><strong>یادت باشه</strong><p>کیفیت اجرای حرکت از سنگین‌کردن وزنه مهم‌تره. با کنترل و فرم صحیح تمرین کن.</p></div>
-            </div>
-        </aside>
-
-        <div class="pd-main">
-            <div class="pd-section-head">
-                <div><span class="pd-kicker">WORKOUT SCHEDULE</span><h2>جلسات تمرینی</h2><p>جزئیات هر روز رو باز کن و حرکت‌ها رو دنبال کن.</p></div>
-                <label class="pd-search"><i class="fa-solid fa-magnifying-glass"></i><input id="pd-exercise-search" type="search" placeholder="جست‌وجوی حرکت..." aria-label="جست‌وجوی حرکت"></label>
-            </div>
-
-            {% with days=program.workout_days.all %}
-                {% if days %}
-                    <div class="pd-day-list">
-                    {% for day in days %}
-                        <section class="pd-day {% if forloop.first %}is-open{% endif %}" id="workout-day-{{ day.id }}">
-                            <button class="pd-day-toggle" type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
-                                <span class="pd-day-index">{{ forloop.counter|stringformat:"02d" }}</span>
-                                <span class="pd-day-title"><strong>{{ day.title }}</strong><small>{% if day.focus %}{{ day.focus }}{% else %}جلسه تمرینی {{ forloop.counter }}{% endif %}</small></span>
-                                <span class="pd-day-time"><i class="fa-regular fa-clock"></i>{{ day.estimated_minutes }} دقیقه</span>
-                                <span class="pd-day-chevron"><i class="fa-solid fa-chevron-down"></i></span>
-                            </button>
-                            <div class="pd-day-content">
-                                {% with exercises=day.exercises.all %}
-                                    {% if exercises %}
-                                        <div class="pd-exercise-list">
-                                        {% for exercise in exercises %}
-                                            <article class="pd-exercise" data-exercise-name="{{ exercise.name|lower }}">
-                                                <label class="pd-check-wrap" title="علامت‌زدن حرکت به‌عنوان انجام‌شده">
-                                                    <input type="checkbox" class="pd-exercise-check">
-                                                    <span class="pd-custom-check"><i class="fa-solid fa-check"></i></span>
-                                                </label>
-                                                <div class="pd-exercise-info">
-                                                    <div class="pd-exercise-name-row"><span class="pd-exercise-num">{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ exercise.name }}</h3></div>
-                                                    {% if exercise.notes %}<p>{{ exercise.notes }}</p>{% endif %}
-                                                </div>
-                                                <div class="pd-exercise-metrics">
-                                                    <div><strong>{{ exercise.sets }}</strong><span>ست</span></div>
-                                                    <div><strong>{{ exercise.reps }}</strong><span>تکرار</span></div>
-                                                    <div><strong>{{ exercise.rest_seconds }}<small>ث</small></strong><span>استراحت</span></div>
-                                                </div>
-                                            </article>
-                                        {% endfor %}
-                                        </div>
-                                    {% else %}
-                                        <div class="pd-empty"><i class="fa-regular fa-calendar-xmark"></i><span>هنوز حرکتی برای این جلسه ثبت نشده.</span></div>
-                                    {% endif %}
-                                {% endwith %}
-                            </div>
-                        </section>
-                    {% endfor %}
-                    </div>
-                {% else %}
-                    <div class="pd-empty pd-empty-large"><i class="fa-solid fa-dumbbell"></i><strong>جلسه‌ای برای این برنامه ثبت نشده</strong><span>به‌زودی جزئیات تمرین‌ها اضافه می‌شه.</span></div>
-                {% endif %}
-            {% endwith %}
-            <div class="pd-end-banner"><div class="pd-end-icon"><i class="fa-solid fa-fire-flame-curved"></i></div><div><strong>هر جلسه، یک قدم جلوتر</strong><p>پیوستگی بساز؛ نتیجه از دل تکرارهای درست میاد.</p></div><a href="{% url 'first:programs' %}">برنامه‌های دیگر <i class="fa-solid fa-arrow-left"></i></a></div>
+      </div>
+      <p class="pf-goals-note">نسبت‌های راهنما بر اساس هدف برنامه‌اند، نه پیش‌بینی نتیجهٔ فردی.</p>
+    </aside>
+    <div class="pf-metrics pf-visual-metrics pf-entrance" role="group" aria-label="مشخصات تصویری همین برنامه">
+      <div class="pf-metric pf-visual-metric">
+        <div class="pf-metric-top"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span>جلسه در هفته</span></div>
+        <strong>{{ program.sessions_per_week|stringformat:"02d" }}</strong>
+        <div class="pf-session-chart" data-session-count="{{ program.sessions_per_week }}" role="img" aria-label="{{ program.sessions_per_week }} جلسه در هفته؛ جایگاه‌های روشن نمونه‌های متغیر چیدمان هستند و روزهای قطعی تمرین نیستند">
+          {% for cell in metric_charts.sessions %}
+          <span class="pf-session-slot" title="{{ cell.day_name }} — نمایش نمونه">
+            <span class="pf-session-cell{% if cell.filled %} is-filled{% endif %}" aria-hidden="true"></span>
+            <span class="pf-session-day" aria-hidden="true">{{ cell.day_initial }}</span>
+          </span>
+          {% endfor %}
         </div>
-    </section>
+        <small class="pf-chart-caption">نمونهٔ چیدمان روزها، نه زمان‌بندی قطعی{% if metric_charts.sessions_extra %} · {{ metric_charts.sessions_extra }} جلسهٔ بیشتر{% endif %}</small>
+      </div>
+      <div class="pf-metric pf-visual-metric">
+        <div class="pf-metric-top"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>حرکت تمرینی</span></div>
+        <strong>{{ total_exercises|stringformat:"02d" }}</strong>
+        <div class="pf-exercise-chart" role="img" aria-label="{{ total_exercises }} حرکت در برنامه؛ هر نقطه یک حرکت است و حداکثر دوازده حرکت اول نمایش داده می‌شود">
+          {% for cell in metric_charts.exercises %}
+          <span class="pf-exercise-cell{% if cell.filled %} is-filled{% endif %}"></span>
+          {% endfor %}
+        </div>
+        <small class="pf-chart-caption">هر نقطه یک حرکت{% if metric_charts.exercises_extra %} · {{ metric_charts.exercises_extra }} حرکت بیشتر{% endif %}</small>
+      </div>
+      <div class="pf-metric pf-visual-metric">
+        <div class="pf-metric-top"><i class="fa-regular fa-clock" aria-hidden="true"></i><span>مدت برنامه</span></div>
+        <strong>{{ program.duration_weeks|stringformat:"02d" }} <span class="pf-value-unit">هفته</span></strong>
+        <div class="pf-week-chart" role="img" aria-label="{{ program.duration_weeks }} هفته طول دوره؛ هر قطعه یک هفته از دوازده هفتهٔ اول است">
+          {% for cell in metric_charts.weeks %}
+          <span class="pf-week-cell{% if cell.filled %} is-filled{% endif %}"></span>
+          {% endfor %}
+        </div>
+        <small class="pf-chart-caption">هر قطعه یک هفته{% if metric_charts.weeks_extra %} · {{ metric_charts.weeks_extra }} هفتهٔ بیشتر{% endif %}</small>
+      </div>
+      <div class="pf-metric pf-visual-metric pf-level-visual">
+        <div class="pf-metric-top"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>سطح تمرین</span></div>
+        <strong class="pf-metric-level-value">{{ program.get_level_display }}</strong>
+        <div class="pf-level-chart" role="img" aria-label="سطح انتخاب‌شده: {{ program.get_level_display }}">
+          {% for level in metric_charts.levels %}
+          <span class="pf-level-step{% if level.selected %} is-filled{% endif %}"></span>
+          {% endfor %}
+        </div>
+        <div class="pf-level-labels" aria-hidden="true">
+          {% for level in metric_charts.levels %}
+          <span{% if level.selected %} class="is-current"{% endif %}>{{ level.label }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pf-session-index" id="pf-sessions">
+    <header class="pf-section-intro pf-reveal"><div><span>WORKOUT BLUEPRINT</span><h2>نقشهٔ جلسات و آموزش حرکات</h2><p>برای مشاهدهٔ حرکت‌ها، هر جلسه را باز کن. اجرای تمرین و ثبت ست‌ها از پروفایل انجام می‌شود.</p></div><span class="pf-outline-pill">{{ program.workout_days.count }} جلسه</span></header>
+    <div class="pf-session-list">
+      {% for day in program.workout_days.all %}
+      <details class="pf-day pf-reveal">
+        <summary><span class="pf-day-index">{{ forloop.counter|stringformat:"02d" }}</span><span class="pf-day-name"><strong>{{ day.title }}</strong><small>{{ day.focus|default:"تمرین ترکیبی" }}</small></span><span class="pf-day-duration"><i class="fa-regular fa-clock"></i> {{ day.estimated_minutes }} دقیقه</span><i class="fa-solid fa-chevron-down"></i></summary>
+        <div class="pf-movements">
+          {% for exercise in day.exercises.all %}
+          <article class="pf-movement pf-movement-entrance"><div class="pf-movement-number">{{ forloop.counter|stringformat:"02d" }}</div><div class="pf-movement-info"><h3>{{ exercise.name }}</h3><p>{{ exercise.notes|default:"پیش از شروع، دامنهٔ حرکت را کنترل و فرم صحیح را حفظ کن. در صورت درد غیرمعمول حرکت را متوقف کن." }}</p></div><div class="pf-movement-dose"><span><strong>{{ exercise.sets }}</strong> ست</span><span><strong>{{ exercise.reps }}</strong> تکرار</span><span><strong>{{ exercise.rest_seconds }}</strong> ثانیه استراحت</span></div></article>
+          {% empty %}<p class="pf-empty">این جلسه هنوز حرکت ثبت‌شده‌ای ندارد.</p>{% endfor %}
+        </div>
+      </details>
+      {% empty %}<div class="pf-empty pf-reveal">فعلاً جلسه‌ای در این برنامه تعریف نشده است.</div>{% endfor %}
+    </div>
+  </section>
 </main>
 {% endblock %}
-
-{% block extra_js %}
-<script src="{% static 'js/public_program_detail.js' %}" defer></script>
-{% endblock %}
-
-{% block footer %}
-{% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/program_detail.js' %}?v=8"></script>{% endblock %}
