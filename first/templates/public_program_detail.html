@@ -1,86 +1,117 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ program.title }} | MyFit{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=3">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=4">{% endblock %}
 {% block content %}
 <main class="pf-page" dir="rtl">
-  <nav class="pf-breadcrumb"><a href="{% url 'first:programs' %}"><i class="fa-solid fa-arrow-right"></i> همه برنامه‌ها</a><span>/</span><span>{{ program.title }}</span></nav>
+  <nav class="pf-breadcrumb pf-reveal"><a href="{% url 'first:programs' %}"><i class="fa-solid fa-arrow-right"></i> همه برنامه‌ها</a><span>/</span><span>{{ program.title }}</span></nav>
   {% if messages %}
   {% for message in messages %}
     <div class="pf-notice" role="status"><i class="fa-solid fa-circle-check"></i><span>{{ message }}</span><a href="{% url 'first:athlete_dashboard' %}#saved-programs">رفتن به پروفایل <i class="fa-solid fa-arrow-left"></i></a></div>
   {% endfor %}
   {% endif %}
-  <section class="pf-hero pf-hero-compact" aria-labelledby="pf-title">
-    <div class="pf-overview">
-      <div class="pf-overline"><span class="pf-pulse" aria-hidden="true"></span> معرفی برنامه <span class="pf-overview-slash">/</span> {{ program.get_goal_display }}</div>
-      <h1 id="pf-title">{{ program.title }}</h1>
-      <p class="pf-description">{{ program.description|default:"یک برنامهٔ تمرینی ساختارمند برای حرکت به سوی هدف ورزشی."|truncatechars:190 }}</p>
-      {% if program.description|length > 190 %}
-      <details class="pf-description-more">
-        <summary>مشاهدهٔ توضیحات کامل <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <p>{{ program.description }}</p>
-      </details>
-      {% endif %}
-      <div class="pf-action-row">
-        {% if saved_program %}
-          <a class="pf-button pf-button-primary" href="{% url 'first:athlete_dashboard' %}#saved-programs"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> شروع از پروفایل</a>
-          <span class="pf-added"><i class="fa-solid fa-check" aria-hidden="true"></i> ذخیره شده</span>
-        {% elif user.is_authenticated %}
-          <form method="post" action="{% url 'first:add_public_program' program.id %}">{% csrf_token %}
-            <button class="pf-button pf-button-primary" type="submit"><i class="fa-solid fa-plus" aria-hidden="true"></i> افزودن به پروفایل</button>
-          </form>
-        {% else %}
-          <a class="pf-button pf-button-primary" href="{% url 'first:login' %}?next={{ request.path|urlencode }}"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> ورود و افزودن به پروفایل</a>
-        {% endif %}
-        <a class="pf-button pf-button-soft" href="#pf-sessions">مشاهده جلسات <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+  <section class="pf-hero pf-hero-compact pf-hero-v4" aria-labelledby="pf-title">
+    <div class="pf-overview pf-entrance">
+      <div class="pf-intro-top pf-intro-step" style="--intro-order:1">
+        <span class="pf-intro-emblem"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+        <span>برنامهٔ تمرینی تو</span>
+        <span class="pf-intro-topline" aria-hidden="true"></span>
+        <span class="pf-intro-tag">{{ program.get_goal_display }}</span>
       </div>
-      <p class="pf-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> تایمر و ثبت تمرین در پروفایل در دسترس است.</p>
+      <div class="pf-intro-content">
+        <p class="pf-intro-eyebrow pf-intro-step" style="--intro-order:2">یک قدم نزدیک‌تر به هدف</p>
+        <h1 id="pf-title" class="pf-intro-step" style="--intro-order:3">{{ program.title }}</h1>
+        <p class="pf-description pf-intro-step" style="--intro-order:4">{{ program.description|default:"یک برنامهٔ تمرینی ساختارمند برای حرکت به سوی هدف ورزشی."|truncatechars:175 }}</p>
+        {% if program.description|length > 175 %}
+        <details class="pf-description-more pf-intro-step" style="--intro-order:5">
+          <summary>توضیحات کامل <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <p>{{ program.description }}</p>
+        </details>
+        {% endif %}
+        <div class="pf-intro-suitability pf-intro-step" style="--intro-order:5">
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
+          <span>مناسب سطح <strong>{{ program.get_level_display }}</strong> · قابل اجرا در <strong>{{ program.sessions_per_week }}</strong> جلسه در هفته</span>
+        </div>
+      </div>
+      <div class="pf-intro-bottom pf-intro-step" style="--intro-order:6">
+        <div class="pf-action-row">
+          {% if saved_program %}
+          <a class="pf-button pf-button-primary" href="{% url 'first:athlete_dashboard' %}#saved-programs"><span>شروع از پروفایل</span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+          <span class="pf-added"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ذخیره‌شده</span>
+          {% elif user.is_authenticated %}
+          <form method="post" action="{% url 'first:add_public_program' program.id %}">{% csrf_token %}
+            <button class="pf-button pf-button-primary" type="submit"><span>افزودن به پروفایل</span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+          </form>
+          {% else %}
+          <a class="pf-button pf-button-primary" href="{% url 'first:login' %}?next={{ request.path|urlencode }}"><span>ورود و افزودن به پروفایل</span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+          {% endif %}
+          <a class="pf-button pf-button-soft" href="#pf-sessions">مشاهده جلسات <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+        </div>
+        <p class="pf-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> اجرای تمرین، تایمر و ثبت ست‌ها در پروفایل انجام می‌شود.</p>
+      </div>
     </div>
-    <aside class="pf-hero-anatomy" aria-labelledby="pf-anatomy-heading">
+    <aside class="pf-hero-anatomy pf-entrance" aria-labelledby="pf-anatomy-heading">
       <div class="pf-compact-heading">
-        <h2 id="pf-anatomy-heading">نقشهٔ درگیری عضلات</h2>
-        <span>تخمینی</span>
+        <div class="pf-section-label"><span class="pf-section-accent" aria-hidden="true"></span><h2 id="pf-anatomy-heading">نقشهٔ درگیری عضلات</h2></div>
+        <span class="pf-hint-badge">تخمینی</span>
       </div>
       <div class="pf-figures">
         <figure class="pf-body-figure">
           <div class="pf-body-figure-art">{% include "partials/anatomy_front.html" %}</div>
-          <figcaption>روبه‌رو</figcaption>
+          <figcaption>نمای جلو</figcaption>
         </figure>
         <figure class="pf-body-figure">
           <div class="pf-body-figure-art">{% include "partials/anatomy_back.html" %}</div>
-          <figcaption>پشت</figcaption>
+          <figcaption>نمای پشت</figcaption>
         </figure>
       </div>
-      <p class="pf-compact-note">شدت رنگ بر اساس نام حرکت‌ها تخمین زده شده، نه اندازه‌گیری بار عضله.</p>
+      <p class="pf-compact-note"><span class="pf-note-indicator" aria-hidden="true"></span> رنگ بیشتر = سهم تخمینی بیشتر از حرکات برنامه</p>
     </aside>
-    <aside class="pf-hero-goals" aria-labelledby="pf-goals-heading">
+    <aside class="pf-hero-goals pf-entrance" aria-labelledby="pf-goals-heading">
       <div class="pf-compact-heading">
-        <h2 id="pf-goals-heading">ترکیب اهداف</h2>
-        <span>تقریبی</span>
+        <div class="pf-section-label"><span class="pf-section-accent" aria-hidden="true"></span><h2 id="pf-goals-heading">ترکیب اهداف</h2></div>
+        <span class="pf-hint-badge">راهنمایی</span>
       </div>
       <div class="pf-donut-area">
         <div class="pf-donut" style="--first:{{ goal_mix.0.1 }}%;--second-end:{{ goal_mix.0.1|add:goal_mix.1.1 }}%;" role="img" aria-label="ترکیب نسبی اهداف تمرینی">
-          <div><strong>{{ program.get_goal_display }}</strong><small>هدف اصلی</small></div>
+          <div>
+            <span class="pf-donut-caption">هدف اصلی</span>
+            <strong>{{ program.get_goal_display }}</strong>
+            <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+          </div>
         </div>
-        <div class="pf-legend">
+        <div class="pf-legend" aria-label="درصد ترکیب اهداف">
           {% for label, value in goal_mix %}
           <div class="pf-legend-row"><span class="pf-legend-dot pf-color-{{ forloop.counter }}" aria-hidden="true"></span><span>{{ label }}</span><strong>{{ value }}٪</strong></div>
           {% endfor %}
         </div>
       </div>
+      <p class="pf-goals-note">نسبت‌های راهنما بر اساس هدف برنامه‌اند، نه پیش‌بینی نتیجهٔ فردی.</p>
     </aside>
-    <div class="pf-metrics" role="group" aria-label="مشخصات برنامه">
-      <div class="pf-metric"><span class="pf-metric-icon"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></span><div class="pf-metric-copy"><strong>{{ program.sessions_per_week|stringformat:"02d" }}</strong><span>جلسه در هفته</span></div></div>
-      <div class="pf-metric"><span class="pf-metric-icon"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span><div class="pf-metric-copy"><strong>{{ total_exercises|stringformat:"02d" }}</strong><span>حرکت تمرینی</span></div></div>
-      <div class="pf-metric"><span class="pf-metric-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span><div class="pf-metric-copy"><strong>{{ program.duration_weeks|stringformat:"02d" }}</strong><span>هفته</span></div></div>
-      <div class="pf-metric"><span class="pf-metric-icon"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span><div class="pf-metric-copy"><strong class="pf-metric-level-value">{{ program.get_level_display }}</strong><span>سطح تمرین</span></div></div>
+    <div class="pf-metrics pf-entrance" role="group" aria-label="مشخصات برنامه">
+      <div class="pf-metric">
+        <div class="pf-metric-top"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span>جلسه در هفته</span></div>
+        <strong>{{ program.sessions_per_week|stringformat:"02d" }}</strong>
+      </div>
+      <div class="pf-metric">
+        <div class="pf-metric-top"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>حرکت تمرینی</span></div>
+        <strong>{{ total_exercises|stringformat:"02d" }}</strong>
+      </div>
+      <div class="pf-metric">
+        <div class="pf-metric-top"><i class="fa-regular fa-clock" aria-hidden="true"></i><span>مدت برنامه (هفته)</span></div>
+        <strong>{{ program.duration_weeks|stringformat:"02d" }}</strong>
+      </div>
+      <div class="pf-metric">
+        <div class="pf-metric-top"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>سطح تمرین</span></div>
+        <strong class="pf-metric-level-value">{{ program.get_level_display }}</strong>
+      </div>
     </div>
   </section>
   <section class="pf-session-index" id="pf-sessions">
-    <header class="pf-section-intro"><div><span>WORKOUT BLUEPRINT</span><h2>نقشهٔ جلسات و آموزش حرکات</h2><p>برای مشاهدهٔ حرکت‌ها، هر جلسه را باز کن. اجرای تمرین و ثبت ست‌ها از پروفایل انجام می‌شود.</p></div><span class="pf-outline-pill">{{ program.workout_days.count }} جلسه</span></header>
+    <header class="pf-section-intro pf-reveal"><div><span>WORKOUT BLUEPRINT</span><h2>نقشهٔ جلسات و آموزش حرکات</h2><p>برای مشاهدهٔ حرکت‌ها، هر جلسه را باز کن. اجرای تمرین و ثبت ست‌ها از پروفایل انجام می‌شود.</p></div><span class="pf-outline-pill">{{ program.workout_days.count }} جلسه</span></header>
     <div class="pf-session-list">
       {% for day in program.workout_days.all %}
-      <details class="pf-day" >
+      <details class="pf-day pf-reveal">
         <summary><span class="pf-day-index">{{ forloop.counter|stringformat:"02d" }}</span><span class="pf-day-name"><strong>{{ day.title }}</strong><small>{{ day.focus|default:"تمرین ترکیبی" }}</small></span><span class="pf-day-duration"><i class="fa-regular fa-clock"></i> {{ day.estimated_minutes }} دقیقه</span><i class="fa-solid fa-chevron-down"></i></summary>
         <div class="pf-movements">
           {% for exercise in day.exercises.all %}
@@ -88,8 +119,9 @@
           {% empty %}<p class="pf-empty">این جلسه هنوز حرکت ثبت‌شده‌ای ندارد.</p>{% endfor %}
         </div>
       </details>
-      {% empty %}<div class="pf-empty">فعلاً جلسه‌ای در این برنامه تعریف نشده است.</div>{% endfor %}
+      {% empty %}<div class="pf-empty pf-reveal">فعلاً جلسه‌ای در این برنامه تعریف نشده است.</div>{% endfor %}
     </div>
   </section>
 </main>
 {% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/program_detail.js' %}?v=4"></script>{% endblock %}
