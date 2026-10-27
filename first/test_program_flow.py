@@ -150,7 +150,7 @@ class ProgramFlowTests(TestCase):
         self.assertRedirects(response, reverse('first:workout_session', args=[log.pk]))
         self.assertFalse(log.completed)
         session = self.client.get(reverse('first:workout_session', args=[log.pk]))
-        self.assertContains(session, 'آموزش اجرای حرکت')
+        self.assertContains(session, 'راهنمای تصویری حرکت')
         self.assertContains(session, 'gw-session')
         self.assertContains(session, 'gw-timer-progress')
         self.assertContains(session, 'gd-rest-plus')
