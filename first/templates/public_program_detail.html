@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ program.title }} | MyFit{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=6">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=7">{% endblock %}
 {% block content %}
 <main class="pf-page" dir="rtl">
   <nav class="pf-breadcrumb pf-reveal"><a href="{% url 'first:programs' %}"><i class="fa-solid fa-arrow-right"></i> همه برنامه‌ها</a><span>/</span><span>{{ program.title }}</span></nav>
@@ -94,12 +94,15 @@
       <div class="pf-metric pf-visual-metric">
         <div class="pf-metric-top"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span>جلسه در هفته</span></div>
         <strong>{{ program.sessions_per_week|stringformat:"02d" }}</strong>
-        <div class="pf-session-chart" role="img" aria-label="{{ program.sessions_per_week }} جلسه در هفته؛ هر ستون یک جایگاه از هفت جایگاه هفته است">
+        <div class="pf-session-chart" data-session-count="{{ program.sessions_per_week }}" role="img" aria-label="{{ program.sessions_per_week }} جلسه در هفته؛ جایگاه‌های روشن نمونه‌های متغیر چیدمان هستند و روزهای قطعی تمرین نیستند">
           {% for cell in metric_charts.sessions %}
-          <span class="pf-session-cell{% if cell.filled %} is-filled{% endif %}"></span>
+          <span class="pf-session-slot" title="{{ cell.day_name }} — نمایش نمونه">
+            <span class="pf-session-cell{% if cell.filled %} is-filled{% endif %}" aria-hidden="true"></span>
+            <span class="pf-session-day" aria-hidden="true">{{ cell.day_initial }}</span>
+          </span>
           {% endfor %}
         </div>
-        <small class="pf-chart-caption">۷ جایگاه هفته{% if metric_charts.sessions_extra %} · {{ metric_charts.sessions_extra }} جلسهٔ بیشتر{% endif %}</small>
+        <small class="pf-chart-caption">نمونهٔ چیدمان روزها، نه زمان‌بندی قطعی{% if metric_charts.sessions_extra %} · {{ metric_charts.sessions_extra }} جلسهٔ بیشتر{% endif %}</small>
       </div>
       <div class="pf-metric pf-visual-metric">
         <div class="pf-metric-top"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>حرکت تمرینی</span></div>
@@ -154,4 +157,4 @@
   </section>
 </main>
 {% endblock %}
-{% block extra_js %}<script defer src="{% static 'js/program_detail.js' %}?v=4"></script>{% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/program_detail.js' %}?v=7"></script>{% endblock %}

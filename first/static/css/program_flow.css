@@ -257,3 +257,16 @@
  .pf-motion-on .pf-hero-v4 .pf-week-cell.is-filled,
  .pf-motion-on .pf-hero-v4 .pf-level-step.is-filled{animation:none!important;transform:none!important}
 }
+
+/* v7: animated illustration of possible weekly workout spacing (not scheduled dates). */
+.pf-hero-v4 .pf-session-chart{height:44px;align-items:stretch;gap:5px}
+.pf-hero-v4 .pf-session-slot{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+.pf-hero-v4 .pf-session-slot .pf-session-cell{display:block;width:100%;max-width:22px;flex:0 0 auto;transition:height .48s cubic-bezier(.2,.8,.2,1),background-color .45s ease,opacity .45s ease,box-shadow .45s ease}
+.pf-hero-v4 .pf-session-day{display:block;color:var(--pf-muted);font-size:.61rem;line-height:1;text-align:center;opacity:.75;transition:color .4s ease,opacity .4s ease}
+.pf-hero-v4 .pf-session-slot:has(.pf-session-cell.is-filled) .pf-session-day{color:var(--pf-main);font-weight:900;opacity:1}
+.pf-motion-on .pf-hero-v4 .pf-session-chart.is-cycling .pf-session-cell.is-filled{animation:none}
+@media(max-width:430px){.pf-hero-v4 .pf-session-chart{gap:3px}.pf-hero-v4 .pf-session-day{font-size:.59rem}}
+@media(prefers-reduced-motion:reduce){
+ .pf-hero-v4 .pf-session-slot .pf-session-cell,
+ .pf-hero-v4 .pf-session-day{transition:none!important}
+}

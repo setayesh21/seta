@@ -84,6 +84,12 @@ class ProgramFlowTests(TestCase):
         self.assertEqual(sum(cell['filled'] for cell in charts['weeks']), self.public.duration_weeks)
         self.assertEqual([level['selected'] for level in charts['levels']], [True, False, False])
         self.assertContains(response, 'pf-session-cell', count=7)
+        self.assertContains(response, 'pf-session-day', count=7)
+        self.assertContains(response, 'data-session-count="2"')
+        self.assertContains(response, 'نمونهٔ چیدمان روزها، نه زمان‌بندی قطعی')
+        self.assertEqual([cell['day_name'] for cell in charts['sessions']],
+                         ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'])
+        self.assertEqual([i for i, cell in enumerate(charts['sessions']) if cell['filled']], [0, 2])
         self.assertContains(response, 'pf-exercise-cell', count=12)
         self.assertContains(response, 'pf-week-cell', count=12)
         self.assertContains(response, 'pf-level-step', count=3)

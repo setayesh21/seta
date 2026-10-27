@@ -28,4 +28,62 @@
     observer.observe(element);
   });
   page.classList.add("pf-motion-on");
+
+  // Cycle *illustrative* weekly spacing without touching workout data or counts.
+  // Two-cell and three-cell jumps alternate between "one day between" and
+  // "two days between" arrangements. No dates or workouts are rescheduled.
+  const weekChart = page.querySelector(".pf-session-chart[data-session-count]");
+  if (!weekChart) return;
+
+  const weekCells = Array.from(weekChart.querySelectorAll(".pf-session-cell"));
+  const configured = Number.parseInt(weekChart.dataset.sessionCount, 10);
+  const count = Number.isFinite(configured) ? Math.min(weekCells.length, Math.max(0, configured)) : 0;
+  if (weekCells.length !== 7 || count === 0 || count === 7) return;
+
+  const arrangements = [
+    [0, 2], [0, 3], [1, 2], [1, 3], [2, 2], [2, 3],
+    [3, 2], [3, 3], [4, 2], [4, 3],
+  ];
+  let nextArrangement = 1; // HTML starts with [0, 2].
+  let timer = null;
+  let onScreen = false;
+
+  function renderWeekPattern(start, step) {
+    const selected = new Set();
+    for (let i = 0; i < count; i += 1) {
+      selected.add((start + step * i) % 7);
+    }
+    weekCells.forEach(function (cell, i) {
+      cell.classList.toggle("is-filled", selected.has(i));
+    });
+  }
+  function stopWeekCycle() {
+    if (timer !== null) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+  function startWeekCycle() {
+    if (!onScreen || document.hidden || timer !== null) return;
+    weekChart.classList.add("is-cycling");
+    timer = window.setInterval(function () {
+      const [start, step] = arrangements[nextArrangement];
+      renderWeekPattern(start, step);
+      nextArrangement = (nextArrangement + 1) % arrangements.length;
+    }, 2300);
+  }
+  const weekObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.target !== weekChart) return;
+      onScreen = entry.isIntersecting;
+      if (onScreen) startWeekCycle();
+      else stopWeekCycle();
+    });
+  }, { threshold: 0.12 });
+  weekObserver.observe(weekChart);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopWeekCycle();
+    else startWeekCycle();
+  });
+  window.addEventListener("pagehide", stopWeekCycle);
 })();

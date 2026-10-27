@@ -71,7 +71,15 @@ def _program_metric_charts(program, exercise_total):
         return [{'filled': i < value} for i in range(limit)]
 
     return {
-        'sessions': cells(program.sessions_per_week, 7),
+        'sessions': [
+            {
+                'filled': i in {(j * 2) % 7 for j in range(min(program.sessions_per_week, 7))},
+                'day_name': name,
+                'day_initial': name[0],
+            }
+            for i, name in enumerate(('شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه',
+                                      'چهارشنبه', 'پنجشنبه', 'جمعه'))
+        ],
         'sessions_extra': max(0, program.sessions_per_week - 7),
         'exercises': cells(exercise_total, 12),
         'exercises_extra': max(0, exercise_total - 12),
