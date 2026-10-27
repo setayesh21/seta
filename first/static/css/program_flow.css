@@ -212,3 +212,48 @@
   .pf-hero-v4 .pf-intro-kicker small{white-space:normal}
   .pf-hero-v4 .pf-overview h1{padding-bottom:9px}
 }
+
+/* v6: four compact, self-contained program charts. No catalog comparison. */
+.pf-hero-v4 .pf-visual-metrics{grid-area:metrics;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch;border-top:1px solid var(--pf-line);background:color-mix(in srgb,var(--pf-main) 3%,var(--pf-surface))}
+.pf-hero-v4 .pf-visual-metrics .pf-visual-metric{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-width:0;min-height:142px;padding:15px clamp(12px,1.65vw,24px) 12px;text-align:right;border-inline-end:1px solid var(--pf-line)}
+.pf-hero-v4 .pf-visual-metrics .pf-visual-metric:last-child{border-inline-end:0}
+.pf-hero-v4 .pf-visual-metric .pf-metric-top{display:flex;align-items:center;justify-content:flex-start;gap:8px;font-size:.76rem;line-height:1.5;color:var(--pf-muted)}
+.pf-hero-v4 .pf-visual-metric>strong{display:block;text-align:right;font-size:1.65rem;line-height:1.25;font-weight:950;color:var(--pf-ink);margin:3px 0 10px;font-variant-numeric:tabular-nums}
+.pf-hero-v4 .pf-visual-metric>strong.pf-metric-level-value{font-size:1.25rem;min-height:34px}
+.pf-hero-v4 .pf-value-unit{font-size:.72rem;font-weight:750;color:var(--pf-muted);vertical-align:baseline}
+.pf-hero-v4 .pf-session-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:end;height:24px;width:100%;margin-top:auto}
+.pf-hero-v4 .pf-session-cell{display:block;height:9px;border-radius:5px 5px 3px 3px;background:color-mix(in srgb,var(--pf-main) 13%,var(--pf-surface));border:1px solid color-mix(in srgb,var(--pf-main) 11%,transparent)}
+.pf-hero-v4 .pf-session-cell.is-filled{height:23px;background:linear-gradient(180deg,color-mix(in srgb,var(--pf-main) 77%,white),var(--pf-main));border-color:transparent}
+.pf-hero-v4 .pf-exercise-chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:center;width:100%;margin-top:auto;padding-block:6px}
+.pf-hero-v4 .pf-exercise-cell{display:block;aspect-ratio:1;width:100%;max-width:12px;justify-self:center;border-radius:50%;background:color-mix(in srgb,var(--pf-main) 13%,var(--pf-surface));border:1px solid color-mix(in srgb,var(--pf-main) 14%,transparent)}
+.pf-hero-v4 .pf-exercise-cell.is-filled{background:var(--pf-main);border-color:transparent;box-shadow:0 0 0 2px color-mix(in srgb,var(--pf-main) 8%,transparent)}
+.pf-hero-v4 .pf-week-chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;gap:3px;width:100%;height:21px;margin-top:auto}
+.pf-hero-v4 .pf-week-cell{display:block;width:100%;height:10px;border-radius:3px;background:color-mix(in srgb,var(--pf-main) 12%,var(--pf-surface))}
+.pf-hero-v4 .pf-week-cell.is-filled{background:var(--pf-main)}
+.pf-hero-v4 .pf-chart-caption{display:block;margin-top:7px;font-size:.62rem;line-height:1.65;color:var(--pf-muted);text-align:right}
+.pf-hero-v4 .pf-level-chart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;height:15px;align-items:stretch;margin-top:auto}
+.pf-hero-v4 .pf-level-step{display:block;min-width:0;border-radius:5px;background:color-mix(in srgb,var(--pf-main) 13%,var(--pf-surface));border:1px solid color-mix(in srgb,var(--pf-ink) 6%,transparent)}
+.pf-hero-v4 .pf-level-step.is-filled{background:var(--pf-main);border-color:var(--pf-main);box-shadow:0 0 0 2px color-mix(in srgb,var(--pf-main) 9%,transparent)}
+.pf-hero-v4 .pf-level-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;margin-top:6px}
+.pf-hero-v4 .pf-level-labels span{font-size:.64rem;line-height:1.45;color:var(--pf-muted);text-align:center;overflow-wrap:anywhere}
+.pf-hero-v4 .pf-level-labels .is-current{color:var(--pf-ink);font-weight:900}
+.pf-motion-on .pf-hero-v4 .pf-session-cell.is-filled,.pf-motion-on .pf-hero-v4 .pf-exercise-cell.is-filled,.pf-motion-on .pf-hero-v4 .pf-week-cell.is-filled,.pf-motion-on .pf-hero-v4 .pf-level-step.is-filled{animation:pf-chart-fill .56s cubic-bezier(.22,1,.36,1) .65s both;transform-origin:right center}
+@keyframes pf-chart-fill{from{transform:scaleX(.12);opacity:.5}to{transform:scaleX(1);opacity:1}}
+@media(max-width:790px){
+ .pf-hero-v4 .pf-visual-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pf-hero-v4 .pf-visual-metrics .pf-visual-metric{min-height:145px;border-bottom:1px solid var(--pf-line)}
+ .pf-hero-v4 .pf-visual-metrics .pf-visual-metric:nth-child(2n){border-inline-end:0}
+ .pf-hero-v4 .pf-visual-metrics .pf-visual-metric:nth-last-child(-n+2){border-bottom:0}
+}
+@media(max-width:430px){
+ .pf-hero-v4 .pf-visual-metrics .pf-visual-metric{padding:12px 10px;min-height:137px}
+ .pf-hero-v4 .pf-visual-metric .pf-metric-top{font-size:.68rem}
+ .pf-hero-v4 .pf-exercise-chart,.pf-hero-v4 .pf-week-chart{gap:2px}
+ .pf-hero-v4 .pf-chart-caption,.pf-hero-v4 .pf-level-labels span{font-size:.58rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .pf-motion-on .pf-hero-v4 .pf-session-cell.is-filled,
+ .pf-motion-on .pf-hero-v4 .pf-exercise-cell.is-filled,
+ .pf-motion-on .pf-hero-v4 .pf-week-cell.is-filled,
+ .pf-motion-on .pf-hero-v4 .pf-level-step.is-filled{animation:none!important;transform:none!important}
+}

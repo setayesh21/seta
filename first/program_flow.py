@@ -61,6 +61,29 @@ def _region_scores(program):
             for key, (label, _) in REGIONS.items()]
 
 
+def _program_metric_charts(program, exercise_total):
+    """Truthful, standalone mini-charts; no comparison or implied progress.
+
+    The mini-cards use a fixed, labelled display window. Counts beyond it remain
+    visible in the number and are stated as an overflow beneath the graphic.
+    """
+    def cells(value, limit):
+        return [{'filled': i < value} for i in range(limit)]
+
+    return {
+        'sessions': cells(program.sessions_per_week, 7),
+        'sessions_extra': max(0, program.sessions_per_week - 7),
+        'exercises': cells(exercise_total, 12),
+        'exercises_extra': max(0, exercise_total - 12),
+        'weeks': cells(program.duration_weeks, 12),
+        'weeks_extra': max(0, program.duration_weeks - 12),
+        'levels': [
+            {'label': label, 'selected': key == program.level}
+            for key, label in PublicProgram.LEVEL_CHOICES
+        ],
+    }
+
+
 @require_GET
 def public_program_detail(request, program_id):
     program = get_object_or_404(
@@ -77,6 +100,7 @@ def public_program_detail(request, program_id):
         'program': program, 'regions': regions, 'body_load': by_region,
         'goal_mix': GOAL_MIX.get(program.goal, GOAL_MIX['fitness']),
         'total_exercises': total_exercises, 'saved_program': saved,
+        'metric_charts': _program_metric_charts(program, total_exercises),
     })
 
 

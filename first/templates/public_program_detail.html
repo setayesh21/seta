@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ program.title }} | MyFit{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=5">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=6">{% endblock %}
 {% block content %}
 <main class="pf-page" dir="rtl">
   <nav class="pf-breadcrumb pf-reveal"><a href="{% url 'first:programs' %}"><i class="fa-solid fa-arrow-right"></i> همه برنامه‌ها</a><span>/</span><span>{{ program.title }}</span></nav>
@@ -90,22 +90,50 @@
       </div>
       <p class="pf-goals-note">نسبت‌های راهنما بر اساس هدف برنامه‌اند، نه پیش‌بینی نتیجهٔ فردی.</p>
     </aside>
-    <div class="pf-metrics pf-entrance" role="group" aria-label="مشخصات برنامه">
-      <div class="pf-metric">
+    <div class="pf-metrics pf-visual-metrics pf-entrance" role="group" aria-label="مشخصات تصویری همین برنامه">
+      <div class="pf-metric pf-visual-metric">
         <div class="pf-metric-top"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span>جلسه در هفته</span></div>
         <strong>{{ program.sessions_per_week|stringformat:"02d" }}</strong>
+        <div class="pf-session-chart" role="img" aria-label="{{ program.sessions_per_week }} جلسه در هفته؛ هر ستون یک جایگاه از هفت جایگاه هفته است">
+          {% for cell in metric_charts.sessions %}
+          <span class="pf-session-cell{% if cell.filled %} is-filled{% endif %}"></span>
+          {% endfor %}
+        </div>
+        <small class="pf-chart-caption">۷ جایگاه هفته{% if metric_charts.sessions_extra %} · {{ metric_charts.sessions_extra }} جلسهٔ بیشتر{% endif %}</small>
       </div>
-      <div class="pf-metric">
+      <div class="pf-metric pf-visual-metric">
         <div class="pf-metric-top"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>حرکت تمرینی</span></div>
         <strong>{{ total_exercises|stringformat:"02d" }}</strong>
+        <div class="pf-exercise-chart" role="img" aria-label="{{ total_exercises }} حرکت در برنامه؛ هر نقطه یک حرکت است و حداکثر دوازده حرکت اول نمایش داده می‌شود">
+          {% for cell in metric_charts.exercises %}
+          <span class="pf-exercise-cell{% if cell.filled %} is-filled{% endif %}"></span>
+          {% endfor %}
+        </div>
+        <small class="pf-chart-caption">هر نقطه یک حرکت{% if metric_charts.exercises_extra %} · {{ metric_charts.exercises_extra }} حرکت بیشتر{% endif %}</small>
       </div>
-      <div class="pf-metric">
-        <div class="pf-metric-top"><i class="fa-regular fa-clock" aria-hidden="true"></i><span>مدت برنامه (هفته)</span></div>
-        <strong>{{ program.duration_weeks|stringformat:"02d" }}</strong>
+      <div class="pf-metric pf-visual-metric">
+        <div class="pf-metric-top"><i class="fa-regular fa-clock" aria-hidden="true"></i><span>مدت برنامه</span></div>
+        <strong>{{ program.duration_weeks|stringformat:"02d" }} <span class="pf-value-unit">هفته</span></strong>
+        <div class="pf-week-chart" role="img" aria-label="{{ program.duration_weeks }} هفته طول دوره؛ هر قطعه یک هفته از دوازده هفتهٔ اول است">
+          {% for cell in metric_charts.weeks %}
+          <span class="pf-week-cell{% if cell.filled %} is-filled{% endif %}"></span>
+          {% endfor %}
+        </div>
+        <small class="pf-chart-caption">هر قطعه یک هفته{% if metric_charts.weeks_extra %} · {{ metric_charts.weeks_extra }} هفتهٔ بیشتر{% endif %}</small>
       </div>
-      <div class="pf-metric">
+      <div class="pf-metric pf-visual-metric pf-level-visual">
         <div class="pf-metric-top"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>سطح تمرین</span></div>
         <strong class="pf-metric-level-value">{{ program.get_level_display }}</strong>
+        <div class="pf-level-chart" role="img" aria-label="سطح انتخاب‌شده: {{ program.get_level_display }}">
+          {% for level in metric_charts.levels %}
+          <span class="pf-level-step{% if level.selected %} is-filled{% endif %}"></span>
+          {% endfor %}
+        </div>
+        <div class="pf-level-labels" aria-hidden="true">
+          {% for level in metric_charts.levels %}
+          <span{% if level.selected %} class="is-current"{% endif %}>{{ level.label }}</span>
+          {% endfor %}
+        </div>
       </div>
     </div>
   </section>

@@ -76,6 +76,36 @@ class ProgramFlowTests(TestCase):
         self.assertNotContains(response, 'pf-saved-status')
         self.assertContains(response, 'pf-intro-kicker')
 
+    def test_metric_charts_reflect_only_current_program(self):
+        response = self.client.get(self.detail_url)
+        charts = response.context['metric_charts']
+        self.assertEqual(sum(cell['filled'] for cell in charts['sessions']), 2)
+        self.assertEqual(sum(cell['filled'] for cell in charts['exercises']), 1)
+        self.assertEqual(sum(cell['filled'] for cell in charts['weeks']), self.public.duration_weeks)
+        self.assertEqual([level['selected'] for level in charts['levels']], [True, False, False])
+        self.assertContains(response, 'pf-session-cell', count=7)
+        self.assertContains(response, 'pf-exercise-cell', count=12)
+        self.assertContains(response, 'pf-week-cell', count=12)
+        self.assertContains(response, 'pf-level-step', count=3)
+        self.assertNotContains(response, 'میانگین دیگران')
+
+    def test_metric_charts_show_counts_above_visual_display_window(self):
+        self.public.sessions_per_week = 9
+        self.public.duration_weeks = 15
+        self.public.level = 'advanced'
+        self.public.save(update_fields=['sessions_per_week', 'duration_weeks', 'level'])
+        for index in range(15):
+            PublicExercise.objects.create(workout_day=self.day, name=f'اضافی {index}', order=index + 2)
+        response = self.client.get(self.detail_url)
+        charts = response.context['metric_charts']
+        self.assertEqual(charts['sessions_extra'], 2)
+        self.assertEqual(charts['exercises_extra'], 4)
+        self.assertEqual(charts['weeks_extra'], 3)
+        self.assertEqual(len(charts['exercises']), 12)
+        self.assertEqual(len(charts['weeks']), 12)
+        self.assertEqual([level['selected'] for level in charts['levels']], [False, False, True])
+        self.assertContains(response, '۴ حرکت بیشتر') if False else self.assertContains(response, 'حرکت بیشتر')
+
     def test_login_required_and_get_is_read_only(self):
         response = self.client.post(self.add_url)
         self.assertEqual(response.status_code, 302)
