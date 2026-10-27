@@ -1,20 +1,20 @@
 {% extends "dashboard/dashboard_base.html" %}
 {% load static %}
 {% block title %}مربی تمرین | {{ workout_log.workout_day.title }}{% endblock %}
-{% block dashboard_extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=1">{% endblock %}
+{% block dashboard_extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=9"><link rel="stylesheet" href="{% static 'css/guided_workout_app.css' %}?v=1">{% endblock %}
 {% block dashboard_content %}
-<div class="pf-coach" dir="rtl" id="guided-session" data-record-url="{% url 'first:record_set_effort' workout_log.id %}">
+<div class="pf-coach pf-coach-app" dir="rtl" id="guided-session" data-record-url="{% url 'first:record_set_effort' workout_log.id %}">
   <div class="pf-coach-top"><a href="{% url 'first:athlete_dashboard' %}#saved-programs"><i class="fa-solid fa-arrow-right"></i> برگشت به برنامه‌های من</a><span><i class="fa-solid fa-circle"></i> SESSION IN PROGRESS</span></div>
   <div class="pf-coach-head"><div><small>MYFIT / GUIDED WORKOUT</small><h1>{{ workout_log.workout_day.title|default:"تمرین امروز" }}</h1><p>{{ workout_log.workout_day.program.title }} · {{ workout_log.workout_day.estimated_minutes }} دقیقه برنامه‌ریزی‌شده</p></div><div class="pf-coach-progress"><strong id="gd-progress-text">۰ / ۰</strong><span>ست ثبت‌شده</span></div></div>
   <div class="pf-coach-progressbar" role="progressbar" aria-label="پیشرفت ست‌ها" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="gd-progress-fill"></div></div>
-  <div class="pf-coach-layout">
+  <div class="pf-coach-layout pf-coach-app-layout">
     <main class="pf-coach-main">
       <div class="pf-coach-phase"><span id="gd-phase-label">آماده‌سازی</span><span id="gd-step-label"></span></div>
       <h2 id="gd-exercise-title">آمادهٔ شروع</h2><p id="gd-exercise-notes">حرکت بعدی را آماده کن.</p>
       <div class="pf-coach-metrics"><div><strong id="gd-sets">–</strong><span>ست</span></div><div><strong id="gd-reps">–</strong><span>تکرار / زمان نگه‌داشتن</span></div><div><strong id="gd-rest">–</strong><span>استراحت</span></div></div>
       <div class="pf-coach-display"><div class="pf-timer-ring" id="gd-timer-ring"><div><small id="gd-clock-label">مدت پیشنهادی</small><strong id="gd-clock">00:00</strong><small id="gd-clock-hint">برای شروع آماده شو</small></div></div></div>
       <div id="gd-rate-panel" class="pf-rating" hidden><label for="gd-rpe">این ست از ۱ تا ۱۰ چقدر سخت بود؟</label><div><input type="range" id="gd-rpe" min="1" max="10" value="5" step="1"><output id="gd-rpe-value" for="gd-rpe">۵</output></div><small>۱ = خیلی آسان · ۱۰ = نهایت سختی؛ هر ست جداگانه ثبت می‌شود.</small></div>
-      <div class="pf-coach-actions">
+      <div class="pf-coach-actions" id="gd-controls">
         <button class="pf-button pf-button-primary" id="gd-start" type="button"><i class="fa-solid fa-play"></i> شروع این ست</button>
         <button class="pf-button pf-button-soft" id="gd-done-set" type="button" hidden>پایان ست و ثبت سختی</button>
         <button class="pf-button pf-button-primary" id="gd-save" type="button" hidden>ذخیره سختی و ادامه <i class="fa-solid fa-arrow-left"></i></button>
@@ -25,7 +25,7 @@
       <p class="pf-coach-safety"><i class="fa-solid fa-shield-heart"></i> در صورت درد غیرمعمول، سرگیجه یا تنگی‌نفس، تمرین را متوقف کن. تایمر جایگزین قضاوت بدنی و توصیهٔ مربی نیست.</p>
     </main>
     <aside class="pf-coach-aside">
-      <div class="pf-coach-media"><div class="pf-card-head"><div><small>HOW TO MOVE</small><h2>آموزش اجرای حرکت</h2></div><i class="fa-solid fa-person-running"></i></div><div id="gd-media"><div class="pf-media-empty"><i class="fa-solid fa-person-running"></i><span>راهنمای حرکت اینجا نمایش داده می‌شود.</span></div></div><p id="gd-instructions"></p></div>
+      <div class="pf-coach-media" id="gd-coaching-media"><div class="pf-card-head"><div><small>HOW TO MOVE</small><h2>آموزش اجرای حرکت</h2></div><i class="fa-solid fa-person-running"></i></div><div id="gd-media"><div class="pf-media-empty"><i class="fa-solid fa-person-running"></i><span>راهنمای حرکت اینجا نمایش داده می‌شود.</span></div></div><p id="gd-instructions"></p></div>
       <div class="pf-coach-tip"><div class="pf-card-head"><div><small>RECOVERY COACH</small><h2>نکتهٔ استراحت</h2></div><i class="fa-solid fa-heart-pulse"></i></div><p id="gd-tip" aria-live="polite">بین ست‌ها نفس را حبس نکن. هنگام قسمت سخت حرکت بازدم داشته باش و در برگشت، آرام دم بگیر.</p><small>راهنمای عمومی با تکیه بر <a href="https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/strength-and-resistance-training-exercise" target="_blank" rel="noopener noreferrer">انجمن قلب آمریکا</a>، <a href="https://www.cdc.gov/physicalactivity/basics/measuring/index.html" target="_blank" rel="noopener noreferrer">CDC</a> و <a href="https://my.clevelandclinic.org/health/articles/17450-rated-perceived-exertion-rpe-scale" target="_blank" rel="noopener noreferrer">Cleveland Clinic</a>.</small></div>
       {% if advice %}<div class="pf-coach-ai"><i class="fa-solid fa-brain"></i><div><strong>پیشنهاد اخیر</strong><p>{{ advice.message }}</p></div></div>{% endif %}
     </aside>
@@ -35,4 +35,4 @@
   {{ recorded_sets|json_script:"gd-recorded-data" }}
 </div>
 {% endblock %}
-{% block dashboard_extra_js %}<script src="{% static 'js/guided_workout.js' %}?v=1" defer></script>{% endblock %}
+{% block dashboard_extra_js %}<script src="{% static 'js/guided_workout.js' %}?v=9" defer></script>{% endblock %}

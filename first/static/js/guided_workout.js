@@ -98,6 +98,7 @@
     bar.setAttribute('aria-valuenow', String(percent));
   }
   function render() {
+    root.dataset.phase = phase;
     setProgress();
     const done = current >= steps.length || current < 0;
     visible(btn.start, !done && phase === 'ready');
@@ -180,6 +181,13 @@
     const exercise = steps[current].exercise;
     elapsedSeconds = 0;
     beginCountdown(exercise.hold_seconds || Math.max(12, exercise.reps * 3), 'running');
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      const media = el('gd-coaching-media');
+      if (media) window.requestAnimationFrame(() => media.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start'
+      }));
+    }
   });
   btn.done.addEventListener('click', () => {
     if (phase !== 'running') return;

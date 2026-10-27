@@ -1,0 +1,58 @@
+/* Guided workout: media-first mobile session and reachable timer/action dock. */
+.pf-coach-app{--app-surface:var(--pf-surface);--app-line:var(--pf-line);background:radial-gradient(ellipse at 90% 0,color-mix(in srgb,var(--pf-main) 8%,transparent),transparent 42%)}
+.pf-coach-app .pf-coach-top{align-items:center}.pf-coach-app .pf-coach-top>a{display:inline-flex;align-items:center;gap:8px}
+.pf-coach-app .pf-coach-head{margin:17px 0 12px}
+.pf-coach-app .pf-coach-layout{align-items:start}
+.pf-coach-app .pf-coach-media{background:linear-gradient(145deg,color-mix(in srgb,var(--pf-main) 5%,var(--pf-surface)),var(--pf-surface));overflow:hidden}
+.pf-coach-app .pf-coach-main,.pf-coach-app .pf-coach-media,.pf-coach-app .pf-coach-tip{box-shadow:0 12px 32px rgba(17,48,29,.035)}
+.pf-coach-app .pf-coach-actions .pf-button{min-height:45px}
+.pf-coach-app .pf-coach-progressbar{height:7px}
+.pf-coach-app .pf-coach-tip{margin-top:14px}
+@media(max-width:768px){
+  .dashboard-layout-athlete .dashboard-main:has(.pf-coach-app){padding:0!important;overflow:visible}
+  .pf-coach-app{width:100%;max-width:100%;padding:14px 13px 25px}
+  .pf-coach-app .pf-coach-top{font-size:.7rem;gap:8px}
+  .pf-coach-app .pf-coach-top>span{font-size:.6rem;letter-spacing:.4px}
+  .pf-coach-app .pf-coach-head{margin:13px 0 12px;align-items:center;gap:8px}
+  .pf-coach-app .pf-coach-head h1{font-size:1.35rem;line-height:1.45;margin:4px 0}
+  .pf-coach-app .pf-coach-head p{font-size:.69rem;line-height:1.6}
+  .pf-coach-app .pf-coach-progress strong{font-size:1.15rem}
+  .pf-coach-app .pf-coach-progress span{font-size:.61rem}
+  .pf-coach-app .pf-coach-app-layout{display:flex;flex-direction:column;gap:0;margin-top:14px}
+  .pf-coach-app .pf-coach-main,.pf-coach-app .pf-coach-aside{display:contents}
+  .pf-coach-app .pf-coach-phase{order:1;margin:0 0 6px;padding:0 3px;font-size:.73rem}
+  .pf-coach-app #gd-exercise-title{order:2;font-size:1.45rem;line-height:1.4;margin:0 3px 7px}
+  .pf-coach-app #gd-exercise-notes{order:3;margin:0 3px 10px;font-size:.75rem;line-height:1.8}
+  .pf-coach-app .pf-coach-metrics{order:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}
+  .pf-coach-app .pf-coach-metrics>div{display:grid;justify-items:center;gap:3px;min-width:0;text-align:center;padding:9px 5px;border-radius:12px}
+  .pf-coach-app .pf-coach-metrics strong{font-size:.96rem}
+  .pf-coach-app .pf-coach-metrics span{font-size:.62rem;line-height:1.45}
+  .pf-coach-app #gd-coaching-media{order:5;scroll-margin-top:76px;padding:15px;border-radius:18px;margin-bottom:10px}
+  .pf-coach-app .pf-coach-media .pf-card-head{margin-bottom:9px}
+  .pf-coach-app .pf-coach-media .pf-card-head h2{font-size:1.05rem}
+  .pf-coach-app #gd-media{width:100%;overflow:hidden;border-radius:13px}
+  .pf-coach-app #gd-media video,.pf-coach-app #gd-media img,.pf-coach-app #gd-media iframe{display:block;width:100%;max-width:100%;max-height:clamp(220px,43vh,420px);object-fit:contain;aspect-ratio:16/10;border:0;border-radius:12px;background:#0e1712}
+  .pf-coach-app #gd-instructions{font-size:.76rem;line-height:1.85;white-space:pre-line}
+  .pf-coach-app .pf-coach-tip{order:6;display:block;padding:12px 15px;margin:0 0 10px;border-radius:15px;background:color-mix(in srgb,var(--pf-main) 5%,var(--pf-surface))}
+  .pf-coach-app .pf-coach-tip .pf-card-head h2{font-size:.88rem}
+  .pf-coach-app .pf-coach-tip p{font-size:.72rem;line-height:1.8;margin:8px 0}
+  .pf-coach-app .pf-coach-tip>small{font-size:.6rem;line-height:1.7}
+  .pf-coach-app .pf-coach-ai{order:7;padding:13px 15px;margin:0 0 10px;border-radius:15px}
+  .pf-coach-app #gd-rate-panel{order:8;margin:0 0 9px;padding:13px;border-radius:15px}
+  .pf-coach-app .pf-coach-display{order:9;position:sticky;bottom:calc(142px + env(safe-area-inset-bottom));z-index:45;display:flex;justify-content:center;align-items:center;padding:5px 8px;background:var(--pf-surface);border:1px solid var(--pf-line);border-radius:18px 18px 0 0;box-shadow:0 -8px 20px rgba(16,38,26,.045);margin-bottom:-1px}
+  .pf-coach-app .pf-timer-ring{width:88px;height:88px;aspect-ratio:1;flex:0 0 88px}
+  .pf-coach-app .pf-timer-ring>div{gap:1px}
+  .pf-coach-app .pf-timer-ring strong{font-size:1.1rem;line-height:1.2}
+  .pf-coach-app .pf-timer-ring small{font-size:.49rem;line-height:1.4}
+  .pf-coach-app[data-phase="running"] .pf-timer-ring,.pf-coach-app[data-phase="rest"] .pf-timer-ring{width:69px;height:69px;flex-basis:69px;transition:width .25s ease,height .25s ease}
+  .pf-coach-app .pf-coach-actions{order:10;position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:46;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;min-height:67px;padding:10px;border:1px solid var(--pf-line);border-radius:0 0 16px 16px;background:var(--pf-surface);box-shadow:0 12px 27px rgba(14,38,22,.1)}
+  .pf-coach-app .pf-coach-actions .pf-button,.pf-coach-app .pf-coach-actions form{flex:1;min-width:0}
+  .pf-coach-app .pf-coach-actions .pf-button{width:100%;min-height:44px;padding:10px;font-size:.76rem}
+  .pf-coach-app #gd-error{order:11;font-size:.72rem}
+  .pf-coach-app .pf-coach-safety{order:12;font-size:.68rem;line-height:1.75;padding:11px;margin:13px 0 0}
+}
+@media(max-width:360px){
+  .pf-coach-app{padding-inline:9px}.pf-coach-app .pf-coach-top>span{display:none}
+  .pf-coach-app .pf-coach-actions{gap:5px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){.pf-coach-app .pf-timer-ring{transition:none!important}}
