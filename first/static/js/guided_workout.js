@@ -3,6 +3,7 @@
   'use strict';
   const root = document.getElementById('guided-session');
   if (!root) return;
+  document.body.classList.add('gw-active-session');
 
   const el = id => document.getElementById(id);
   const exercises = JSON.parse(el('gd-exercises-data').textContent);
@@ -106,6 +107,7 @@
     visible(btn.save, !done && phase === 'rate');
     visible(btn.skip, !done && phase === 'rest');
     visible(el('gd-rate-panel'), !done && phase === 'rate');
+    visible(el('gd-rest-adjust'), !done && phase === 'rest');
     visible(el('gd-finish-form'), done);
     if (done) {
       el('gd-phase-label').textContent = 'همهٔ ست‌ها انجام شد';
@@ -236,6 +238,18 @@
     if (phase !== 'rest') return;
     clearTick(); clearClock(); current = pendingNext; phase = 'ready'; render();
   });
+  el('gd-rest-minus').addEventListener('click', () => adjustRest(-15));
+  el('gd-rest-plus').addEventListener('click', () => adjustRest(15));
+  function adjustRest(delta) {
+    if (phase !== 'rest') return;
+    const remaining = Math.max(0, (endsAt - Date.now()) / 1000);
+    const revised = Math.max(5, Math.ceil(remaining) + delta);
+    const elapsed = Math.max(0, totalSeconds - remaining);
+    totalSeconds = elapsed + revised;
+    endsAt = Date.now() + revised * 1000;
+    storeClock();
+    tick();
+  }
   window.addEventListener('pagehide', () => { if (phase === 'running' || phase === 'rest') storeClock(); });
   function restore() {
     try {
