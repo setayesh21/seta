@@ -104,7 +104,9 @@ class ProgramFlowTests(TestCase):
         self.assertEqual(len(charts['exercises']), 12)
         self.assertEqual(len(charts['weeks']), 12)
         self.assertEqual([level['selected'] for level in charts['levels']], [False, False, True])
-        self.assertContains(response, '۴ حرکت بیشتر') if False else self.assertContains(response, 'حرکت بیشتر')
+        self.assertContains(response, 'حرکت بیشتر')
+        self.assertContains(response, 'هفتهٔ بیشتر')
+        self.assertContains(response, 'جلسهٔ بیشتر')
 
     def test_login_required_and_get_is_read_only(self):
         response = self.client.post(self.add_url)
