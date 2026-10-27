@@ -270,3 +270,44 @@
  .pf-hero-v4 .pf-session-slot .pf-session-cell,
  .pf-hero-v4 .pf-session-day{transition:none!important}
 }
+
+/* v8: consistent staggered reveals for session headers, cards, and expanded movements. */
+@keyframes pf-session-arrive {
+  from { opacity:0; transform:translate3d(0,24px,0) scale(.985); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+@keyframes pf-movement-arrive {
+  from { opacity:0; transform:translate3d(0,13px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+/* Unlike the former transition, keyframes replay on every fresh page visit. */
+.pf-motion-on .pf-session-index .pf-reveal {
+  opacity:0;
+  transform:translate3d(0,24px,0);
+  transition:none;
+}
+.pf-motion-on .pf-session-index .pf-reveal.pf-in-view {
+  animation:pf-session-arrive .78s cubic-bezier(.22,1,.36,1) var(--pf-reveal-delay,0ms) both;
+}
+.pf-motion-on .pf-session-index .pf-reveal:focus-within {
+  animation:none!important;
+  opacity:1;
+  transform:none;
+}
+.pf-motion-on .pf-day[open] .pf-movement-entrance {
+  animation:pf-movement-arrive .53s cubic-bezier(.22,1,.36,1) var(--pf-movement-delay,0ms) both;
+}
+.pf-motion-on .pf-day[open] .pf-movements>.pf-empty {
+  animation:pf-movement-arrive .5s cubic-bezier(.22,1,.36,1) both;
+}
+@media(prefers-reduced-motion:reduce) {
+  .pf-page.pf-motion-on .pf-session-index .pf-reveal,
+  .pf-page.pf-motion-on .pf-session-index .pf-reveal.pf-in-view,
+  .pf-page.pf-motion-on .pf-day[open] .pf-movement-entrance,
+  .pf-page.pf-motion-on .pf-day[open] .pf-movements>.pf-empty {
+    animation:none!important;
+    transition:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}

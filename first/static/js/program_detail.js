@@ -10,24 +10,49 @@
   if (reducedMotion || !("IntersectionObserver" in window)) return;
 
   const reveals = Array.from(page.querySelectorAll(".pf-reveal"));
+  // Animate the rows that enter the viewport as a wave, not all at once.
+  // This also works when the browser restores scroll position on reload.
   const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("pf-in-view");
-      observer.unobserve(entry.target);
+    const incoming = entries
+      .filter(function (entry) { return entry.isIntersecting; })
+      .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+    incoming.forEach(function (entry, order) {
+      const element = entry.target;
+      if (element.closest(".pf-session-index")) {
+        const offset = element.classList.contains("pf-day") ? 95 : 0;
+        element.style.setProperty("--pf-reveal-delay", String(Math.min(order, 6) * 135 + offset) + "ms");
+      }
+      element.classList.add("pf-in-view");
+      observer.unobserve(element);
     });
-  }, { threshold: 0.08, rootMargin: "0px 0px -25px 0px" });
+  }, { threshold: 0.05, rootMargin: "0px 0px -15px 0px" });
 
-  reveals.forEach(function (element, index) {
-    // Stagger adjacent session rows, without delaying far-down content by page index.
-    if (element.classList.contains("pf-day")) {
-      const siblings = element.parentElement.querySelectorAll(".pf-day");
-      const position = Array.prototype.indexOf.call(siblings, element);
-      element.style.setProperty("--pf-reveal-delay", String(Math.min(position % 5, 4) * 65) + "ms");
-    }
-    observer.observe(element);
+  // Native details toggles replay the motion every time a session is opened.
+  // No extra click handler is needed; set delays once for each movement.
+  page.querySelectorAll(".pf-day").forEach(function (day) {
+    day.querySelectorAll(".pf-movement-entrance").forEach(function (movement, index) {
+      movement.style.setProperty("--pf-movement-delay", String(Math.min(index, 10) * 75) + "ms");
+    });
   });
+
+  reveals.forEach(function (element) { observer.observe(element); });
   page.classList.add("pf-motion-on");
+
+  // Back/forward cache restores the DOM with "in-view" still set.
+  // Reset entrance states so revisiting the page replays the reveal.
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted) return;
+    page.classList.remove("pf-motion-on");
+    reveals.forEach(function (element) {
+      element.classList.remove("pf-in-view");
+      observer.observe(element);
+    });
+    // Force the old animation state to end before starting it anew.
+    void page.offsetWidth;
+    window.requestAnimationFrame(function () {
+      page.classList.add("pf-motion-on");
+    });
+  });
 
   // Cycle *illustrative* weekly spacing without touching workout data or counts.
   // Two-cell and three-cell jumps alternate between "one day between" and

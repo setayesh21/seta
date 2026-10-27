@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ program.title }} | MyFit{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=7">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/program_flow.css' %}?v=8">{% endblock %}
 {% block content %}
 <main class="pf-page" dir="rtl">
   <nav class="pf-breadcrumb pf-reveal"><a href="{% url 'first:programs' %}"><i class="fa-solid fa-arrow-right"></i> همه برنامه‌ها</a><span>/</span><span>{{ program.title }}</span></nav>
@@ -148,7 +148,7 @@
         <summary><span class="pf-day-index">{{ forloop.counter|stringformat:"02d" }}</span><span class="pf-day-name"><strong>{{ day.title }}</strong><small>{{ day.focus|default:"تمرین ترکیبی" }}</small></span><span class="pf-day-duration"><i class="fa-regular fa-clock"></i> {{ day.estimated_minutes }} دقیقه</span><i class="fa-solid fa-chevron-down"></i></summary>
         <div class="pf-movements">
           {% for exercise in day.exercises.all %}
-          <article class="pf-movement"><div class="pf-movement-number">{{ forloop.counter|stringformat:"02d" }}</div><div class="pf-movement-info"><h3>{{ exercise.name }}</h3><p>{{ exercise.notes|default:"پیش از شروع، دامنهٔ حرکت را کنترل و فرم صحیح را حفظ کن. در صورت درد غیرمعمول حرکت را متوقف کن." }}</p></div><div class="pf-movement-dose"><span><strong>{{ exercise.sets }}</strong> ست</span><span><strong>{{ exercise.reps }}</strong> تکرار</span><span><strong>{{ exercise.rest_seconds }}</strong> ثانیه استراحت</span></div></article>
+          <article class="pf-movement pf-movement-entrance"><div class="pf-movement-number">{{ forloop.counter|stringformat:"02d" }}</div><div class="pf-movement-info"><h3>{{ exercise.name }}</h3><p>{{ exercise.notes|default:"پیش از شروع، دامنهٔ حرکت را کنترل و فرم صحیح را حفظ کن. در صورت درد غیرمعمول حرکت را متوقف کن." }}</p></div><div class="pf-movement-dose"><span><strong>{{ exercise.sets }}</strong> ست</span><span><strong>{{ exercise.reps }}</strong> تکرار</span><span><strong>{{ exercise.rest_seconds }}</strong> ثانیه استراحت</span></div></article>
           {% empty %}<p class="pf-empty">این جلسه هنوز حرکت ثبت‌شده‌ای ندارد.</p>{% endfor %}
         </div>
       </details>
@@ -157,4 +157,4 @@
   </section>
 </main>
 {% endblock %}
-{% block extra_js %}<script defer src="{% static 'js/program_detail.js' %}?v=7"></script>{% endblock %}
+{% block extra_js %}<script defer src="{% static 'js/program_detail.js' %}?v=8"></script>{% endblock %}
