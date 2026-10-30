@@ -1,698 +1,117 @@
 {% extends "base.html" %}
 {% load static %}
-
-{% block title %}
-    MyFit | تمرین کن، پیشرفت کن
-{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/home.css' %}">
-{% endblock %}
-
+{% block title %}MyFit — حرکت، به شیوهٔ تو{% endblock %}
 {% block content %}
-
-<!-- =========================================================
-     HERO
-========================================================= -->
-<section class="hero-section" id="hero">
-
-    <div class="hero-desktop">
-        <img
-            src="{% static 'images/hero-desktop-night.webp' %}"
-            alt="MyFit - برنامه تمرینی و تناسب اندام"
-            class="hero-image"
-        >
-
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
-            <span class="hero-label">MYFIT</span>
-
-            <h1>
-                امروز برای رسیدن به هدفت
-                <span>آماده‌ای؟</span>
-            </h1>
-
-            <p>
-                با برنامه تمرینی، تغذیه و راهنمایی متخصصان MyFit،
-                مسیر مناسب خودت را پیدا کن و قدم‌به‌قدم پیش برو.
-            </p>
-
-            <div class="hero-quick-links" aria-label="مسیرهای شروع MyFit">
-                <a href="{% url 'first:assessment' %}" class="hero-quick-card hero-quick-primary">
-                    <span class="hero-quick-icon"><i class="fa-solid fa-dumbbell"></i></span>
-                    <span class="hero-quick-copy">
-                        <strong>برنامه تمرینی می‌خوام</strong>
-                        <small>برنامه مناسب هدفت را پیدا کن</small>
-                    </span>
-                    <i class="fa-solid fa-arrow-left hero-quick-arrow" aria-hidden="true"></i>
-                </a>
-
-                <a href="{% url 'first:experts_page' %}" class="hero-quick-card">
-                    <span class="hero-quick-icon"><i class="fa-regular fa-user"></i></span>
-                    <span class="hero-quick-copy">
-                        <strong>متخصص می‌خوام</strong>
-                        <small>مربی یا متخصص مناسب خودت را ببین</small>
-                    </span>
-                    <i class="fa-solid fa-arrow-left hero-quick-arrow" aria-hidden="true"></i>
-                </a>
-
-                <a href="{% url 'first:programs' %}" class="hero-quick-card">
-                    <span class="hero-quick-icon"><i class="fa-solid fa-compass"></i></span>
-                    <span class="hero-quick-copy">
-                        <strong>نمی‌دونم از کجا شروع کنم</strong>
-                        <small>ارزیابی را شروع کن تا مسیرت مشخص شود</small>
-                    </span>
-                    <i class="fa-solid fa-arrow-left hero-quick-arrow" aria-hidden="true"></i>
-                </a>
-            </div>
-        </div>
+<section class="custo-hero-track" id="home">
+  <div class="custo-hero" data-scroll-hero>
+    <div class="custo-hero-grid" aria-hidden="true"></div>
+    <div class="custo-hero-photo" data-hero-photo>
+      <picture>
+        <source media="(max-width: 650px)" srcset="{% static 'images/hero-mobile.webp' %}">
+        <img src="{% static 'images/hero-desktop-night.webp' %}" alt="ورزشکاری در مسیر تناسب اندام" fetchpriority="high" width="1440" height="900">
+      </picture>
     </div>
-
-    <div class="hero-mobile">
-        <img
-            src="{% static 'images/hero-mobile.webp' %}"
-            alt="MyFit - برنامه تمرینی و تناسب اندام"
-            class="hero-image"
-        >
-
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
-            <span class="hero-label">MYFIT</span>
-
-            <h1>
-                امروز برای رسیدن به هدفت
-                <span>آماده‌ای؟</span>
-            </h1>
-
-            <p>
-                مسیر پیشرفتت رو با یک برنامه درست شروع کن.
-            </p>
-
-            <div class="hero-quick-links" aria-label="مسیرهای شروع MyFit">
-                <a href="{% url 'first:show_all' 'programs' %}" class="hero-quick-card hero-quick-primary">
-                    <span class="hero-quick-icon"><i class="fa-solid fa-dumbbell"></i></span>
-                    <span class="hero-quick-copy">
-                        <strong>برنامه تمرینی می‌خوام</strong>
-                        <small>برنامه مناسب هدفت را پیدا کن</small>
-                    </span>
-                    <i class="fa-solid fa-arrow-left hero-quick-arrow" aria-hidden="true"></i>
-                </a>
-
-                <a href="{% url 'first:show_all' 'experts' %}" class="hero-quick-card">
-                    <span class="hero-quick-icon"><i class="fa-regular fa-user"></i></span>
-                    <span class="hero-quick-copy">
-                        <strong>متخصص می‌خوام</strong>
-                        <small>مربی یا متخصص مناسب خودت را ببین</small>
-                    </span>
-                    <i class="fa-solid fa-arrow-left hero-quick-arrow" aria-hidden="true"></i>
-                </a>
-
-                <a href="{% url 'first:assessment' %}" class="hero-quick-card">
-                    <span class="hero-quick-icon"><i class="fa-solid fa-compass"></i></span>
-                    <span class="hero-quick-copy">
-                        <strong>نمی‌دونم از کجا شروع کنم</strong>
-                        <small>ارزیابی را شروع کن تا مسیرت مشخص شود</small>
-                    </span>
-                    <i class="fa-solid fa-arrow-left hero-quick-arrow" aria-hidden="true"></i>
-                </a>
-            </div>
-        </div>
+    <div class="custo-hero-top custo-container">
+      <div class="custo-hero-intro" data-hero-intro>
+        <span class="custo-eyebrow">01 / MYFIT — YOUR MOVEMENT</span>
+        <h1>برای هر هدف،<br>یک مسیر <em>واقعی.</em></h1>
+        <p>برنامهٔ تمرینی، همراهی متخصص و پیشرفتی که می‌توانی ببینی. این‌جا حرکت از تو شروع می‌شود.</p>
+        <a class="custo-underlink" href="#discover">کشف دنیای MyFit <span aria-hidden="true">↙</span></a>
+      </div>
+      <span class="custo-hero-index">حرکت / تمرین / زندگی</span>
     </div>
-
+    <div class="custo-hero-wordmark" aria-label="MYFIT" data-hero-wordmark>MYFIT<span>®</span></div>
+    <div class="custo-hero-scroll-label" data-hero-intro>برای کشف، اسکرول کن <span aria-hidden="true">↓</span></div>
+  </div>
 </section>
 
-
-<!-- =========================================================
-     GOALS
-========================================================= -->
-<!-- <section class="features-section">
-    <div class="container">
-
-        <div class="section-heading">
-            <span class="section-label">هدف تو چیه؟</span>
-            <h2>مسیر مناسب خودت رو انتخاب کن</h2>
-            <p>
-                هدفت رو مشخص کن تا راحت‌تر به برنامه تمرینی و مسیر مناسب برسی.
-            </p>
-        </div>
-
-        <div class="features-grid">
-
-            <article class="feature-card">
-                <div class="feature-icon">
-                    <i class="fa-solid fa-dumbbell"></i>
-                </div>
-                <h3>افزایش حجم</h3>
-                <p>برای عضله‌سازی، رشد عضلات و افزایش حجم با برنامه منظم.</p>
-                <a href="{% url 'first:assessment' %}" class="card-link">
-                    انتخاب هدف
-                    <i class="fa-solid fa-arrow-left"></i>
-                </a>
-            </article>
-
-            <article class="feature-card">
-                <div class="feature-icon">
-                    <i class="fa-solid fa-fire"></i>
-                </div>
-                <h3>چربی‌سوزی</h3>
-                <p>تمرین و تغذیه هماهنگ برای کاهش چربی و حفظ عضلات.</p>
-                <a href="{% url 'first:assessment' %}" class="card-link">
-                    انتخاب هدف
-                    <i class="fa-solid fa-arrow-left"></i>
-                </a>
-            </article>
-
-            <article class="feature-card">
-                <div class="feature-icon">
-                    <i class="fa-solid fa-bolt"></i>
-                </div>
-                <h3>افزایش قدرت</h3>
-                <p>برنامه‌ای برای بالا بردن قدرت، عملکرد و رکوردهای ورزشی.</p>
-                <a href="{% url 'first:assessment' %}" class="card-link">
-                    انتخاب هدف
-                    <i class="fa-solid fa-arrow-left"></i>
-                </a>
-            </article>
-
-            <article class="feature-card">
-                <div class="feature-icon">
-                    <i class="fa-solid fa-heart-pulse"></i>
-                </div>
-                <h3>تناسب اندام</h3>
-                <p>ترکیبی از تمرین‌های کاربردی برای بدن سالم‌تر و آماده‌تر.</p>
-                <a href="{% url 'first:assessment' %}" class="card-link">
-                    انتخاب هدف
-                    <i class="fa-solid fa-arrow-left"></i>
-                </a>
-            </article>
-
-        </div>
-    </div>
-</section> -->
-
-
-<!-- =========================================================
-     PERSONALIZED / POPULAR PROGRAMS
-========================================================= -->
-<section class="popular-programs-section" id="programs">
-    <div class="programs-grid">
-
-        {% for program in public_programs %}
-            <article class="program-card">
-
-                <div class="program-image-wrapper">
-                    <img
-                        src="{% static program.image %}"
-                        alt="{{ program.title }}"
-                        class="program-image"
-                        loading="lazy"
-                    >
-
-                    <span class="program-badge">
-                        {{ program.get_goal_display }}
-                    </span>
-                </div>
-
-                <div class="program-content">
-                    <span class="program-category">
-                        {{ program.get_goal_display }}
-                    </span>
-
-                    <h3>{{ program.title }}</h3>
-
-                    <p>
-                        {% if program.description %}
-                            {{ program.description|truncatewords:15 }}
-                        {% else %}
-                            جزئیات این برنامه را مشاهده کن.
-                        {% endif %}
-                    </p>
-
-                    <div class="program-meta">
-                        <span>
-                            <i class="fa-regular fa-calendar"></i>
-                            {{ program.sessions_per_week }} جلسه در هفته
-                        </span>
-
-                        <span>
-                            <i class="fa-regular fa-clock"></i>
-                            {{ program.duration_weeks }} هفته
-                        </span>
-                    </div>
-
-                    <a
-                        href="{% url 'first:public_program_detail' program.id %}"
-                        class="card-link"
-                    >
-                        مشاهده برنامه
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-
-            </article>
-        {% empty %}
-            <p class="programs-empty">
-                در حال حاضر برنامه‌ای برای نمایش وجود ندارد.
-            </p>
-        {% endfor %}
-
-        <!-- کارت پیدا کردن برنامه شخصی‌سازی‌شده -->
-        <article class="program-card">
-            <div class="program-image-wrapper">
-                <img
-                    src="{% static 'images/program-4.webp' %}"
-                    alt="پیدا کردن برنامه مناسب"
-                    class="program-image"
-                    loading="lazy"
-                >
-            </div>
-
-            <div class="program-content">
-                <span class="program-category">هنوز مطمئن نیستی؟</span>
-
-                <h3>برنامه مناسب خودت رو پیدا نکردی؟</h3>
-
-                <p>
-                    چند سؤال کوتاه جواب بده تا مسیر مناسب تو را پیدا کنیم.
-                </p>
-
-                <div class="program-meta">
-                    <span>
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        شخصی‌سازی‌شده
-                    </span>
-                    <span>
-                        <i class="fa-regular fa-clock"></i>
-                        چند دقیقه
-                    </span>
-                </div>
-
-                <a href="{% url 'first:programs' %}" class="card-link">
-                    پیدا کردن برنامه من
-                    <i class="fa-solid fa-arrow-left"></i>
-                </a>
-            </div>
-        </article>
-
-    </div>
-
+<section class="custo-statement custo-container" id="discover">
+  <div class="custo-side-label" data-reveal><span class="custo-eyebrow">02 / فلسفهٔ ما</span><span>یک رویکرد متفاوت<br>به تناسب اندام.</span></div>
+  <div class="custo-statement-copy" data-reveal>
+    <h2>قرار نیست برنامه‌ات را با زندگی هماهنگ کنی.<br><span>برنامه باید با تو هماهنگ شود.</span></h2>
+    <p>هدف، سطح آمادگی و سبک زندگی هر آدم متفاوت است. ما تمرین درست، راهنمای متخصص و ابزار پیگیری را در یک تجربهٔ ساده کنار هم آورده‌ایم.</p>
+    <a class="custo-underlink dark" href="{% url 'first:assessment' %}">مسیر شخصی من <span aria-hidden="true">↖</span></a>
+  </div>
 </section>
 
-
-<!-- =========================================================
-     QUICK START
-========================================================= -->
-<section class="how-it-works-section">
-    <div class="container">
-
-        <div class="section-heading">
-            <span class="section-label">شروع سریع</span>
-            <h2>برای شروع فقط یک قدم فاصله داری</h2>
-            <p>هدفت را مشخص کن، ارزیابی شو و مسیر مناسب خودت را بساز.</p>
-        </div>
-
-        <div class="steps-grid">
-
-            <article class="step-card">
-                <span class="step-number">01</span>
-                <div class="step-icon">
-                    <i class="fa-solid fa-bullseye"></i>
-                </div>
-                <h3>هدفت را انتخاب کن</h3>
-                <p>حجم، چربی‌سوزی، قدرت یا تناسب اندام؛ مسیرت را مشخص کن.</p>
-            </article>
-
-            <article class="step-card">
-                <span class="step-number">02</span>
-                <div class="step-icon">
-                    <i class="fa-solid fa-clipboard-check"></i>
-                </div>
-                <h3>ارزیابی شو</h3>
-                <p>سطح، شرایط، زمان و امکانات تمرینی‌ات را به ما بگو.</p>
-            </article>
-
-            <article class="step-card">
-                <span class="step-number">03</span>
-                <div class="step-icon">
-                    <i class="fa-solid fa-dumbbell"></i>
-                </div>
-                <h3>برنامه‌ات را بگیر</h3>
-                <p>بر اساس اطلاعاتت، مسیر تمرینی مناسب خودت را شروع کن.</p>
-            </article>
-
-            <article class="step-card">
-                <span class="step-number">04</span>
-                <div class="step-icon">
-                    <i class="fa-solid fa-arrow-trend-up"></i>
-                </div>
-                <h3>پیشرفتت را ببین</h3>
-                <p>تمرین‌ها و رکوردهایت را ثبت کن و روند پیشرفتت را دنبال کن.</p>
-            </article>
-
-        </div>
-    </div>
+<section class="custo-gallery-wrap" aria-label="تصاویر دنیای مای‌فیت">
+  <div class="custo-gallery-head custo-container"><span class="custo-eyebrow">03 / MADE FOR MOVEMENT</span><span>واقعی. انسانی. برای هر روز.</span></div>
+  <div class="custo-gallery" data-gallery>
+    <figure class="custo-gallery-card" data-reveal><img src="{% static 'images/programs/hero-day.webp' %}" alt="برنامه‌های ورزشی مای‌فیت" loading="lazy"><figcaption>01 — شروع مسیر</figcaption></figure>
+    <figure class="custo-gallery-card" data-reveal><img src="{% static 'images/experts/experts-hero-day.webp' %}" alt="همراهی مربیان متخصص" loading="lazy"><figcaption>02 — همراهی متخصص</figcaption></figure>
+    <figure class="custo-gallery-card" data-reveal><img src="{% static 'images/articles/articles-hero-day.webp' %}" alt="دانش و تجربهٔ تناسب اندام" loading="lazy"><figcaption>03 — یادگیری هر روز</figcaption></figure>
+  </div>
 </section>
 
-
-<!-- =========================================================
-     EXPERTS
-========================================================= -->
-<section class="experts-section">
-    <div class="container">
-
-        <div class="section-header-row">
-            <div class="section-heading">
-                <span class="section-label">متخصصان MyFit</span>
-                <h2>متخصص مناسب خودت را پیدا کن</h2>
-                <p>اگر ترجیح می‌دهی با یک متخصص پیش بروی، انتخابش را به خودت بسپار.</p>
-            </div>
-
-            <a href="{% url 'first:experts_all' %}" class="section-link">
-                مشاهده همه متخصصان
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
-        </div>
-
-        <div class="experts-grid">
-
-            {% for expert in featured_experts %}
-                <article class="expert-card">
-                    <div class="expert-image-wrapper">
-                        {% if expert.profile_image %}
-                            <img src="{{ expert.profile_image.url }}"
-                                 alt="{{ expert.user.first_name|default:expert.user.username }}"
-                                 class="expert-image">
-                        {% else %}
-                            <div class="expert-image"
-                                 style="display:flex;align-items:center;justify-content:center;font-size:48px;opacity:.5;">
-                                <i class="fa-solid fa-user-tie"></i>
-                            </div>
-                        {% endif %}
-                    </div>
-                    <div class="expert-content">
-                        <span class="expert-type">{{ expert.get_expert_type_display }}</span>
-                        <h3>{{ expert.user.first_name|default:expert.user.username }}</h3>
-                        <p>{{ expert.bio|default:"متخصص MyFit آماده همراهی با شماست."|truncatewords:12 }}</p>
-                        <div class="expert-meta">
-                            <span>
-                                <i class="fa-solid fa-star"></i>
-                                {% if expert.review_count > 0 %}{{ expert.rating }}{% else %}جدید{% endif %}
-                            </span>
-                            <span>
-                                <i class="fa-solid fa-users"></i>
-                                {{ expert.client_count|default:0 }} مراجع
-                            </span>
-                        </div>
-                        <a href="{% url 'first:expert_detail' expert.user.id %}" class="card-link">
-                            مشاهده پروفایل
-                            <i class="fa-solid fa-arrow-left"></i>
-                        </a>
-                    </div>
-                </article>
-            {% empty %}
-                <p class="dashboard-empty">هنوز متخصصی ثبت نشده است.</p>
-            {% endfor %}
-
-        </div>
+<section class="custo-feature-dark">
+  <div class="custo-container custo-feature-layout">
+    <div class="custo-feature-image" data-reveal><img src="{% static 'images/programs/featured-day.webp' %}" alt="تجربهٔ برنامهٔ تمرینی" loading="lazy"></div>
+    <div class="custo-feature-copy" data-reveal>
+      <span class="custo-eyebrow">04 / YOUR PLAN</span>
+      <h2>برنامه‌ای که<br>از تو شروع<br>می‌شود.</h2>
+      <p>فرقی نمی‌کند اولین قدمت را برمی‌داری یا برای هدف بعدی تمرین می‌کنی؛ برنامهٔ متناسب با خودت را پیدا کن.</p>
+      <a class="custo-pill" href="{% url 'first:programs' %}">کشف برنامه‌ها <span aria-hidden="true">↖</span></a>
     </div>
+  </div>
 </section>
 
-
-<!-- =========================================================
-     PROGRESS
-========================================================= -->
-<section class="progress-section">
-    <div class="container">
-
-        <div class="progress-wrapper">
-
-            <div class="progress-card">
-                <h3 class="progress-title">پیشرفت این هفته</h3>
-
-                <div class="progress-body">
-                    <div class="progress-ring-wrap">
-                        <div class="progress-ring" style="--percent: {{ weekly_progress_percent|default:0 }};">
-                            <span>{{ weekly_progress_percent|default:0 }}٪</span>
-                        </div>
-                        <p class="progress-goal">
-                            {% if is_personalized %}
-                                برنامه فعال تو
-                            {% else %}
-                                بعد از شروع برنامه اینجا نمایش داده می‌شود
-                            {% endif %}
-                        </p>
-                    </div>
-
-                    <div class="progress-stats-row">
-                        <div class="progress-stat">
-                            <i class="fa-solid fa-dumbbell"></i>
-                            <strong>{{ completed_count|default:0 }}</strong>
-                            <span>تمرین ثبت‌شده</span>
-                        </div>
-
-                        <div class="progress-stat">
-                            <i class="fa-solid fa-clock"></i>
-                            <strong>{{ total_hours|default:0 }}</strong>
-                            <span>ساعت تمرین</span>
-                        </div>
-
-                        <div class="progress-stat">
-                            <i class="fa-solid fa-chart-line"></i>
-                            <strong>{{ weekly_progress_percent|default:0 }}٪</strong>
-                            <span>پیشرفت هفتگی</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="progress-promo">
-                <img
-                    src="{% static 'images/progress-promo.jpg' %}"
-                    alt="شروع مسیر MyFit"
-                    class="progress-promo-image"
-                >
-                <div class="progress-promo-overlay">
-                    <p class="progress-promo-text">
-                        هر قدم کوچک
-                        <span>یک پیشرفت بزرگه.</span>
-                    </p>
-                    <span class="progress-promo-logo">MyFit</span>
-                </div>
-            </div>
-
-        </div>
+<section class="custo-process custo-container">
+  <div class="custo-section-head" data-reveal><span class="custo-eyebrow">05 / HOW IT WORKS</span><h2>پیشرفت،<br>قدم‌به‌قدم.</h2></div>
+  <div class="custo-process-layout">
+    <div class="custo-process-photo" data-process-photo><img src="{% static 'images/programs/finder-day.webp' %}" alt="تمرین و برنامه‌ریزی هوشمند" loading="lazy"></div>
+    <div class="custo-process-steps">
+      <article class="custo-process-step" data-step data-reveal><span class="custo-number">01.</span><div><h3>هدفت را مشخص کن.</h3><p>چند سؤال کوتاه دربارهٔ سطح، هدف و شرایطت؛ شروعی دقیق‌تر برای مسیر تو.</p><a class="custo-underlink dark" href="{% url 'first:assessment' %}">شروع ارزیابی ↖</a></div></article>
+      <article class="custo-process-step" data-step data-reveal><span class="custo-number">02.</span><div><h3>برنامهٔ خودت را پیدا کن.</h3><p>از بین برنامه‌های متنوع انتخاب کن و تمرین را با ریتم زندگی‌ات جلو ببر.</p><a class="custo-underlink dark" href="{% url 'first:programs' %}">دیدن برنامه‌ها ↖</a></div></article>
+      <article class="custo-process-step" data-step data-reveal><span class="custo-number">03.</span><div><h3>با متخصص همراه شو.</h3><p>کنار مربی و متخصص واقعی، مطمئن‌تر حرکت کن و سؤال‌هایت را بپرس.</p><a class="custo-underlink dark" href="{% url 'first:experts_page' %}">دیدن متخصصان ↖</a></div></article>
+      <article class="custo-process-step" data-step data-reveal><span class="custo-number">04.</span><div><h3>پیشرفتت را ببین.</h3><p>جلسه‌ها را ثبت کن، به خودت زمان بده و نتیجهٔ تلاش‌هایت را دنبال کن.</p><a class="custo-underlink dark" href="{% url 'first:signup' %}">ساخت حساب ↖</a></div></article>
     </div>
+  </div>
 </section>
 
-
-<!-- =========================================================
-     ARTICLES
-========================================================= -->
-<section class="articles-section">
-    <div class="container">
-
-        <div class="section-header-row">
-            <div class="section-heading">
-                <span class="section-label">دانش و آگاهی</span>
-                <h2>مقالات منتخب</h2>
-                <p>قبل از تمرین بهتر بدان؛ بعد بهتر عمل کن.</p>
-            </div>
-
-            <a href="{% url 'first:show_all' 'articles' %}" class="section-link">
-                همه مقالات
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
-        </div>
-
-        <div class="articles-grid">
-
-            <article class="article-card">
-                <img src="{% static 'images/article-1.webp' %}" alt="انتخاب برنامه تمرینی" class="article-image">
-                <div class="article-content">
-                    <span class="article-category">تمرین</span>
-                    <h3>چطور یک برنامه تمرینی مناسب انتخاب کنیم؟</h3>
-                    <a href="{% url 'first:article_detail_general' %}#article-00" class="card-link">
-                        مطالعه مقاله
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="article-card">
-                <img src="{% static 'images/article-2.webp' %}" alt="اهمیت خواب" class="article-image">
-                <div class="article-content">
-                    <span class="article-category">سبک زندگی</span>
-                    <h3>چرا خواب برای پیشرفت ورزشی مهم است؟</h3>
-                    <a href="{% url 'first:article_detail_general' %}#article-01" class="card-link">
-                        مطالعه مقاله
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="article-card">
-                <img src="{% static 'images/article-3.webp' %}" alt="تغذیه ورزشی" class="article-image">
-                <div class="article-content">
-                    <span class="article-category">تغذیه</span>
-                    <h3>برای عضله‌سازی واقعاً چه چیزی بخوریم؟</h3>
-                    <a href="{% url 'first:article_detail_general' %}#article-00" class="card-link">
-                        مطالعه مقاله
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </article>
-
-        </div>
+<section class="custo-programs-band">
+  <div class="custo-container">
+    <div class="custo-section-head" data-reveal><span class="custo-eyebrow">06 / FIND YOUR FIT</span><h2>برای هر بدن،<br>یک ماجراجویی.</h2><a href="{% url 'first:programs' %}" class="custo-underlink dark">همهٔ برنامه‌ها ↖</a></div>
+    <div class="custo-cards">
+      {% for program in public_programs|slice:":3" %}
+      <article class="custo-photo-card" data-reveal>
+        <a href="{% url 'first:public_program_detail' program.id %}">
+          {% if program.image %}<img src="{% static program.image %}" alt="{{ program.title }}" loading="lazy">{% else %}<img src="{% static 'images/program-1.webp' %}" alt="{{ program.title }}" loading="lazy">{% endif %}
+          <div class="custo-card-caption"><span>0{{ forloop.counter }} / {{ program.get_goal_display }}</span><span>↖</span></div>
+          <h3>{{ program.title }}</h3>
+          <p>{{ program.sessions_per_week }} جلسه در هفته · {{ program.duration_weeks }} هفته</p>
+        </a>
+      </article>
+      {% empty %}
+      <article class="custo-photo-card" data-reveal><a href="{% url 'first:programs' %}"><img src="{% static 'images/program-1.webp' %}" alt="برنامه تمرینی" loading="lazy"><div class="custo-card-caption"><span>01 / TRAIN</span><span>↖</span></div><h3>تمرین برای شروع</h3><p>مسیر خودت را بساز.</p></a></article>
+      <article class="custo-photo-card" data-reveal><a href="{% url 'first:programs' %}"><img src="{% static 'images/program-2.webp' %}" alt="تمرین قدرتی" loading="lazy"><div class="custo-card-caption"><span>02 / STRENGTH</span><span>↖</span></div><h3>قوی‌تر، هر روز</h3><p>تمرینی متناسب با هدف.</p></a></article>
+      <article class="custo-photo-card" data-reveal><a href="{% url 'first:programs' %}"><img src="{% static 'images/program-3.webp' %}" alt="تناسب اندام" loading="lazy"><div class="custo-card-caption"><span>03 / PROGRESS</span><span>↖</span></div><h3>پیشرفت پایدار</h3><p>حرکت با ریتم تو.</p></a></article>
+      {% endfor %}
     </div>
+  </div>
 </section>
 
-
-<!-- =========================================================
-     FAQ
-========================================================= -->
-<section class="features-section" id="faq">
-    <div class="container">
-
-        <div class="section-heading">
-            <span class="section-label">پرسش‌های مهم</span>
-            <h2>قبل از شروع شاید این‌ها را بپرسی</h2>
-            <p>جواب چند سؤال رایج را همین‌جا پیدا کن.</p>
-        </div>
-
-        <div class="features-grid">
-
-            <article class="feature-card">
-                <details>
-                    <summary>آیا برنامه برای سطح من مناسب است؟</summary>
-                    <p>بله. در ارزیابی، سطح تمرینی و شرایطت را مشخص می‌کنی تا مسیر مناسب‌تری برایت ساخته شود.</p>
-                </details>
-            </article>
-
-            <article class="feature-card">
-                <details>
-                    <summary>اگر تازه می‌خواهم ورزش را شروع کنم چه؟</summary>
-                    <p>لازم نیست از قبل حرفه‌ای باشی؛ سطح و تجربه‌ات را در ارزیابی مشخص کن و از همان‌جا شروع کن.</p>
-                </details>
-            </article>
-
-            <article class="feature-card">
-                <details>
-                    <summary>اگر فقط در خانه تمرین کنم چه؟</summary>
-                    <p>در ارزیابی محل تمرین و تجهیزات در دسترست را مشخص می‌کنی تا برنامه با شرایط واقعی تو هماهنگ شود.</p>
-                </details>
-            </article>
-
-            <article class="feature-card">
-                <details>
-                    <summary>می‌توانم از متخصص هم کمک بگیرم؟</summary>
-                    <p>بله. می‌توانی از بین متخصصان MyFit مربی یا متخصص تغذیه مناسب خودت را پیدا کنی.</p>
-                </details>
-            </article>
-
-        </div>
+<section class="custo-experts-band custo-container">
+  <div class="custo-split-copy">
+    <div data-reveal><span class="custo-eyebrow">07 / HUMAN CONNECTION</span><h2>همراهت،<br>یک آدم واقعی.</h2></div>
+    <div data-reveal><p>تجربه و دانش متخصصان MyFit کمک می‌کند تصمیم‌های دقیق‌تری بگیری و تنها جلو نروی.</p><a class="custo-underlink dark" href="{% url 'first:experts_page' %}">آشنایی با متخصصان ↖</a></div>
+  </div>
+  <div class="custo-experts-grid">
+    <div class="custo-expert-editorial" data-reveal><img src="{% static 'images/experts/experts-cta-day.webp' %}" alt="همراهی کارشناسان تناسب اندام" loading="lazy"></div>
+    <div class="custo-expert-list">
+    {% for expert in featured_experts|slice:":3" %}
+      <a class="custo-expert-row" href="{% url 'first:expert_detail' expert.user.id %}" data-reveal><span class="custo-number">0{{ forloop.counter }}</span><span><strong>{{ expert.user.first_name|default:expert.user.username }}</strong><small>{{ expert.get_expert_type_display }}</small></span><span aria-hidden="true">↖</span></a>
+    {% empty %}
+      <a class="custo-expert-row" href="{% url 'first:experts_page' %}" data-reveal><span class="custo-number">01</span><span><strong>مربیان ورزشی</strong><small>همراه برای مسیر تناسب اندام</small></span><span aria-hidden="true">↖</span></a>
+      <a class="custo-expert-row" href="{% url 'first:experts_page' %}" data-reveal><span class="custo-number">02</span><span><strong>متخصصان تغذیه</strong><small>برای سبک زندگی بهتر</small></span><span aria-hidden="true">↖</span></a>
+    {% endfor %}
     </div>
+  </div>
 </section>
 
-
-<!-- =========================================================
-     PROBLEM / SOLUTION
-========================================================= -->
-<section class="how-it-works-section" id="problem-solution">
-    <div class="container">
-
-        <div class="section-heading">
-            <span class="section-label">یک مشکل آشنای باشگاه</span>
-            <h2>می‌ری باشگاه، اما دقیقاً نمی‌دونی امروز چی تمرین کنی؟</h2>
-            <p>
-                لازم نیست هر روز بین حرکات، تعداد ست‌ها و برنامه‌های مختلف سردرگم باشی.
-                اطلاعاتت را به MyFit بده تا مسیر تمرینی مناسب خودت را بسازی.
-            </p>
-        </div>
-
-        <div class="steps-grid">
-            <article class="step-card">
-                <span class="step-number">01</span>
-                <div class="step-icon">
-                    <i class="fa-solid fa-clipboard-list"></i>
-                </div>
-                <h3>شرایطت را بگو</h3>
-                <p>هدفت، سطح، زمان، محل تمرین و تجهیزاتت را مشخص کن.</p>
-            </article>
-
-            <article class="step-card">
-                <span class="step-number">02</span>
-                <div class="step-icon">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                </div>
-                <h3>مسیرت را بساز</h3>
-                <p>اطلاعاتت برای ساخت یک برنامه متناسب با شرایطت استفاده می‌شود.</p>
-            </article>
-
-            <article class="step-card">
-                <span class="step-number">03</span>
-                <div class="step-icon">
-                    <i class="fa-solid fa-calendar-check"></i>
-                </div>
-                <h3>برنامه‌ات را بگیر</h3>
-                <p>برنامه تمرینی‌ات را دریافت کن و از همان جلسه اول شروع کن.</p>
-            </article>
-
-            <article class="step-card">
-                <span class="step-number">04</span>
-                <div class="step-icon">
-                    <i class="fa-solid fa-chart-line"></i>
-                </div>
-                <h3>پیشرفتت را دنبال کن</h3>
-                <p>تمرین‌هایت را ثبت کن و مسیر پیشرفتت را قابل مشاهده نگه دار.</p>
-            </article>
-        </div>
-
-        <div class="section-heading">
-            <a href="{% url 'first:assessment' %}" class="btn btn-primary">
-                برنامه من را بساز
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
-        </div>
-
-    </div>
+<section class="custo-last-feature">
+  <div class="custo-container custo-last-layout">
+    <div data-reveal><span class="custo-eyebrow">08 / NEVER STOP LEARNING</span><h2>فراتر از<br>تمرین.</h2><p>در مجلهٔ MyFit دربارهٔ تمرین، تغذیه و سبک زندگی بیشتر یاد بگیر.</p><a class="custo-pill" href="{% url 'first:articles' %}">ورود به مجله ↖</a></div>
+    <div class="custo-last-image" data-reveal><img src="{% static 'images/articles/articles-hero-day.webp' %}" alt="مجلهٔ تناسب اندام مای‌فیت" loading="lazy"></div>
+  </div>
 </section>
-
-
-<!-- =========================================================
-     FINAL CTA
-========================================================= -->
-<section class="cta-section">
-    <div class="container">
-        <div class="cta-content">
-            <span class="section-label">MYFIT</span>
-            <h2>هر تغییر از یک قدم شروع میشه.</h2>
-            <p>هدفت را مشخص کن و مسیر مناسب خودت را با MyFit شروع کن.</p>
-            <a href="{% url 'first:assessment' %}" class="btn btn-primary">
-                شروع مسیر من
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
-        </div>
-    </div>
-</section>
-
-
-<!-- =========================================================
-     BACK TO TOP
-========================================================= -->
-<button
-    type="button"
-    id="back-to-top"
-    class="back-to-top"
-    aria-label="بازگشت به بالا"
-    title="بازگشت به بالا"
->
-    <i class="fa-solid fa-arrow-up"></i>
-</button>
-
-{% endblock %}
-
-{% block extra_js %}
-<script src="{% static 'js/home.js' %}"></script>
 {% endblock %}
