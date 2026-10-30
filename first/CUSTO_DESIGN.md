@@ -27,3 +27,13 @@ Source: user-provided Custo Style Reference and https://custo.io/ (reviewed 2026
 
 ## Existing application
 Django URLs, authentication forms and CSRF, profile data, program detail links, expert links and dashboard content remain integrated. Legacy deep pages keep backend-specific markup and receive shared surface styling; they are not claimed to be pixel-identical replicas of the Custo public landing.
+
+
+## Motion revision — cinematic scroll (2026-10-30)
+The earlier CSS-variable parallax lacked a time-linked motion sequence. The homepage now uses GSAP ScrollTrigger with a pinned, scrubbed hero timeline and a pinned horizontal gallery on desktop. Scroll distance directly controls photo zoom, wordmark scale and displacement, copy exit, canvas color transition and the next chapter title. Subsequent imagery uses clip-mask reveal and scale scrubbing. The multi-step process tracks the active row as it crosses the reading line.
+
+- Pin sequences require the public GSAP 3.12.5 core and ScrollTrigger runtime loaded via jsDelivr. No source code or assets have been copied from Custo.
+- Offline/CDN failure: original native-scroll CSS-variable parallax and IntersectionObserver reveals are used, with functioning menus, authentication visibility and filters.
+- Mobile: native document scroll, short parallax; photo gallery stays touch-scrollable rather than pinned.
+- Reduced motion: GSAP effects disabled and CSS reveals suppressed.
+- Source caveat: full source JavaScript of custo.io was not publicly accessible for inspection in this chat; fidelity is an implementation of the observed visual/motion grammar, not an audited reproduction of its proprietary code.

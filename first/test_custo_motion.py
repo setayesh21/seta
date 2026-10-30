@@ -36,7 +36,7 @@ class CustoMotionDesignTests(SimpleTestCase):
         for token in ["#9ea29f", "#4b514d", "#d8d8d8", "prefers-reduced-motion", ".custo-hero-track"]:
             with self.subTest(token=token):
                 self.assertIn(token, css)
-        for feature in ["requestAnimationFrame", "IntersectionObserver", "--hero-p", "aria-expanded"]:
+        for feature in ["requestAnimationFrame", "IntersectionObserver", "--hero-p", "aria-expanded", "ScrollTrigger", "scrub:", "pin: hero", "pin: galleryShell", "gsap.timeline"]:
             with self.subTest(feature=feature):
                 self.assertIn(feature, js)
 
@@ -55,3 +55,6 @@ class CustoMotionDesignTests(SimpleTestCase):
         homepage = get_template("index.html").template.source
         self.assertIn("hero-desktop-night.webp", homepage)
         self.assertIn("data-scroll-hero", homepage)
+        self.assertIn("data-hero-outro", homepage)
+        shared = get_template("base.html").template.source
+        self.assertIn("ScrollTrigger.min.js", shared)

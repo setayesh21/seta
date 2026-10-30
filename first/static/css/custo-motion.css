@@ -293,3 +293,135 @@ body.custo-site .custo-listing-card[hidden]{display:none!important}
  body.custo-site .dashboard-sidebar{top:72px}
  body.custo-site .dashboard-main{padding:20px!important}
 }
+
+/* ----------------------------------------------------
+   CINEMATIC SCROLL CHOREOGRAPHY — GSAP progressive mode
+   Rules only apply when GSAP/ScrollTrigger successfully load.
+   The original native/CSS experience remains the fallback.
+   ---------------------------------------------------- */
+body.motion-gsap.is-home .custo-hero-track{
+  height:100svh;
+  min-height:640px;
+}
+body.motion-gsap.is-home .custo-hero{
+  position:relative;
+  top:auto;
+}
+body.motion-gsap.is-home .custo-hero-photo{
+  transform:none;
+  will-change:transform,opacity;
+}
+body.motion-gsap.is-home .custo-hero-wordmark{
+  transform:none;
+  will-change:transform,opacity;
+}
+body.motion-gsap.is-home .custo-hero-intro,
+body.motion-gsap.is-home .custo-hero-scroll-label{
+  opacity:1;
+  transform:none;
+  will-change:transform,opacity;
+}
+.custo-hero-outro{
+  position:absolute;
+  left:max(32px,calc((100vw - 1280px)/2));
+  bottom:15vh;
+  z-index:6;
+  color:#000;
+  pointer-events:none;
+  text-align:left;
+  direction:ltr;
+  opacity:0;
+}
+.custo-hero-outro span{
+  font:500 clamp(44px,7vw,116px)/1.05 'DM Sans',sans-serif!important;
+  letter-spacing:-.065em;
+  display:block;
+}
+.custo-hero-outro small{
+  font:400 14px/1.5 'DM Sans',sans-serif!important;
+  display:block;
+  margin-top:22px;
+}
+body.motion-gsap.is-home .custo-gallery-wrap{
+  min-height:100svh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  flex-direction:column;
+  padding-block:clamp(75px,10vh,140px);
+}
+body.motion-gsap.is-home .custo-gallery{
+  direction:ltr;
+  display:flex;
+  flex-wrap:nowrap;
+  overflow:visible;
+  width:max-content;
+  max-width:none;
+  margin:0;
+  padding-inline:max(32px,calc((100vw - 1280px)/2));
+  gap:24px;
+  transform:translate3d(0,0,0);
+  will-change:transform;
+}
+body.motion-gsap.is-home .custo-gallery-card{
+  flex:0 0 min(56vw,720px);
+  width:min(56vw,720px);
+  margin-top:0!important;
+  transform:none;
+  opacity:1;
+}
+body.motion-gsap.is-home .custo-gallery-card img{
+  height:min(58vh,620px);
+  object-fit:cover;
+  width:100%;
+}
+body.motion-gsap.is-home .custo-gallery-head{
+  margin-bottom:28px;
+}
+body.motion-gsap.is-home .custo-gallery-card figcaption{
+  font-family:'DM Sans',var(--custo-font),sans-serif;
+}
+body.motion-gsap.is-home .custo-feature-image{
+  will-change:clip-path;
+}
+body.motion-gsap.is-home .custo-feature-image img,
+body.motion-gsap.is-home .custo-process-photo img{
+  will-change:transform;
+}
+@media(max-width:800px){
+  body.motion-gsap.is-home .custo-hero-track{
+    height:145svh;
+    min-height:820px;
+  }
+  body.motion-gsap.is-home .custo-hero{
+    position:sticky;
+    top:0;
+  }
+  body.motion-gsap.is-home .custo-gallery-wrap{
+    min-height:0;
+    display:block;
+    overflow:visible;
+    padding-bottom:var(--custo-space);
+  }
+  body.motion-gsap.is-home .custo-gallery{
+    direction:rtl;
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    width:calc(100% - 36px);
+    padding:0 0 10px;
+    margin-inline:auto;
+  }
+  body.motion-gsap.is-home .custo-gallery-card{
+    flex:0 0 78%;
+    width:78%;
+    scroll-snap-align:start;
+  }
+  body.motion-gsap.is-home .custo-gallery-card img{height:380px}
+  .custo-hero-outro{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  body.motion-gsap.is-home .custo-hero-track{height:100svh;min-height:640px}
+  .custo-hero-outro{display:none}
+}
