@@ -66,16 +66,16 @@
       </div>
       <div class="mf-showcase-row" data-showcase-row="programs">
         {% for program in public_programs|slice:":3" %}
-        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:public_program_detail' program.id %}">
+        <a class="mf-showcase-card" data-reveal href="{% url 'first:public_program_detail' program.id %}">
           <div class="mf-showcase-media">{% if program.image and program.image != 'images/program-default.webp' %}<img src="{% static program.image %}" alt="{{ program.title }}" loading="lazy">{% else %}<img src="{% static 'images/program-1.webp' %}" alt="{{ program.title }}" loading="lazy">{% endif %}<span class="mf-photo-action" aria-hidden="true">↖</span></div>
           <span class="mf-card-meta">0{{ forloop.counter }} / {{ program.get_goal_display }}</span>
           <strong>{{ program.title }}</strong>
           <small>{{ program.sessions_per_week }} جلسه در هفته · {{ program.duration_weeks }} هفته</small>
         </a>
         {% empty %}
-        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-01-day.webp' %}" alt="برنامهٔ تمرینی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">01 / TRAINING</span><strong>از همین امروز</strong><small>برنامهٔ متناسب با هدف تو</small></a>
-        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-02-day.webp' %}" alt="تمرین قدرتی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">02 / STRENGTH</span><strong>قوی‌تر هر روز</strong><small>با ریتم شخصی تو</small></a>
-        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-03-day.webp' %}" alt="تمرین تناسب اندام" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">03 / PROGRESS</span><strong>پیشرفت پایدار</strong><small>حرکت مرحله‌به‌مرحله</small></a>
+        <a class="mf-showcase-card" data-reveal href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-01-day.webp' %}" alt="برنامهٔ تمرینی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">01 / TRAINING</span><strong>از همین امروز</strong><small>برنامهٔ متناسب با هدف تو</small></a>
+        <a class="mf-showcase-card" data-reveal href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-02-day.webp' %}" alt="تمرین قدرتی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">02 / STRENGTH</span><strong>قوی‌تر هر روز</strong><small>با ریتم شخصی تو</small></a>
+        <a class="mf-showcase-card" data-reveal href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-03-day.webp' %}" alt="تمرین تناسب اندام" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">03 / PROGRESS</span><strong>پیشرفت پایدار</strong><small>حرکت مرحله‌به‌مرحله</small></a>
         {% endfor %}
       </div>
 
@@ -85,16 +85,16 @@
       </div>
       <div class="mf-showcase-row mf-showcase-row-experts" data-showcase-row="experts">
         {% for expert in featured_experts|slice:":3" %}
-        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:expert_detail' expert.user.id %}">
+        <a class="mf-showcase-card" data-reveal href="{% url 'first:expert_detail' expert.user.id %}">
           <div class="mf-showcase-media">{% if expert.profile_image %}<img src="{{ expert.profile_image.url }}" alt="{{ expert.user.first_name|default:expert.user.username }}" loading="lazy">{% else %}<img src="{% static 'images/expert-1.webp' %}" alt="مربی MyFit" loading="lazy">{% endif %}<span class="mf-photo-action" aria-hidden="true">↖</span></div>
           <span class="mf-card-meta">0{{ forloop.counter }} / {{ expert.get_expert_type_display }}</span>
           <strong>{{ expert.user.first_name|default:expert.user.username }}</strong>
           <small>{{ expert.experience_years|default:0 }} سال تجربه</small>
         </a>
         {% empty %}
-        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-1.webp' %}" alt="مربی ورزشی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">01 / COACH</span><strong>مربیان ورزشی</strong><small>برای تمرینی مطمئن‌تر</small></a>
-        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-2.webp' %}" alt="متخصص تغذیه" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">02 / NUTRITION</span><strong>متخصصان تغذیه</strong><small>برای زندگی سالم‌تر</small></a>
-        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-3.webp' %}" alt="متخصص فیتنس" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">03 / FITNESS</span><strong>همراهان مسیر تو</strong><small>از اولین قدم</small></a>
+        <a class="mf-showcase-card" data-reveal href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-1.webp' %}" alt="مربی ورزشی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">01 / COACH</span><strong>مربیان ورزشی</strong><small>برای تمرینی مطمئن‌تر</small></a>
+        <a class="mf-showcase-card" data-reveal href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-2.webp' %}" alt="متخصص تغذیه" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">02 / NUTRITION</span><strong>متخصصان تغذیه</strong><small>برای زندگی سالم‌تر</small></a>
+        <a class="mf-showcase-card" data-reveal href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-3.webp' %}" alt="متخصص فیتنس" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">03 / FITNESS</span><strong>همراهان مسیر تو</strong><small>از اولین قدم</small></a>
         {% endfor %}
       </div>
     </div>
