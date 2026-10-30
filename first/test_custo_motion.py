@@ -58,3 +58,5 @@ class CustoMotionDesignTests(SimpleTestCase):
         self.assertIn("data-hero-outro", homepage)
         shared = get_template("base.html").template.source
         self.assertIn("ScrollTrigger.min.js", shared)
+        self.assertIn("lenis.min.js", shared)
+        self.assertIn("smoothTick = time => smooth.raf(time * 1000)", js)

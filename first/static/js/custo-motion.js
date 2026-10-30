@@ -143,6 +143,27 @@
 
     gsap.set(wordmark, { xPercent: -50, yPercent: 0, x: 0, y: 0, scale: 1 });
     gsap.set(photo, { x: 0, yPercent: 0, scale: 1.08 });
+    // Lenis provides the missing soft inertial scroll, synchronised to
+    // ScrollTrigger's single animation ticker. It is optional and desktop-only.
+    let smooth = null;
+    let smoothTick = null;
+    if (window.Lenis && gsap.ticker) {
+      try {
+        smooth = new window.Lenis({
+          autoRaf: false, lerp: 0.11, smoothWheel: true,
+          syncTouch: false, anchors: true, allowNestedScroll: true
+        });
+        smooth.on("scroll", ScrollTrigger.update);
+        smoothTick = time => smooth.raf(time * 1000);
+        gsap.ticker.add(smoothTick);
+        gsap.ticker.lagSmoothing(0);
+      } catch (error) {
+        // Native scrolling remains fully functional if Lenis is blocked.
+        if (smooth) smooth.destroy();
+        smooth = null;
+        smoothTick = null;
+      }
+    }
     if (outro) gsap.set(outro, { autoAlpha: 0, y: 90 });
     const scene = gsap.timeline({
       defaults: { ease: "none" },
@@ -210,6 +231,8 @@
     }
 
     return () => {
+      if (smoothTick) gsap.ticker.remove(smoothTick);
+      if (smooth) smooth.destroy();
       if (hero) hero.style.removeProperty("--hero-p");
     };
   });

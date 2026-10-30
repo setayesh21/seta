@@ -37,3 +37,6 @@ The earlier CSS-variable parallax lacked a time-linked motion sequence. The home
 - Mobile: native document scroll, short parallax; photo gallery stays touch-scrollable rather than pinned.
 - Reduced motion: GSAP effects disabled and CSS reveals suppressed.
 - Source caveat: full source JavaScript of custo.io was not publicly accessible for inspection in this chat; fidelity is an implementation of the observed visual/motion grammar, not an audited reproduction of its proprietary code.
+
+### Smooth scroll integration
+On desktop home views with motion allowed, Lenis 1.3.27 optionally provides wheel inertia. It runs on the GSAP ticker (seconds converted to milliseconds) and emits position updates to ScrollTrigger; no competing requestAnimationFrame loop. It respects native touch and reduced motion. Failure to load Lenis never disables the pinned GSAP timeline or native navigation.

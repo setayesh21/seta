@@ -425,3 +425,6 @@ body.motion-gsap.is-home .custo-process-photo img{
   body.motion-gsap.is-home .custo-hero-track{height:100svh;min-height:640px}
   .custo-hero-outro{display:none}
 }
+/* Lenis smooth wheel scroll shares GSAP's ticker; don't layer CSS scrolling. */
+html.lenis,html.lenis body{scroll-behavior:auto!important}
+html.lenis [data-lenis-prevent]{overscroll-behavior:contain}
