@@ -67,7 +67,7 @@
       <div class="mf-showcase-row" data-tilt-row="programs">
         {% for program in public_programs|slice:":3" %}
         <a class="mf-showcase-card" data-tilt-card href="{% url 'first:public_program_detail' program.id %}">
-          <div class="mf-showcase-media">{% if program.image %}<img src="{% static program.image %}" alt="{{ program.title }}" loading="lazy">{% else %}<img src="{% static 'images/program-1.webp' %}" alt="{{ program.title }}" loading="lazy">{% endif %}<span class="mf-photo-action" aria-hidden="true">↖</span></div>
+          <div class="mf-showcase-media">{% if program.image and program.image != 'images/program-default.webp' %}<img src="{% static program.image %}" alt="{{ program.title }}" loading="lazy">{% else %}<img src="{% static 'images/program-1.webp' %}" alt="{{ program.title }}" loading="lazy">{% endif %}<span class="mf-photo-action" aria-hidden="true">↖</span></div>
           <span class="mf-card-meta">0{{ forloop.counter }} / {{ program.get_goal_display }}</span>
           <strong>{{ program.title }}</strong>
           <small>{{ program.sessions_per_week }} جلسه در هفته · {{ program.duration_weeks }} هفته</small>
