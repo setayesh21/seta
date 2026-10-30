@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'css/custo-motion.css' %}?v=landing10">
+<link rel="stylesheet" href="{% static 'css/custo-motion.css' %}?v=landing11">
 {% endblock %}
 {% block content %}
 <div class="landing-custo">
@@ -64,18 +64,18 @@
         <div><span class="mf-index">A / TRAINING</span><h3>برنامه‌های تمرینی</h3></div>
         <a href="{% url 'first:programs' %}" class="mf-arrow-link">دیدن همهٔ برنامه‌ها <span aria-hidden="true">↖</span></a>
       </div>
-      <div class="mf-showcase-row" data-tilt-row="programs">
+      <div class="mf-showcase-row" data-showcase-row="programs">
         {% for program in public_programs|slice:":3" %}
-        <a class="mf-showcase-card" data-tilt-card href="{% url 'first:public_program_detail' program.id %}">
+        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:public_program_detail' program.id %}">
           <div class="mf-showcase-media">{% if program.image and program.image != 'images/program-default.webp' %}<img src="{% static program.image %}" alt="{{ program.title }}" loading="lazy">{% else %}<img src="{% static 'images/program-1.webp' %}" alt="{{ program.title }}" loading="lazy">{% endif %}<span class="mf-photo-action" aria-hidden="true">↖</span></div>
           <span class="mf-card-meta">0{{ forloop.counter }} / {{ program.get_goal_display }}</span>
           <strong>{{ program.title }}</strong>
           <small>{{ program.sessions_per_week }} جلسه در هفته · {{ program.duration_weeks }} هفته</small>
         </a>
         {% empty %}
-        <a class="mf-showcase-card" data-tilt-card href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-01-day.webp' %}" alt="برنامهٔ تمرینی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">01 / TRAINING</span><strong>از همین امروز</strong><small>برنامهٔ متناسب با هدف تو</small></a>
-        <a class="mf-showcase-card" data-tilt-card href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-02-day.webp' %}" alt="تمرین قدرتی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">02 / STRENGTH</span><strong>قوی‌تر هر روز</strong><small>با ریتم شخصی تو</small></a>
-        <a class="mf-showcase-card" data-tilt-card href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-03-day.webp' %}" alt="تمرین تناسب اندام" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">03 / PROGRESS</span><strong>پیشرفت پایدار</strong><small>حرکت مرحله‌به‌مرحله</small></a>
+        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-01-day.webp' %}" alt="برنامهٔ تمرینی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">01 / TRAINING</span><strong>از همین امروز</strong><small>برنامهٔ متناسب با هدف تو</small></a>
+        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-02-day.webp' %}" alt="تمرین قدرتی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">02 / STRENGTH</span><strong>قوی‌تر هر روز</strong><small>با ریتم شخصی تو</small></a>
+        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:programs' %}"><div class="mf-showcase-media"><img src="{% static 'images/programs/cards/program-03-day.webp' %}" alt="تمرین تناسب اندام" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">03 / PROGRESS</span><strong>پیشرفت پایدار</strong><small>حرکت مرحله‌به‌مرحله</small></a>
         {% endfor %}
       </div>
 
@@ -83,18 +83,18 @@
         <div><span class="mf-index">B / GUIDANCE</span><h3>متخصصان کنار تو</h3></div>
         <a href="{% url 'first:experts_page' %}" class="mf-arrow-link">دیدن همهٔ متخصصان <span aria-hidden="true">↖</span></a>
       </div>
-      <div class="mf-showcase-row mf-showcase-row-experts" data-tilt-row="experts">
+      <div class="mf-showcase-row mf-showcase-row-experts" data-showcase-row="experts">
         {% for expert in featured_experts|slice:":3" %}
-        <a class="mf-showcase-card" data-tilt-card href="{% url 'first:expert_detail' expert.user.id %}">
+        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:expert_detail' expert.user.id %}">
           <div class="mf-showcase-media">{% if expert.profile_image %}<img src="{{ expert.profile_image.url }}" alt="{{ expert.user.first_name|default:expert.user.username }}" loading="lazy">{% else %}<img src="{% static 'images/expert-1.webp' %}" alt="مربی MyFit" loading="lazy">{% endif %}<span class="mf-photo-action" aria-hidden="true">↖</span></div>
           <span class="mf-card-meta">0{{ forloop.counter }} / {{ expert.get_expert_type_display }}</span>
           <strong>{{ expert.user.first_name|default:expert.user.username }}</strong>
           <small>{{ expert.experience_years|default:0 }} سال تجربه</small>
         </a>
         {% empty %}
-        <a class="mf-showcase-card" data-tilt-card href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-1.webp' %}" alt="مربی ورزشی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">01 / COACH</span><strong>مربیان ورزشی</strong><small>برای تمرینی مطمئن‌تر</small></a>
-        <a class="mf-showcase-card" data-tilt-card href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-2.webp' %}" alt="متخصص تغذیه" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">02 / NUTRITION</span><strong>متخصصان تغذیه</strong><small>برای زندگی سالم‌تر</small></a>
-        <a class="mf-showcase-card" data-tilt-card href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-3.webp' %}" alt="متخصص فیتنس" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">03 / FITNESS</span><strong>همراهان مسیر تو</strong><small>از اولین قدم</small></a>
+        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-1.webp' %}" alt="مربی ورزشی" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">01 / COACH</span><strong>مربیان ورزشی</strong><small>برای تمرینی مطمئن‌تر</small></a>
+        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-2.webp' %}" alt="متخصص تغذیه" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">02 / NUTRITION</span><strong>متخصصان تغذیه</strong><small>برای زندگی سالم‌تر</small></a>
+        <a class="mf-showcase-card" data-showcase-card href="{% url 'first:experts_page' %}"><div class="mf-showcase-media"><img src="{% static 'images/expert-3.webp' %}" alt="متخصص فیتنس" loading="lazy"><span class="mf-photo-action" aria-hidden="true">↖</span></div><span class="mf-card-meta">03 / FITNESS</span><strong>همراهان مسیر تو</strong><small>از اولین قدم</small></a>
         {% endfor %}
       </div>
     </div>
@@ -126,20 +126,54 @@
     </div>
   </section>
 
-  <!-- 06 / Knowledge, with real articles where available. -->
-  <section class="mf-journal mf-container" aria-labelledby="mf-journal-title">
-    <div class="mf-journal-heading" data-reveal><div><span class="mf-eyebrow">06 / LEARN SOMETHING NEW</span><h2 id="mf-journal-title">فراتر از تمرین.</h2></div><a href="{% url 'first:articles' %}" class="mf-arrow-link">رفتن به مجله <span aria-hidden="true">↖</span></a></div>
-    <div class="mf-journal-layout">
-      <a href="{% url 'first:articles' %}" class="mf-journal-photo" data-image-reveal><img src="{% static 'images/articles/articles-hero-day.webp' %}" alt="سبک زندگی و دانش تناسب اندام" loading="lazy"><span>KNOW MORE. MOVE BETTER. <span aria-hidden="true">↖</span></span></a>
-      <div class="mf-journal-items">
+  <!-- 06 / Journal: a distinct photographic strip, never FAQ-style text rows. -->
+  <section class="mf-journal" id="journal" aria-labelledby="mf-journal-title">
+    <div class="mf-container">
+      <div class="mf-journal-top" data-reveal>
+        <span class="mf-eyebrow">06 / LEARN SOMETHING NEW</span>
+        <div class="mf-journal-heading">
+          <div>
+            <h2 id="mf-journal-title">فراتر از <em>تمرین.</em></h2>
+            <p>تغذیه، ریکاوری و سبک زندگی؛ برای حرکت بهتر، هر روز یک چیز تازه یاد بگیر.</p>
+          </div>
+          <a href="{% url 'first:articles' %}" class="mf-arrow-link">همهٔ مطالب مجله <span aria-hidden="true">↖</span></a>
+        </div>
+      </div>
+      <div class="mf-journal-track" aria-label="منتخب مجلهٔ MyFit" data-journal-track>
         {% for article in articles|slice:":3" %}
-        <a href="{% url 'first:article_detail_by_slug' article.slug %}" class="mf-journal-item" data-reveal><span class="mf-card-meta">0{{ forloop.counter }} / {{ article.category|default:"MYFIT JOURNAL" }}</span><strong>{{ article.title }}</strong><span class="mf-journal-item-arrow" aria-hidden="true">↖</span></a>
+        <a href="{% url 'first:article_detail_by_slug' article.slug %}" class="mf-journal-card" data-reveal>
+          <div class="mf-journal-card-image">
+            {% if article.hero_image_day %}
+            <img src="{% static article.hero_image_day %}" alt="{{ article.title }}" loading="lazy">
+            {% elif forloop.counter == 1 %}
+            <img src="{% static 'images/articles/article-01-day.webp' %}" alt="{{ article.title }}" loading="lazy">
+            {% elif forloop.counter == 2 %}
+            <img src="{% static 'images/articles/article-02-day.webp' %}" alt="{{ article.title }}" loading="lazy">
+            {% else %}
+            <img src="{% static 'images/articles/article-03-day.webp' %}" alt="{{ article.title }}" loading="lazy">
+            {% endif %}
+            <span class="mf-journal-card-open" aria-hidden="true">↖</span>
+          </div>
+          <span class="mf-journal-card-kicker">0{{ forloop.counter }} / {{ article.category|default:"MYFIT JOURNAL" }}</span>
+          <strong>{{ article.title }}</strong>
+          <span class="mf-journal-card-read">خواندن مقاله <span aria-hidden="true">↖</span></span>
+        </a>
         {% empty %}
-        <a href="{% url 'first:article_detail_general' %}#article-01" class="mf-journal-item" data-reveal><span class="mf-card-meta">01 / TRAINING</span><strong>چطور تمرین را به یک عادت تبدیل کنیم؟</strong><span class="mf-journal-item-arrow" aria-hidden="true">↖</span></a>
-        <a href="{% url 'first:article_detail_general' %}#article-02" class="mf-journal-item" data-reveal><span class="mf-card-meta">02 / RECOVERY</span><strong>استراحت، بخش مهم پیشرفت است.</strong><span class="mf-journal-item-arrow" aria-hidden="true">↖</span></a>
-        <a href="{% url 'first:article_detail_general' %}#article-00" class="mf-journal-item" data-reveal><span class="mf-card-meta">03 / NUTRITION</span><strong>تغذیه‌ای که به تمرینت کمک می‌کند.</strong><span class="mf-journal-item-arrow" aria-hidden="true">↖</span></a>
+        <a href="{% url 'first:article_detail_general' %}#article-01" class="mf-journal-card" data-reveal>
+          <div class="mf-journal-card-image"><img src="{% static 'images/articles/article-01-day.webp' %}" alt="آموزش تمرین" loading="lazy"><span class="mf-journal-card-open" aria-hidden="true">↖</span></div>
+          <span class="mf-journal-card-kicker">01 / TRAINING</span><strong>چطور تمرین را به یک عادت تبدیل کنیم؟</strong><span class="mf-journal-card-read">خواندن مقاله <span aria-hidden="true">↖</span></span>
+        </a>
+        <a href="{% url 'first:article_detail_general' %}#article-02" class="mf-journal-card" data-reveal>
+          <div class="mf-journal-card-image"><img src="{% static 'images/articles/article-02-day.webp' %}" alt="ریکاوری پس از تمرین" loading="lazy"><span class="mf-journal-card-open" aria-hidden="true">↖</span></div>
+          <span class="mf-journal-card-kicker">02 / RECOVERY</span><strong>استراحت، بخش مهم پیشرفت است.</strong><span class="mf-journal-card-read">خواندن مقاله <span aria-hidden="true">↖</span></span>
+        </a>
+        <a href="{% url 'first:article_detail_general' %}#article-00" class="mf-journal-card" data-reveal>
+          <div class="mf-journal-card-image"><img src="{% static 'images/articles/article-03-day.webp' %}" alt="تغذیهٔ ورزشی" loading="lazy"><span class="mf-journal-card-open" aria-hidden="true">↖</span></div>
+          <span class="mf-journal-card-kicker">03 / NUTRITION</span><strong>تغذیه‌ای که به تمرینت کمک می‌کند.</strong><span class="mf-journal-card-read">خواندن مقاله <span aria-hidden="true">↖</span></span>
+        </a>
         {% endfor %}
       </div>
+      <p class="mf-journal-hint">یاد بگیر. تمرین کن. بهتر شو. <span aria-hidden="true">↗</span></p>
     </div>
   </section>
 
@@ -148,10 +182,10 @@
     <div class="mf-container mf-faq-layout">
       <div class="mf-faq-intro" data-reveal><span class="mf-eyebrow">07 / GOOD TO KNOW</span><h2 id="mf-faq-title">هنوز سؤالی<br>داری؟</h2><p>قبل از شروع، جواب چند سؤال مهم را اینجا می‌خوانی.</p><a href="{% url 'first:assessment' %}" class="mf-arrow-link">آماده‌ای شروع کنی؟ <span aria-hidden="true">↖</span></a></div>
       <div class="mf-faq-list">
-        <details class="mf-faq-item" data-reveal><summary><span>01</span>آیا برنامه برای سطح من مناسب است؟<i aria-hidden="true">+</i></summary><p>بله. در ارزیابی، سطح تمرینی و شرایطت را مشخص می‌کنی تا مسیر مناسب‌تری برایت ساخته شود.</p></details>
-        <details class="mf-faq-item" data-reveal><summary><span>02</span>اگر تازه می‌خواهم ورزش را شروع کنم چه؟<i aria-hidden="true">+</i></summary><p>لازم نیست از قبل حرفه‌ای باشی؛ سطح و تجربه‌ات را در ارزیابی مشخص کن و از همان‌جا شروع کن.</p></details>
-        <details class="mf-faq-item" data-reveal><summary><span>03</span>اگر فقط در خانه تمرین کنم چه؟<i aria-hidden="true">+</i></summary><p>در ارزیابی محل تمرین و تجهیزات در دسترست را مشخص می‌کنی تا برنامه با شرایط واقعی تو هماهنگ شود.</p></details>
-        <details class="mf-faq-item" data-reveal><summary><span>04</span>می‌توانم از متخصص هم کمک بگیرم؟<i aria-hidden="true">+</i></summary><p>بله. می‌توانی از بین متخصصان MyFit مربی یا متخصص تغذیه مناسب خودت را پیدا کنی.</p></details>
+        <details class="mf-faq-item" data-reveal><summary><span>01</span>آیا برنامه برای سطح من مناسب است؟<span class="mf-faq-toggle" aria-hidden="true"></span></summary><p>بله. در ارزیابی، سطح تمرینی و شرایطت را مشخص می‌کنی تا مسیر مناسب‌تری برایت ساخته شود.</p></details>
+        <details class="mf-faq-item" data-reveal><summary><span>02</span>اگر تازه می‌خواهم ورزش را شروع کنم چه؟<span class="mf-faq-toggle" aria-hidden="true"></span></summary><p>لازم نیست از قبل حرفه‌ای باشی؛ سطح و تجربه‌ات را در ارزیابی مشخص کن و از همان‌جا شروع کن.</p></details>
+        <details class="mf-faq-item" data-reveal><summary><span>03</span>اگر فقط در خانه تمرین کنم چه؟<span class="mf-faq-toggle" aria-hidden="true"></span></summary><p>در ارزیابی محل تمرین و تجهیزات در دسترست را مشخص می‌کنی تا برنامه با شرایط واقعی تو هماهنگ شود.</p></details>
+        <details class="mf-faq-item" data-reveal><summary><span>04</span>می‌توانم از متخصص هم کمک بگیرم؟<span class="mf-faq-toggle" aria-hidden="true"></span></summary><p>بله. می‌توانی از بین متخصصان MyFit مربی یا متخصص تغذیه مناسب خودت را پیدا کنی.</p></details>
       </div>
     </div>
   </section>
@@ -165,5 +199,5 @@
 {% block extra_js %}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="{% static 'js/custo-motion.js' %}?v=landing10" defer></script>
+<script src="{% static 'js/custo-motion.js' %}?v=landing11" defer></script>
 {% endblock %}
