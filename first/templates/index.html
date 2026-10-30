@@ -1,7 +1,15 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}MyFit — حرکت، به شیوهٔ تو{% endblock %}
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/custo-motion.css' %}?v=landing7">
+{% endblock %}
 {% block content %}
+<div class="landing-custo">
+  <div class="custo-entrance" aria-hidden="true"><span class="custo-entrance-wordmark">MYFIT<sup>®</sup></span><span class="custo-entrance-progress"></span></div>
 <section class="custo-hero-track" id="home">
   <div class="custo-hero" data-scroll-hero>
     <div class="custo-hero-grid" aria-hidden="true"></div>
@@ -35,12 +43,45 @@
   </div>
 </section>
 
-<section class="custo-gallery-wrap" aria-label="تصاویر دنیای مای‌فیت">
-  <div class="custo-gallery-head custo-container"><span class="custo-eyebrow">03 / MADE FOR MOVEMENT</span><span>واقعی. انسانی. برای هر روز.</span></div>
-  <div class="custo-gallery" data-gallery>
-    <figure class="custo-gallery-card" data-reveal><img src="{% static 'images/programs/hero-day.webp' %}" alt="برنامه‌های ورزشی مای‌فیت" loading="lazy"><figcaption>01 — شروع مسیر</figcaption></figure>
-    <figure class="custo-gallery-card" data-reveal><img src="{% static 'images/experts/experts-hero-day.webp' %}" alt="همراهی مربیان متخصص" loading="lazy"><figcaption>02 — همراهی متخصص</figcaption></figure>
-    <figure class="custo-gallery-card" data-reveal><img src="{% static 'images/articles/articles-hero-day.webp' %}" alt="دانش و تجربهٔ تناسب اندام" loading="lazy"><figcaption>03 — یادگیری هر روز</figcaption></figure>
+<section class="custo-gallery-wrap" aria-label="گالری برنامه‌ها و متخصصان MyFit" data-tilt-gallery>
+  <div class="custo-gallery-head custo-container">
+    <span class="custo-eyebrow">03 / MADE FOR MOVEMENT</span>
+    <span>برای هر مسیر، یک برنامه و یک همراه.</span>
+  </div>
+  <div class="custo-gallery-story custo-container">
+    <div class="custo-gallery-story-header">
+      <div><span class="custo-eyebrow">01 / TRAINING</span><h2>حرکت خودت را پیدا کن.</h2></div>
+      <a href="{% url 'first:programs' %}" class="custo-underlink dark">همهٔ برنامه‌ها ↖</a>
+    </div>
+    <div class="custo-tilt-row custo-tilt-row-programs" data-tilt-row="programs">
+      {% for program in public_programs|slice:":3" %}
+      <a class="custo-tilt-card" data-tilt-card href="{% url 'first:public_program_detail' program.id %}">
+        {% if program.image %}<img src="{% static program.image %}" alt="{{ program.title }}" loading="lazy">{% else %}<img src="{% static 'images/program-1.webp' %}" alt="{{ program.title }}" loading="lazy">{% endif %}
+        <span class="custo-tilt-meta">0{{ forloop.counter }} — {{ program.get_goal_display }}</span><strong>{{ program.title }}</strong><small>{{ program.sessions_per_week }} جلسه در هفته</small>
+      </a>
+      {% empty %}
+      <a class="custo-tilt-card" data-tilt-card href="{% url 'first:programs' %}"><img src="{% static 'images/program-1.webp' %}" alt="برنامه تمرینی" loading="lazy"><span class="custo-tilt-meta">01 — TRAIN</span><strong>شروع تمرین</strong><small>متناسب با هدف تو</small></a>
+      <a class="custo-tilt-card" data-tilt-card href="{% url 'first:programs' %}"><img src="{% static 'images/program-2.webp' %}" alt="تمرین قدرتی" loading="lazy"><span class="custo-tilt-meta">02 — STRENGTH</span><strong>قدرت و آمادگی</strong><small>با ریتم خودت</small></a>
+      <a class="custo-tilt-card" data-tilt-card href="{% url 'first:programs' %}"><img src="{% static 'images/program-3.webp' %}" alt="تناسب اندام" loading="lazy"><span class="custo-tilt-meta">03 — PROGRESS</span><strong>پیشرفت پایدار</strong><small>قدم به قدم</small></a>
+      {% endfor %}
+    </div>
+    <div class="custo-gallery-story-header custo-gallery-story-header-experts">
+      <div><span class="custo-eyebrow">02 / EXPERTS</span><h2>تنها حرکت نکن.</h2></div>
+      <a href="{% url 'first:experts_page' %}" class="custo-underlink dark">همهٔ متخصصان ↖</a>
+    </div>
+    <div class="custo-tilt-row custo-tilt-row-experts" data-tilt-row="experts">
+      {% for expert in featured_experts|slice:":3" %}
+      <a class="custo-tilt-card" data-tilt-card href="{% url 'first:expert_detail' expert.user.id %}">
+        {% if expert.profile_image %}<img src="{{ expert.profile_image.url }}" alt="{{ expert.user.first_name|default:expert.user.username }}" loading="lazy">{% else %}<img src="{% static 'images/expert-1.webp' %}" alt="متخصص MyFit" loading="lazy">{% endif %}
+        <span class="custo-tilt-meta">0{{ forloop.counter }} — {{ expert.get_expert_type_display }}</span><strong>{{ expert.user.first_name|default:expert.user.username }}</strong><small>{{ expert.experience_years|default:0 }} سال تجربه</small>
+      </a>
+      {% empty %}
+      <a class="custo-tilt-card" data-tilt-card href="{% url 'first:experts_page' %}"><img src="{% static 'images/expert-1.webp' %}" alt="متخصص" loading="lazy"><span class="custo-tilt-meta">01 — COACH</span><strong>مربیان ورزشی</strong><small>همراه تمرین تو</small></a>
+      <a class="custo-tilt-card" data-tilt-card href="{% url 'first:experts_page' %}"><img src="{% static 'images/expert-2.webp' %}" alt="متخصص" loading="lazy"><span class="custo-tilt-meta">02 — EXPERT</span><strong>متخصصان تغذیه</strong><small>برای زندگی سالم‌تر</small></a>
+      <a class="custo-tilt-card" data-tilt-card href="{% url 'first:experts_page' %}"><img src="{% static 'images/expert-3.webp' %}" alt="متخصص" loading="lazy"><span class="custo-tilt-meta">03 — SUPPORT</span><strong>همراهی واقعی</strong><small>مسیر پیشرفت تو</small></a>
+      {% endfor %}
+    </div>
+    <p class="custo-gallery-hint">حرکت کن؛ انتخاب با توست. <span aria-hidden="true">↓</span></p>
   </div>
 </section>
 
@@ -115,4 +156,11 @@
     <div class="custo-last-image" data-reveal><img src="{% static 'images/articles/articles-hero-day.webp' %}" alt="مجلهٔ تناسب اندام مای‌فیت" loading="lazy"></div>
   </div>
 </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="{% static 'js/custo-motion.js' %}?v=landing7"></script>
 {% endblock %}
