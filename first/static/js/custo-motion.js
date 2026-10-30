@@ -1,114 +1,114 @@
-/* MyFit landing-only motion. Shared main-branch UI scripts remain untouched. */
+/* MYFIT / homepage-only motion. Native scrolling, photo parallax, restrained reveals.
+   Imported exclusively by first/templates/index.html; does not affect other pages. */
 (() => {
   "use strict";
-  const landing = document.querySelector(".landing-custo");
-  if (!landing) return; // No animations, listeners or side effects on other pages.
+  const root = document.querySelector(".landing-custo");
+  if (!root) return;
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const hero = landing.querySelector("[data-scroll-hero]");
-  const heroTrack = landing.querySelector(".custo-hero-track");
-  const heroPhoto = hero && hero.querySelector("[data-hero-photo] img");
-  // All hero layers follow the same scroll but with distinct depth and damping.
-  // The photographed image keeps its original 0.22 ratio and 0.10 easing.
-  const heroLagLayers = Array.from(landing.querySelectorAll("[data-hero-lag]")).map(element => {
+  const hero = root.querySelector("[data-hero-track]");
+  const photo = hero && hero.querySelector("[data-hero-photo] img");
+  const frame = hero && hero.querySelector("[data-hero-photo]");
+  const layers = Array.from(root.querySelectorAll("[data-hero-lag]")).map(element => {
     const type = element.dataset.heroLag;
-    const speed = { copy: .10, stamp: .14, wordmark: .075, number: .10, scroll: .045 };
-    const ease = { copy: .085, stamp: .065, wordmark: .055, number: .07, scroll: .08 };
-    return { element, speed: speed[type] || .08, ease: ease[type] || .07, target: 0, current: 0 };
+    return {
+      element,
+      speed: {copy: .23, wordmark: .30, label: .18, scroll: .21}[type] || .18,
+      ease: {copy: .085, wordmark: .063, label: .090, scroll: .075}[type] || .08,
+      current: 0,
+      target: 0
+    };
   });
-  const gallery = landing.querySelector("[data-tilt-gallery]");
-  const programs = Array.from(landing.querySelectorAll('[data-tilt-row="programs"] [data-tilt-card]'));
-  const experts = Array.from(landing.querySelectorAll('[data-tilt-row="experts"] [data-tilt-card]'));
-  const bounded = value => Math.max(0, Math.min(1, value));
-  let rafWaiting = false;
-
-  // The hero scrolls normally. Only the photograph moves at a slightly slower
-  // rate: the user scrolls 100px, the image catches up by roughly 22px.
-  // Interpolating the image transform (not the page scroll) creates the delayed,
-  // weighty feeling while keeping the photograph visually inside its hero frame.
+  const rows = Array.from(root.querySelectorAll("[data-tilt-row]")).map(row => ({
+    row, cards: Array.from(row.querySelectorAll("[data-tilt-card]"))
+  }));
+  const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
   let photoTarget = 0;
   let photoCurrent = 0;
-  let photoAnimating = false;
-  let galleryFramePending = false;
+  let moving = false;
+  let rafPending = false;
+  let galleryManagedByGsap = false;
 
-  function drawPhotoLag() {
+  // Keep the user-approved photographic motion unchanged:
+  // 0.22px parallax displacement per 1px of document scroll,
+  // 10% catch-up per frame. Layers use stronger, different ratios.
+  function measureHero() {
+    if (!hero || reduced.matches) return;
+    const rect = hero.getBoundingClientRect();
+    const scroll = clamp(-rect.top, 0, Math.max(1, rect.height));
+    photoTarget = scroll * .22;
+    if (frame && window.innerWidth <= 800) {
+      photoTarget = Math.min(photoTarget, frame.clientHeight * .38);
+    }
+    const mobile = window.innerWidth <= 800;
+    layers.forEach(layer => {
+      const cap = layer.element.dataset.heroLag === "wordmark" ? 105 : 82;
+      layer.target = mobile ? Math.min(scroll * layer.speed, cap) : scroll * layer.speed;
+    });
+    if (!moving) {
+      moving = true;
+      window.requestAnimationFrame(paintHero);
+    }
+  }
+  function paintHero() {
     if (reduced.matches) {
-      photoAnimating = false;
+      moving = false;
       return;
     }
-    let stillMoving = false;
-    if (heroPhoto) {
-      // Original, user-approved image behaviour: 22% scroll ratio, 10% catch-up.
-      photoCurrent += (photoTarget - photoCurrent) * 0.10;
-      if (Math.abs(photoTarget - photoCurrent) < 0.12) photoCurrent = photoTarget;
-      heroPhoto.style.setProperty("--photo-lag", photoCurrent.toFixed(2) + "px");
-      if (Math.abs(photoTarget - photoCurrent) > 0.12) stillMoving = true;
+    let needsNextFrame = false;
+    if (photo) {
+      photoCurrent += (photoTarget - photoCurrent) * .10;
+      if (Math.abs(photoTarget - photoCurrent) < .12) photoCurrent = photoTarget;
+      photo.style.setProperty("--photo-lag", photoCurrent.toFixed(2) + "px");
+      if (Math.abs(photoTarget - photoCurrent) >= .12) needsNextFrame = true;
     }
-    heroLagLayers.forEach(layer => {
+    layers.forEach(layer => {
       layer.current += (layer.target - layer.current) * layer.ease;
-      if (Math.abs(layer.target - layer.current) < 0.12) layer.current = layer.target;
+      if (Math.abs(layer.target - layer.current) < .12) layer.current = layer.target;
       layer.element.style.setProperty("--hero-lag-y", layer.current.toFixed(2) + "px");
-      if (Math.abs(layer.target - layer.current) > 0.12) stillMoving = true;
+      if (Math.abs(layer.target - layer.current) >= .12) needsNextFrame = true;
     });
-    if (stillMoving) {
-      window.requestAnimationFrame(drawPhotoLag);
-    } else {
-      photoAnimating = false;
-    }
+    if (needsNextFrame) window.requestAnimationFrame(paintHero);
+    else moving = false;
   }
-  function syncPhotoTarget() {
-    if (!heroTrack || reduced.matches) return;
-    const rect = heroTrack.getBoundingClientRect();
-    const height = Math.max(1, rect.height);
-    const relativeScroll = bounded(-rect.top / height) * height;
 
-    // The original photographic lag is unchanged on desktop.
-    photoTarget = relativeScroll * .22;
-    // Long mobile hero layouts have a shorter image frame: clamp the
-    // travel within the image's 90%-overscanned, overflow-hidden mask.
-    if (heroPhoto && window.innerWidth <= 760) {
-      const frame = heroPhoto.closest(".custo-hero-photo");
-      if (frame) photoTarget = Math.min(photoTarget, frame.clientHeight * .39);
-    }
-
-    heroLagLayers.forEach(layer => {
-      // All layers lag after the photo in their own depth plane, instead of
-      // pinning the entire hero or blocking document scroll.
-      layer.target = relativeScroll * layer.speed;
+  // The card rows make a short, subtle tilt during normal vertical scrolling.
+  // No pinned scene, horizontal displacement or forced completion.
+  function paintNativeTilt() {
+    if (galleryManagedByGsap || reduced.matches) return;
+    rows.forEach(({row, cards}, rowIndex) => {
+      const rect = row.getBoundingClientRect();
+      const t = clamp((window.innerHeight * .89 - rect.top) /
+        Math.max(1, window.innerHeight * .55 + rect.height), 0, 1);
+      cards.forEach((card, i) => {
+        const dir = (i % 2 === 0 ? -1 : 1) * (rowIndex ? -1 : 1);
+        const phase = Math.sin(t * Math.PI);
+        const x = dir * phase * 13;
+        const y = (i % 2 ? 7 : -7) * phase;
+        const deg = dir * phase * (3.4 + i * .35);
+        card.style.transform = "translate3d(" + x.toFixed(2) + "px," +
+          y.toFixed(2) + "px,0) rotate(" + deg.toFixed(2) + "deg)";
+      });
     });
-    if (!photoAnimating) {
-      photoAnimating = true;
-      window.requestAnimationFrame(drawPhotoLag);
-    }
   }
-  function updateGalleryFallback() {
-    galleryFramePending = false;
-    if (!gallery || reduced.matches || landing.classList.contains("has-gsap")) return;
-    const rect = gallery.getBoundingClientRect();
-    const t = bounded((window.innerHeight - rect.top) / Math.max(1, rect.height + window.innerHeight));
-    programs.forEach((card, i) => {
-      const k = t * (i % 2 === 0 ? -1 : 1);
-      card.style.transform = "translate3d(" + (k * 14).toFixed(2) + "px," + (-t * 9).toFixed(2) + "px,0) rotate(" + (k * 4).toFixed(2) + "deg)";
-    });
-    experts.forEach((card, i) => {
-      const k = t * (i % 2 === 0 ? 1 : -1);
-      card.style.transform = "translate3d(" + (k * 12).toFixed(2) + "px," + (t * 7).toFixed(2) + "px,0) rotate(" + (k * 4).toFixed(2) + "deg)";
-    });
+  function frameScroll() {
+    rafPending = false;
+    measureHero();
+    paintNativeTilt();
   }
   function onScroll() {
-    syncPhotoTarget();
-    if (!galleryFramePending) {
-      galleryFramePending = true;
-      window.requestAnimationFrame(updateGalleryFallback);
-    }
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(frameScroll);
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, {passive: true});
+  window.addEventListener("resize", onScroll, {passive: true});
   onScroll();
 
-  function fallbackReveal() {
-    if (reduced.matches || !("IntersectionObserver" in window)) return;
-    landing.classList.add("js-reveal");
+  // CSS hides only elements observed by this real IntersectionObserver.
+  if (!reduced.matches && "IntersectionObserver" in window) {
+    const reveal = Array.from(root.querySelectorAll("[data-reveal]"));
+    root.classList.add("js-reveal");
     const observer = new IntersectionObserver((entries, self) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -116,101 +116,67 @@
           self.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "0px 0px -20px 0px", threshold: .08 });
-    landing.querySelectorAll("[data-reveal]").forEach(node => {
-      node.classList.add("will-reveal");
-      observer.observe(node);
+    }, {threshold: .08, rootMargin: "0px 0px -22px 0px"});
+    reveal.forEach(element => {
+      element.classList.add("will-reveal");
+      observer.observe(element);
     });
   }
 
-  const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
-  if (reduced.matches || !gsap || !ScrollTrigger) {
-    fallbackReveal();
-    return;
+  const steps = Array.from(root.querySelectorAll("[data-step]"));
+  if (steps.length && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          steps.forEach(step => step.classList.toggle("is-active", step === entry.target));
+        }
+      });
+    }, {rootMargin: "-12% 0px -64% 0px", threshold: 0});
+    steps.forEach(step => observer.observe(step));
   }
 
+  const gsap = window.gsap;
+  const ScrollTrigger = window.ScrollTrigger;
+  if (reduced.matches || !gsap || !ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
-  landing.classList.add("has-gsap");
-  const mm = gsap.matchMedia();
-  const desktop = "(min-width: 1025px) and (prefers-reduced-motion: no-preference)";
-  const touchLayout = "(max-width: 1024px) and (prefers-reduced-motion: no-preference)";
-  const anyMotion = "(prefers-reduced-motion: no-preference)";
+  galleryManagedByGsap = true;
 
-  mm.add(desktop, () => {
-    // Deliberately no GSAP pin or scrub on the hero: photo-only lag is driven
-    // above with a damped requestAnimationFrame loop, even if GSAP is absent.
-    // A short two-row tilt, not a long horizontal scrub or hidden first card.
-    if (gallery) {
-      const all = programs.concat(experts);
-      const pinFits = gallery.offsetHeight <= window.innerHeight * .94;
-      const sequence = gsap.timeline({
-        defaults: { ease: "none" },
+  // Lightweight horizontal card tilt. Each group is driven by its own short
+  // viewport window; no duplicated content, no pin and no scroll hijacking.
+  rows.forEach(({row, cards}, rowIndex) => {
+    cards.forEach((card, i) => {
+      const dir = (i % 2 === 0 ? -1 : 1) * (rowIndex ? -1 : 1);
+      const distance = 11 + i * 2;
+      gsap.fromTo(card, {x: 0, y: 0, rotation: 0}, {
+        x: dir * distance, y: i % 2 ? 7 : -8,
+        rotation: dir * (3.4 + i * .35),
+        ease: "none",
         scrollTrigger: {
-          id: "myfit-two-rows-tilt",
-          trigger: gallery,
-          start: pinFits ? "top top+=68" : "top 80%",
-          end: () => "+=" + Math.round(window.innerHeight * .55),
-          pin: pinFits ? gallery : false,
-          pinSpacing: true,
-          scrub: .65,
-          anticipatePin: 1,
+          trigger: row,
+          start: "top 92%",
+          end: "bottom 45%",
+          scrub: .7,
           invalidateOnRefresh: true
         }
       });
-      // Translate no more than 22px, rotate up to 5 degrees. Every card starts fully visible.
-      all.forEach((card, i) => {
-        const polarity = i % 2 === 0 ? -1 : 1;
-        const invert = i >= programs.length ? -1 : 1;
-        sequence.to(card, {
-          x: polarity * invert * (13 + i % 3 * 4),
-          y: i % 2 ? 9 : -12,
-          rotation: polarity * invert * (3.2 + i % 3 * .85),
-          duration: .46
-        }, .10);
-        sequence.to(card, {
-          x: polarity * invert * 5,
-          y: 0,
-          rotation: polarity * invert * .6,
-          duration: .36
-        }, .58);
-      });
-    }
-  });
-
-  mm.add(touchLayout, () => {
-    // The same damped photo-only parallax is active on mobile. Keep touch
-    // scrolling native and leave the existing short gallery tilt intact.
-    if (gallery) {
-      programs.concat(experts).forEach((card, i) => {
-        gsap.fromTo(card, { rotation: 0, y: 0 }, {
-          rotation: i % 2 ? 3 : -3, y: i % 2 ? 7 : -7, ease: "none",
-          scrollTrigger: { trigger: gallery, start: "top 90%", end: "bottom 30%", scrub: .6 }
-        });
-      });
-    }
-  });
-
-  mm.add(anyMotion, () => {
-    gsap.utils.toArray(".landing-custo [data-reveal]:not(.custo-tilt-card)").forEach(node => {
-      gsap.fromTo(node, { autoAlpha: 0, y: 28 }, {
-        autoAlpha: 1, y: 0, duration: .8, ease: "power2.out",
-        scrollTrigger: { trigger: node, start: "top 95%", once: true }
-      });
     });
-    const process = landing.querySelector(".custo-process");
-    const processImg = process && process.querySelector("[data-process-photo] img");
-    if (processImg) gsap.fromTo(processImg, { scale: 1.08 }, {
+  });
+
+  // Images open gently as they pass the reading line; the hero image is
+  // intentionally excluded to preserve its established independent parallax.
+  Array.from(root.querySelectorAll("[data-image-reveal] img")).forEach(image => {
+    gsap.fromTo(image, {scale: 1.10}, {
       scale: 1, ease: "none",
-      scrollTrigger: { trigger: process, start: "top 80%", end: "bottom 20%", scrub: .6 }
-    });
-    const steps = Array.from(landing.querySelectorAll("[data-step]"));
-    steps.forEach((step, i) => ScrollTrigger.create({
-      trigger: step, start: "top 60%", end: "bottom 40%",
-      onToggle(self) {
-        if (self.isActive) steps.forEach((s, j) => s.classList.toggle("is-active", i === j));
+      scrollTrigger: {
+        trigger: image.parentElement,
+        start: "top 95%",
+        end: "bottom 25%",
+        scrub: .65
       }
-    }));
+    });
   });
-  window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  window.addEventListener("load", () => ScrollTrigger.refresh(), {once: true});
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }
 })();
