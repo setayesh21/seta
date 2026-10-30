@@ -1,7 +1,120 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}همهٔ متخصصان | MyFit{% endblock %}
+
+{% block title %}
+    همه متخصصان | MyFit
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/experts_page.css' %}">
+<link rel="stylesheet" href="{% static 'css/experts_all.css' %}">
+{% endblock %}
+
 {% block content %}
-<section class="custo-page-hero"><img src="{% static 'images/experts/experts-hero-day.webp' %}" alt="متخصصان مای‌فیت"><div class="custo-container" data-reveal><span class="custo-eyebrow">MYFIT / EXPERT DIRECTORY</span><h1>همهٔ<br>متخصصان.</h1><p>متخصص مناسب هدفت را پیدا کن و ارتباط را از همین‌جا شروع کن.</p><a href="{% url 'first:experts_page' %}" class="custo-underlink">بازگشت به صفحه متخصصان ↖</a></div></section>
-<section class="custo-listing custo-container"><div class="custo-listing-head"><div><span class="custo-eyebrow">THE PEOPLE</span><h2>تجربه‌ها، کنار تو.</h2></div></div><div class="custo-listing-grid">{% for expert in experts %}<article class="custo-listing-card" data-reveal><a href="{% url 'first:expert_detail' expert.user.id %}">{% if expert.profile_image %}<img src="{{ expert.profile_image.url }}" alt="{{ expert.user.first_name|default:expert.user.username }}" loading="lazy">{% else %}<img src="{% static 'images/expert-2.webp' %}" alt="متخصص مای‌فیت" loading="lazy">{% endif %}<div class="custo-card-caption"><span>{{ expert.get_expert_type_display }}</span><span>↖</span></div><h3>{{ expert.user.first_name|default:expert.user.username }}</h3><p>{{ expert.experience_years|default:0 }} سال تجربه · {{ expert.client_count|default:0 }} مراجع</p></a></article>{% empty %}<p class="custo-empty">هنوز متخصصی برای نمایش موجود نیست.</p>{% endfor %}</div></section>
+<main class="ep-all-page">
+    <section class="ep-all-list-section">
+        <header class="ep-all-list-head">
+            <div class="ep-all-list-heading">
+                <div class="ep-all-kicker">
+                    <i class="fa-solid fa-users"></i>
+                    MYFIT EXPERTS
+                </div>
+
+                <div class="ep-all-title-row">
+                    <h1>همه متخصصان</h1>
+                    <span class="ep-all-total">{{ total_count }} متخصص</span>
+                </div>
+
+                <p>متخصص مناسب خودت را پیدا کن و قبل از انتخاب، پروفایلش را بررسی کن.</p>
+            </div>
+
+            <div class="ep-all-list-actions">
+                <a href="{% url 'first:experts_page' %}" class="ep-all-back-link">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    بازگشت به متخصصان
+                </a>
+
+                <form method="get" class="ep-all-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" name="q" value="{{ query }}" placeholder="نام یا بیوگرافی متخصص...">
+                    <button type="submit">جستجو</button>
+                </form>
+            </div>
+        </header>
+
+        <div class="ep-all-cards-grid">
+            {% for expert in experts %}
+            <article class="ep-all-profile-card">
+                <div class="ep-all-card-accent"></div>
+
+                <div class="ep-all-profile-top">
+                    <div class="ep-all-avatar">
+                        {% if expert.profile_image %}
+                            <img src="{{ expert.profile_image.url }}" alt="{{ expert.user.first_name|default:expert.user.username }}">
+                        {% else %}
+                            <i class="fa-solid fa-user-tie"></i>
+                        {% endif %}
+                    </div>
+
+                    <div class="ep-all-profile-title">
+                        <div class="ep-all-profile-name-row">
+                            <h3>{{ expert.user.first_name|default:expert.user.username }}</h3>
+                            <span class="ep-all-rating">
+                                <i class="fa-solid fa-star"></i>
+                                {% if expert.review_count > 0 %}{{ expert.rating }}{% else %}جدید{% endif %}
+                            </span>
+                        </div>
+
+                        <span class="ep-all-specialty">
+                            <i class="fa-solid fa-user-check"></i>
+                            {{ expert.get_expert_type_display }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="ep-all-profile-stats">
+                    <span>
+                        <strong>{{ expert.experience_years|default:0 }}</strong>
+                        <small>سال تجربه</small>
+                    </span>
+                    <span>
+                        <strong>{{ expert.client_count|default:0 }}</strong>
+                        <small>مراجع</small>
+                    </span>
+                    <span>
+                        <strong>{{ expert.review_count|default:0 }}</strong>
+                        <small>نظر</small>
+                    </span>
+                </div>
+
+                <p class="ep-all-bio">
+                    {{ expert.bio|default:"این متخصص هنوز بیوگرافی خود را تکمیل نکرده است."|truncatewords:32 }}
+                </p>
+
+                <div class="ep-all-card-footer">
+                    <span class="ep-all-profile-status">
+                        <i class="fa-solid fa-circle-check"></i>
+                        متخصص MyFit
+                    </span>
+
+                    <a href="{% url 'first:expert_detail' expert.user.id %}" class="ep-all-profile-btn">
+                        مشاهده پروفایل
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </div>
+            </article>
+            {% empty %}
+                <div class="ep-all-empty">
+                    <i class="fa-solid fa-user-slash"></i>
+                    <strong>متخصصی پیدا نشد</strong>
+                    <span>عبارت جستجو را تغییر بده و دوباره امتحان کن.</span>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block footer %}
 {% endblock %}

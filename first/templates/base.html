@@ -2,72 +2,540 @@
 {% load pwa %}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#9ea29f">
-  <meta name="description" content="MyFit — برنامه تمرینی، مربی و مسیری شخصی برای پیشرفت.">
-  <title>{% block title %}MyFit — حرکت، به شیوهٔ تو{% endblock %}</title>
-  <link rel="icon" href="{% static 'images/favicon001.ico' %}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  {% block extra_css %}{% endblock %}
-  <link rel="stylesheet" href="{% static 'css/custo-motion.css' %}?v=5">
-  {% progressive_web_app_meta %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}MyFit{% endblock %}</title>
+
+    <link
+        rel="icon"
+        type="image/x-icon"
+        href="{% static 'images/favicon001.ico' %}"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}" >
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+
+    {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/mobile_app.css' %}?v=1">
+
+    {% progressive_web_app_meta %}
+
 </head>
-<body class="custo-site{% if request.resolver_match.url_name == 'home' %} is-home{% endif %}">
+
+
+<body>
+
 {% block header %}
-<header class="custo-header" id="custo-header">
-  <div class="custo-header-inner">
-    <a class="custo-brand" href="{% url 'first:home' %}" aria-label="مای‌فیت، خانه">MYFIT<span>®</span></a>
-    <nav class="custo-nav" id="custo-nav" aria-label="منوی اصلی">
-      <a href="{% url 'first:programs' %}" {% if request.resolver_match.url_name == 'programs' %}aria-current="page"{% endif %}>برنامه‌ها</a>
-      <a href="{% url 'first:experts_page' %}" {% if request.resolver_match.url_name == 'experts_page' %}aria-current="page"{% endif %}>متخصصان</a>
-      <a href="{% url 'first:articles' %}" {% if request.resolver_match.url_name == 'articles' %}aria-current="page"{% endif %}>مجله</a>
-      <a href="{% url 'first:assessment' %}">چطور شروع کنم؟</a>
-    </nav>
-    <div class="custo-actions">
-      {% if user.is_authenticated %}
-        {% if user.is_staff %}
-          <a class="custo-pill" href="{% url 'first:admin_dashboard' %}">پنل مدیریت <span aria-hidden="true">↖</span></a>
-        {% elif user.profile.role == 'expert' %}
-          <a class="custo-pill" href="{% url 'first:expert_dashboard' %}">پنل من <span aria-hidden="true">↖</span></a>
-        {% else %}
-          <a class="custo-pill" href="{% url 'first:athlete_dashboard' %}">باشگاه من <span aria-hidden="true">↖</span></a>
-        {% endif %}
-      {% else %}
-        <a class="custo-login" href="{% url 'first:login' %}">ورود</a>
-        <a class="custo-pill" href="{% url 'first:signup' %}">شروع رایگان <span aria-hidden="true">↖</span></a>
-      {% endif %}
-      <button class="custo-menu-toggle" id="custo-menu-toggle" type="button" aria-label="باز کردن منو" aria-controls="custo-nav" aria-expanded="false"><span></span><span></span></button>
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+    <div class="header-container">
+
+        <!-- دکمه همبرگر (ویژه موبایل) -->
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="باز کردن منو">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Logo -->
+        <a href="{% url 'first:home' %}" class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="MyFit">
+            <span>MyFit</span>
+        </a>
+
+        <!-- Navigation (منوی اصلی) -->
+        <nav class="main-nav" id="mainNav">
+            <a href="/" class="{% if request.path == '/' %}active{% endif %}">
+                <i class="fa-solid fa-house"></i>
+                <span>خانه</span>
+            </a>
+
+            <a href="{% url 'first:programs' %}" class="{% if request.path == '/programs/' %}active{% endif %}">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>برنامه‌ها</span>
+            </a>
+
+            <a href="{% url 'first:experts_page' %}" class="{% if request.path == '/experts-page/' %}active{% endif %}">
+                <i class="fa-solid fa-user-group"></i>
+                <span>متخصصان</span>
+            </a>
+
+            <a href="{% url 'first:articles' %}" class="{% if request.path == '/articles/' %}active{% endif %}">
+                <i class="fa-solid fa-newspaper"></i>
+                <span>مقالات</span>
+            </a>
+
+            <div class="nav-ring" id="navRing"></div>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+
+            <!-- Theme Toggle -->
+            <button
+                type="button"
+                class="theme-toggle"
+                id="theme-toggle"
+                aria-label="تغییر تم"
+                title="تغییر تم"
+            >
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            {% if user.is_authenticated %}
+                <!-- Logged in user -->
+                <div class="user-menu">
+                    {% if user.is_staff %}
+                        <a href="{% url 'first:admin_dashboard' %}" class="user-profile">
+                    {% elif user.profile.role == 'athlete' %}
+                        <a href="{% url 'first:athlete_dashboard' %}" class="user-profile">
+                    {% elif user.profile.role == 'expert' %}
+                        <a href="{% url 'first:expert_dashboard' %}" class="user-profile">
+                    {% else %}
+                        <a href="#" class="user-profile">
+                    {% endif %}
+
+                        <div class="user-avatar">
+                            {% if user.profile.avatar %}
+                                <img
+                                    src="{{ user.profile.avatar.url }}"
+                                    alt="{{ user.first_name|default:user.username }}"
+                                >
+                            {% else %}
+                                <i class="fa-solid fa-user"></i>
+                            {% endif %}
+                        </div>
+
+                        <span class="user-name">
+                            {% if user.is_staff %}پنل مدیریت{% else %}{{ user.first_name|default:user.username }}{% endif %}
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                </div>
+
+                <!-- Logout -->
+                <form action="{% url 'first:logout' %}" method="post" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>خروج</span>
+                    </button>
+                </form>
+
+            {% else %}
+                <!-- Guest -->
+                <a href="{% url 'first:login' %}" class="login-btn">ورود</a>
+                <a href="{% url 'first:signup' %}" class="signup-btn">ثبت‌نام</a>
+            {% endif %}
+
+        </div>
+
     </div>
-  </div>
 </header>
 {% endblock %}
-<main id="main-content">{% block content %}{% endblock %}</main>
+
+
+<!-- One mobile app bar, shared across public pages and athlete screens. -->
+<nav class="myfit-mobile-nav" aria-label="پیمایش اصلی موبایل">
+  <a href="{% url 'first:home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}><i class="fa-solid fa-house" aria-hidden="true"></i><span>خانه</span></a>
+  <a href="{% url 'first:programs' %}" {% if request.resolver_match.url_name == 'programs' %}aria-current="page"{% endif %}><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><span>برنامه‌ها</span></a>
+  <a href="{% url 'first:experts_page' %}" {% if request.resolver_match.url_name == 'experts_page' %}aria-current="page"{% endif %}><i class="fa-solid fa-user-doctor" aria-hidden="true"></i><span>متخصصان</span></a>
+  <a href="{% url 'first:articles' %}" {% if request.resolver_match.url_name == 'articles' %}aria-current="page"{% endif %}><i class="fa-regular fa-newspaper" aria-hidden="true"></i><span>مقالات</span></a>
+  {% if user.is_authenticated %}
+    {% if user.is_staff %}
+    <a href="{% url 'first:admin_dashboard' %}"><i class="fa-regular fa-user" aria-hidden="true"></i><span>پنل من</span></a>
+    {% elif user.profile.role == 'expert' %}
+    <a href="{% url 'first:expert_dashboard' %}"><i class="fa-regular fa-user" aria-hidden="true"></i><span>پنل من</span></a>
+    {% else %}
+    <a href="{% url 'first:athlete_dashboard' %}" {% if request.resolver_match.url_name == 'athlete_dashboard' or request.resolver_match.url_name == 'workout_session' %}aria-current="page"{% endif %}><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>باشگاه من</span></a>
+    {% endif %}
+  {% else %}
+    <a href="{% url 'first:login' %}"><i class="fa-regular fa-user" aria-hidden="true"></i><span>ورود</span></a>
+  {% endif %}
+</nav>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+<main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
 {% block footer %}
-<footer class="custo-footer">
-  <div class="custo-container">
-    <div class="custo-footer-top">
-      <span class="custo-eyebrow">مسیر بعدی از همین‌جا شروع می‌شود.</span>
-      <h2>حرکت کن.<br>بقیه‌اش با ما.</h2>
-      <a href="{% url 'first:assessment' %}" class="custo-pill custo-pill-dark">پیدا کردن مسیر من <span aria-hidden="true">↖</span></a>
+<footer class="site-footer">
+
+    <div class="footer-top">
+
+        <div class="footer-container">
+
+
+            <!-- ================= CTA ================= -->
+
+            <div class="footer-cta">
+
+                <div class="footer-cta-content">
+
+                    <span class="footer-cta-label">
+                        همکاری با MyFit
+                    </span>
+
+                    <h2>
+                        دانش و تخصصت رو به مسیر پیشرفت تبدیل کن.
+                    </h2>
+
+                    <p>
+                        اگر مربی ورزشی یا متخصص تغذیه هستی،
+                        در MyFit به ورزشکارهای بیشتری کمک کن.
+                    </p>
+
+                </div>
+
+
+                <a href="{% url 'first:signup' %}"
+                   class="footer-cta-button">
+
+                    شروع همکاری
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- ================= CONTENT ================= -->
+
+            <div class="footer-content">
+
+
+                <!-- ================= BRAND ================= -->
+
+                <div class="footer-brand">
+
+                    <a href="{% url 'first:home' %}"
+                       class="footer-logo">
+
+                        <img
+                            src="{% static 'images/logo.png' %}"
+                            alt="MyFit"
+                        >
+
+                        <span>
+                            MyFit
+                        </span>
+
+                    </a>
+
+
+                    <p class="footer-brand-text">
+                        جایی برای ساختن یک مسیر بهتر؛
+                        از انتخاب متخصص و دریافت برنامه
+                        تا ثبت تمرین و دنبال کردن پیشرفت.
+                    </p>
+
+
+                    <div class="footer-social">
+
+                        <a href="#"
+                           aria-label="Instagram">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </a>
+
+                        <a href="#"
+                           aria-label="Telegram">
+
+                            <i class="fa-brands fa-telegram"></i>
+
+                        </a>
+
+                        <a href="#"
+                           aria-label="YouTube">
+
+                            <i class="fa-brands fa-youtube"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= MYFIT ================= -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        MyFit
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            <a href="{% url 'first:home' %}">
+                                خانه
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                برنامه‌ها
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                متخصصان
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                مقالات
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- ================= ATHLETES ================= -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        برای ورزشکاران
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            <a href="#">
+                                پیدا کردن متخصص
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                برنامه تمرینی
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                برنامه غذایی
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                ثبت پیشرفت
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- ================= EXPERTS ================= -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        متخصصان
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            <a href="{% url 'first:signup' %}">
+                                همکاری با MyFit
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                مربیان ورزشی
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                متخصصان تغذیه
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                پنل متخصص
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ================= BOTTOM ================= -->
+
+            <div class="footer-bottom">
+
+                <div class="footer-bottom-inner">
+
+                    <p class="footer-copyright">
+                        © 2026 MyFit — تمامی حقوق محفوظ است.
+                    </p>
+
+
+                    <div class="footer-bottom-links">
+
+                        <a href="#">
+                            درباره ما
+                        </a>
+
+                        <a href="#">
+                            تماس با ما
+                        </a>
+
+                        <a href="#">
+                            حریم خصوصی
+                        </a>
+
+                        <a href="#">
+                            قوانین و مقررات
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
     </div>
-    <div class="custo-footer-bottom">
-      <a class="custo-brand" href="{% url 'first:home' %}">MYFIT<span>®</span></a>
-      <nav aria-label="لینک‌های پایین صفحه"><a href="{% url 'first:programs' %}">برنامه‌ها</a><a href="{% url 'first:experts_page' %}">متخصصان</a><a href="{% url 'first:articles' %}">مجله</a><a href="{% url 'first:signup' %}">همکاری با ما</a></nav>
-      <span>© ۲۰۲۶ MyFit</span>
-    </div>
-  </div>
+
 </footer>
 {% endblock %}
-<button class="custo-to-top" id="back-to-top" type="button" aria-label="بازگشت به بالای صفحه">↑</button>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js" defer></script>
-<script src="{% static 'js/custo-motion.js' %}?v=5" defer></script>
-{% block extra_js %}{% endblock %}
+
+    <!-- ================= BACK TO TOP ================= -->
+
+    <button
+        type="button"
+        id="back-to-top"
+        class="back-to-top"
+        aria-label="بازگشت به بالا"
+        title="بازگشت به بالا"
+    >
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/theme.js' %}"></script>
+    <script src="{% static 'js/site-customizer-runtime.js' %}"></script>
+    <script src="{% static 'js/home.js' %}"></script>
+    <script src="{% static 'js/slider.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+    <!-- Nav ring: glowing indicator that follows the mouse along the main nav -->
+    <script>
+        (function () {
+            const nav = document.getElementById('mainNav');
+            if (!nav) return;
+
+            const ring = document.getElementById('navRing');
+            const links = Array.from(nav.querySelectorAll('a'));
+
+            function centerRingOn(link) {
+                const navRect = nav.getBoundingClientRect();
+                const linkRect = link.getBoundingClientRect();
+                const center = (linkRect.left - navRect.left) + linkRect.width / 2;
+                ring.style.left = (center - ring.offsetWidth / 2) + 'px';
+            }
+
+            function setActive(link) {
+                links.forEach((l) => l.classList.remove('active'));
+                link.classList.add('active');
+                centerRingOn(link);
+            }
+
+            function moveRingTo(x) {
+                const navRect = nav.getBoundingClientRect();
+                let left = x - ring.offsetWidth / 2;
+                left = Math.max(0, Math.min(left, navRect.width - ring.offsetWidth));
+                ring.style.left = left + 'px';
+            }
+
+            links.forEach((link) => {
+                link.addEventListener('click', function () {
+                    setActive(link);
+                });
+            });
+
+            window.addEventListener('load', function () {
+                const activeLink = nav.querySelector('a.active') || links[0];
+                setActive(activeLink);
+            });
+
+            window.addEventListener('resize', function () {
+                const activeLink = nav.querySelector('a.active');
+                if (activeLink) centerRingOn(activeLink);
+            });
+
+            // ring follows the cursor while it's over the bar
+            nav.addEventListener('mouseenter', function () {
+                nav.classList.add('following');
+            });
+
+            nav.addEventListener('mousemove', function (e) {
+                const navRect = nav.getBoundingClientRect();
+                moveRingTo(e.clientX - navRect.left);
+            });
+
+            // snaps back to the active tab once the cursor leaves
+            nav.addEventListener('mouseleave', function () {
+                nav.classList.remove('following');
+                const activeLink = nav.querySelector('a.active');
+                if (activeLink) centerRingOn(activeLink);
+            });
+        })();
+    </script>
+
+
+<script src="{% static 'js/exercise-media.js' %}?v=20261009-3" defer></script>
 </body>
+
 </html>

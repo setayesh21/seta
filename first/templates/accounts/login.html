@@ -1,23 +1,254 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}ورود | MyFit{% endblock %}
-{% block content %}
-<section class="custo-auth">
-<div class="custo-auth-photo"><img src="{% static 'images/login-image.webp' %}" alt="ورود به مای‌فیت" fetchpriority="high"></div>
-<div class="custo-auth-panel">
-<span class="custo-eyebrow">WELCOME BACK / MYFIT</span>
-<h1>دوباره<br>شروع کنیم.</h1>
-<p>به حساب کاربری‌ات وارد شو و ادامهٔ مسیرت را بساز.</p>
-{% if form.non_field_errors %}<div class="form-errors" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
-<form method="post" class="auth-form" novalidate>
-{% csrf_token %}
-{% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
-<div class="form-group"><label for="id_username">نام کاربری</label><input type="text" name="username" id="id_username" value="{{ form.username.value|default_if_none:'' }}" autocomplete="username" required autofocus>{% if form.username.errors %}<span class="field-error">{{ form.username.errors.0 }}</span>{% endif %}</div>
-<div class="form-group"><label for="id_password">رمز عبور</label><div class="password-field"><input type="password" name="password" id="id_password" autocomplete="current-password" required><button class="password-toggle" type="button" data-target="id_password" aria-label="نمایش رمز عبور" aria-pressed="false"><i class="fa-regular fa-eye"></i></button></div>{% if form.password.errors %}<span class="field-error">{{ form.password.errors.0 }}</span>{% endif %}</div>
-<a class="custo-underlink dark" href="{% url 'first:forgot_password' %}">رمز عبورت را فراموش کردی؟ ↖</a>
-<button class="auth-submit" type="submit">ورود به حساب ↖</button>
-</form>
-<div class="auth-switch">هنوز حساب نداری؟ <a href="{% url 'first:signup' %}">ثبت‌نام کن ↖</a></div>
-</div></section>
+
+{% block title %}
+    ورود | MyFit
 {% endblock %}
-{% block footer %}{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-bg-blob blob-1"></div>
+    <div class="auth-bg-blob blob-2"></div>
+    <div class="auth-bg-blob blob-3"></div>
+    <div class="auth-bg-blob blob-4"></div>
+    <div class="auth-bg-blob blob-5"></div>
+    <div class="auth-bg-blob blob-6"></div>
+
+    <div class="auth-container">
+
+
+        <!-- =================================================
+             IMAGE
+        ================================================= -->
+
+        <div class="auth-image">
+
+            <img
+                src="{% static 'images/login-image.webp' %}"
+                alt="ورود به MyFit"
+            >
+
+        </div>
+
+
+        <!-- =================================================
+             LOGIN FORM
+        ================================================= -->
+
+        <div class="auth-form-container">
+
+            <div class="auth-form-header">
+
+                <span class="auth-label">
+                    MYFIT
+                </span>
+
+                <h1>
+                    ورود به حساب کاربری
+                </h1>
+
+                <p>
+                    ادامه مسیر پیشرفتت رو از همین‌جا شروع کن.
+                </p>
+
+            </div>
+
+
+            <!-- Form Errors -->
+
+            {% if form.non_field_errors %}
+
+                <div class="form-errors">
+
+                    {% for error in form.non_field_errors %}
+
+                        <p>
+                            {{ error }}
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <form
+                method="post"
+                class="auth-form"
+                novalidate
+            >
+
+                {% csrf_token %}
+
+
+                <!-- ================= USERNAME ================= -->
+
+                <div class="form-group">
+
+                    <label for="id_username">
+                        نام کاربری <span class="required-star">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        id="id_username"
+                        placeholder="نام کاربری خود را وارد کنید"
+                        autofocus
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ================= PASSWORD ================= -->
+
+                <div class="form-group">
+
+                    <label for="id_password">
+                        رمز عبور <span class="required-star">*</span>
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="id_password"
+                            placeholder="رمز عبور خود را وارد کنید"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="id_password"
+                            aria-label="نمایش رمز عبور"
+                        >
+
+                            <i class="fa-regular fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    {% if form.errors %}
+
+                        <div class="field-error">
+                            نام کاربری یا رمز عبور اشتباهه.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ================= FORGOT PASSWORD ================= -->
+
+                <div class="forgot-password-link">
+                    <a href="{% url 'first:forgot_password' %}">
+                        رمز عبورت رو فراموش کردی؟
+                    </a>
+                </div>
+
+
+                <!-- ================= SUBMIT ================= -->
+
+                <button
+                    type="submit"
+                    class="auth-submit"
+                >
+
+                    ورود
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- ================= SIGNUP LINK ================= -->
+
+            <div class="auth-switch">
+
+                <span>
+                    حساب نداری؟
+                </span>
+
+                <a href="{% url 'first:signup' %}">
+                    ثبت‌نام کن
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const toggleButtons =
+        document.querySelectorAll('.password-toggle');
+
+
+    toggleButtons.forEach(function (button) {
+
+        button.addEventListener('click', function () {
+
+            const targetId =
+                button.dataset.target;
+
+            const input =
+                document.getElementById(targetId);
+
+            const icon =
+                button.querySelector('i');
+
+
+            if (input.type === 'password') {
+
+                input.type = 'text';
+
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+
+            } else {
+
+                input.type = 'password';
+
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}
+{% block footer %}
+{% endblock %}
