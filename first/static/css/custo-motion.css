@@ -261,3 +261,34 @@ body.custo-site :is(.btn,.button,.primary-btn,.auth-submit){box-shadow:none}
   .js-motion [data-reveal].will-reveal{opacity:1;transform:none}
   .custo-hero-wordmark,.custo-hero-photo,.custo-hero-intro{transform:none!important;opacity:1!important}
 }
+/* Deep routes keep their Django data/business logic; unify the application chrome. */
+body.custo-site{
+  --bg:#f5f5f4;--surface:#fff;--text:#000;--muted:#747874;--primary:#000;
+  --accent:#4b514d;--accent-light:#eceeec;--border:#d8d8d8;--surface-soft:#f2f3f2;
+}
+body.custo-site :is(.dashboard-section,.dashboard-layout,.admin-dashboard-page,.expert-dashboard-page,.athlete-dashboard-page){background:#f5f5f4;color:#000}
+body.custo-site .dashboard-layout{min-height:calc(100svh - 88px);align-items:stretch}
+body.custo-site .dashboard-sidebar{background:#4b514d!important;color:white!important;border:0!important;box-shadow:none!important;border-radius:0!important;top:88px}
+body.custo-site .dashboard-sidebar-nav a{color:white!important;border-radius:8px!important}
+body.custo-site .dashboard-sidebar-nav a.active,body.custo-site .dashboard-sidebar-nav a:hover{background:rgba(255,255,255,.15)!important}
+body.custo-site .dashboard-main{background:#f5f5f4;color:#000}
+body.custo-site :is(.dashboard-stat-card,.dashboard-card,.dashboard-quick-access a,.dashboard-panel,.admin-card,.expert-card,.workout-card,.assessment-card,.article-detail-card,.detail-card,.exercise-card){background:#fff;border:1px solid #d8d8d8!important;border-radius:8px!important;box-shadow:none!important}
+body.custo-site :is(.dashboard-btn,.primary-button,.primary-btn,.btn-primary){background:transparent!important;color:#000!important;border:1px solid #000!important;border-radius:99px!important;box-shadow:none!important;font-weight:500}
+body.custo-site :is(.dashboard-btn,.primary-button,.primary-btn,.btn-primary):hover{background:#000!important;color:#fff!important}
+body.custo-site :is(.dashboard-stat-card i,.dashboard-card-title,.dashboard-greeting h1,.dashboard-stat-card strong){color:#000!important}
+body.custo-site :is(.programs-empty-message,.dashboard-empty){color:#737773}
+body.custo-site .custo-auth-panel .auth-form{gap:16px}
+body.custo-site .custo-auth-panel .auth-form .form-group{gap:6px}
+body.custo-site .custo-auth-panel .auth-form label{font-size:13px}
+body.custo-site .custo-auth-panel input:not([type=radio]):not([type=checkbox]){border:1px solid #d8d8d8!important;border-radius:8px!important;background:#fff!important;color:#000!important;box-shadow:none!important}
+body.custo-site .custo-role-choices{display:flex;flex-wrap:wrap;gap:12px}
+body.custo-site .custo-role-choice{border:1px solid #c5c5c5;border-radius:8px;padding:12px 18px;display:flex;gap:8px;align-items:center;cursor:pointer}
+body.custo-site .custo-role-choice:has(input:checked){border-color:#000;background:#f2f2f2}
+body.custo-site .custo-auth-panel .custo-underlink{margin:0 0 4px}
+body.custo-site .custo-auth-panel .auth-form .auth-submit{margin-top:4px}
+body.custo-site .custo-listing-card[hidden]{display:none!important}
+@media(max-width:760px){
+ body.custo-site .dashboard-layout{min-height:calc(100svh - 72px)}
+ body.custo-site .dashboard-sidebar{top:72px}
+ body.custo-site .dashboard-main{padding:20px!important}
+}

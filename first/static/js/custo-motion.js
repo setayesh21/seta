@@ -95,6 +95,23 @@
     steps.forEach(s => stepObserver.observe(s));
   }
 
+  // Shared password reveal control for login and signup.
+  document.querySelectorAll('.password-toggle[data-target]').forEach(button => {
+    button.addEventListener('click', () => {
+      const input = document.getElementById(button.dataset.target);
+      if (!input) return;
+      const visible = input.type === 'password';
+      input.type = visible ? 'text' : 'password';
+      button.setAttribute('aria-pressed', String(visible));
+      button.setAttribute('aria-label', visible ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور');
+      const icon = button.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('fa-eye', !visible);
+        icon.classList.toggle('fa-eye-slash', visible);
+      }
+    });
+  });
+
   document.querySelectorAll('[data-filter]').forEach(button => {
     button.addEventListener('click', () => {
       const value = button.getAttribute('data-filter');
