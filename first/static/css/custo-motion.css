@@ -734,3 +734,18 @@ body:has(.landing-custo) .site-footer .footer-cta-button{border-radius:99px}
   .mf-journal-card-open,.mf-journal-card-read span,
   .mf-arrow-link span,.mf-faq-toggle::after{transition:none!important}
 }
+
+
+/* A measured entrance cadence makes the gallery feel composed without rotating it. */
+.landing-custo.js-reveal .mf-showcase-row .mf-showcase-card:nth-child(2),
+.landing-custo.js-reveal .mf-journal-track .mf-journal-card:nth-child(2){
+  transition-delay:85ms;
+}
+.landing-custo.js-reveal .mf-showcase-row .mf-showcase-card:nth-child(3),
+.landing-custo.js-reveal .mf-journal-track .mf-journal-card:nth-child(3){
+  transition-delay:170ms;
+}
+@media(prefers-reduced-motion:reduce){
+  .landing-custo.js-reveal .mf-showcase-card,
+  .landing-custo.js-reveal .mf-journal-card{transition-delay:0ms!important}
+}
