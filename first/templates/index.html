@@ -10,26 +10,42 @@
 {% block content %}
 <div class="landing-custo">
   <div class="custo-entrance" aria-hidden="true"><span class="custo-entrance-wordmark">MYFIT<sup>®</sup></span><span class="custo-entrance-progress"></span></div>
-<section class="custo-hero-track" id="home">
+<section class="custo-hero-track" id="home" aria-labelledby="myfit-hero-title">
   <div class="custo-hero" data-scroll-hero>
-    <div class="custo-hero-grid" aria-hidden="true"></div>
-    <div class="custo-hero-photo" data-hero-photo>
-      <picture>
-        <source media="(max-width: 650px)" srcset="{% static 'images/hero-mobile.webp' %}">
-        <img src="{% static 'images/hero-desktop-night.webp' %}" alt="ورزشکاری در مسیر تناسب اندام" fetchpriority="high" width="1440" height="900">
-      </picture>
-    </div>
-    <div class="custo-hero-top custo-container">
-      <div class="custo-hero-intro" data-hero-intro>
-        <span class="custo-eyebrow">01 / MYFIT — YOUR MOVEMENT</span>
-        <h1>برای هر هدف،<br>یک مسیر <em>واقعی.</em></h1>
-        <p>برنامهٔ تمرینی، همراهی متخصص و پیشرفتی که می‌توانی ببینی. این‌جا حرکت از تو شروع می‌شود.</p>
-        <a class="custo-underlink" href="#discover">کشف دنیای MyFit <span aria-hidden="true">↙</span></a>
+    <div class="custo-hero-rules" aria-hidden="true"></div>
+    <div class="custo-hero-stage custo-container">
+      <div class="custo-hero-copy" data-hero-lag="copy">
+        <div class="custo-hero-intro" data-hero-intro>
+          <div class="custo-hero-kicker"><span class="custo-hero-kicker-dot" aria-hidden="true"></span><span>MYFIT — MOVE YOUR WAY</span><span class="custo-hero-kicker-number">01 / 04</span></div>
+          <h1 id="myfit-hero-title">قوی‌تر<br><span class="custo-hero-highlight">از دیروز</span><span class="custo-hero-period">.</span></h1>
+          <p class="custo-hero-lead">هر بدنی داستان خودش را دارد. برنامهٔ تمرینی مخصوص تو، مربی همراهت و مسیری که از اولین قدم تا نتیجه کنارت می‌ماند.</p>
+          <div class="custo-hero-ctas">
+            <a class="custo-hero-primary" href="{% url 'first:assessment' %}"><span>مسیرم رو پیدا کن</span><span class="custo-hero-cta-arrow" aria-hidden="true">↖</span></a>
+            <a class="custo-hero-secondary" href="{% url 'first:programs' %}">دیدن برنامه‌ها <span aria-hidden="true">↙</span></a>
+          </div>
+          <div class="custo-hero-proof" aria-label="ویژگی‌های مای‌فیت">
+            <span><b>01</b> برنامهٔ مخصوص تو</span><span><b>02</b> همراهی متخصص</span><span><b>03</b> پیشرفت واقعی</span>
+          </div>
+        </div>
       </div>
-      <span class="custo-hero-index">حرکت / تمرین / زندگی</span>
+      <div class="custo-hero-visual">
+        <div class="custo-hero-paper" aria-hidden="true"></div>
+        <div class="custo-hero-photo" data-hero-photo>
+          <picture>
+            <source media="(max-width: 650px)" srcset="{% static 'images/hero-mobile.webp' %}">
+            <img src="{% static 'images/hero-desktop-night.webp' %}" alt="تصویری از ورزشکار در مسیر تمرین و آمادگی جسمانی" fetchpriority="high" width="1440" height="900">
+          </picture>
+          <span class="custo-hero-photo-caption">YOUR BODY. YOUR RULES. <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="custo-hero-side-stamp" data-hero-lag="stamp" aria-hidden="true"><span>BUILD</span><strong>YOUR<br>BEST</strong><span>SELF / 26</span></div>
+        <div class="custo-hero-circle" aria-hidden="true"><span>✳</span></div>
+      </div>
     </div>
-    <div class="custo-hero-wordmark" aria-label="MYFIT" data-hero-wordmark>MYFIT<span>®</span></div>
-    <div class="custo-hero-scroll-label" data-hero-intro>برای کشف، اسکرول کن <span aria-hidden="true">↓</span></div>
+    <div class="custo-hero-foot" aria-label="بخش آغازین">
+      <span class="custo-hero-foot-number" data-hero-lag="number">MYFIT / 001</span>
+      <div class="custo-hero-wordmark" data-hero-lag="wordmark" aria-hidden="true">MYFIT<span>®</span></div>
+      <a class="custo-hero-scroll-label" data-hero-lag="scroll" href="#discover"><span>SCROLL TO DISCOVER</span><span aria-hidden="true">↓</span></a>
+    </div>
   </div>
 </section>
 
