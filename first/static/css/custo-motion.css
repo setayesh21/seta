@@ -300,8 +300,8 @@ body.custo-site .custo-listing-card[hidden]{display:none!important}
    The original native/CSS experience remains the fallback.
    ---------------------------------------------------- */
 body.motion-gsap.is-home .custo-hero-track{
-  height:100svh;
-  min-height:640px;
+  height:auto;
+  min-height:100svh;
 }
 body.motion-gsap.is-home .custo-hero{
   position:relative;
