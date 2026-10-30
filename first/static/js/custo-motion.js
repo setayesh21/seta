@@ -135,7 +135,7 @@
           id: "myfit-two-rows-tilt",
           trigger: gallery,
           start: pinFits ? "top top+=68" : "top 80%",
-          end: () => pinFits ? "+=" + Math.round(window.innerHeight * .52) : "bottom 40%",
+          end: () => "+=" + Math.round(window.innerHeight * .55),
           pin: pinFits ? gallery : false,
           pinSpacing: true,
           scrub: .65,
