@@ -19,15 +19,11 @@
       target: 0
     };
   });
-  const rows = Array.from(root.querySelectorAll("[data-tilt-row]")).map(row => ({
-    row, cards: Array.from(row.querySelectorAll("[data-tilt-card]"))
-  }));
   const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
   let photoTarget = 0;
   let photoCurrent = 0;
   let moving = false;
   let rafPending = false;
-  let galleryManagedByGsap = false;
 
   // Keep the user-approved photographic motion unchanged:
   // 0.22px parallax displacement per 1px of document scroll,
@@ -72,29 +68,9 @@
     else moving = false;
   }
 
-  // The card rows make a short, subtle tilt during normal vertical scrolling.
-  // No pinned scene, horizontal displacement or forced completion.
-  function paintNativeTilt() {
-    if (galleryManagedByGsap || reduced.matches) return;
-    rows.forEach(({row, cards}, rowIndex) => {
-      const rect = row.getBoundingClientRect();
-      const t = clamp((window.innerHeight * .89 - rect.top) /
-        Math.max(1, window.innerHeight * .55 + rect.height), 0, 1);
-      cards.forEach((card, i) => {
-        const dir = (i % 2 === 0 ? -1 : 1) * (rowIndex ? -1 : 1);
-        const phase = Math.sin(t * Math.PI);
-        const x = dir * phase * 13;
-        const y = (i % 2 ? 7 : -7) * phase;
-        const deg = dir * phase * (3.4 + i * .35);
-        card.style.transform = "translate3d(" + x.toFixed(2) + "px," +
-          y.toFixed(2) + "px,0) rotate(" + deg.toFixed(2) + "deg)";
-      });
-    });
-  }
   function frameScroll() {
     rafPending = false;
     measureHero();
-    paintNativeTilt();
   }
   function onScroll() {
     if (rafPending) return;
@@ -135,32 +111,12 @@
     steps.forEach(step => observer.observe(step));
   }
 
+  // Program, expert and journal cards now use a single unobtrusive
+  // IntersectionObserver reveal. No card rotation, pinning or scroll scrub.
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
   if (reduced.matches || !gsap || !ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
-  galleryManagedByGsap = true;
-
-  // Lightweight horizontal card tilt. Each group is driven by its own short
-  // viewport window; no duplicated content, no pin and no scroll hijacking.
-  rows.forEach(({row, cards}, rowIndex) => {
-    cards.forEach((card, i) => {
-      const dir = (i % 2 === 0 ? -1 : 1) * (rowIndex ? -1 : 1);
-      const distance = 11 + i * 2;
-      gsap.fromTo(card, {x: 0, y: 0, rotation: 0}, {
-        x: dir * distance, y: i % 2 ? 7 : -8,
-        rotation: dir * (3.4 + i * .35),
-        ease: "none",
-        scrollTrigger: {
-          trigger: row,
-          start: "top 92%",
-          end: "bottom 45%",
-          scrub: .7,
-          invalidateOnRefresh: true
-        }
-      });
-    });
-  });
 
   // Images open gently as they pass the reading line; the hero image is
   // intentionally excluded to preserve its established independent parallax.
