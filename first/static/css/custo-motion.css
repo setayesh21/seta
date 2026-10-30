@@ -759,3 +759,10 @@ html.lenis,html.lenis body{scroll-behavior:auto!important}
   .landing-custo .custo-hero-intro{animation:none!important}
   .landing-custo .custo-hero-photo picture img{transform:none!important}
 }
+
+
+/* Entrance ends on the same rich monochrome photograph as the redesigned hero. */
+@keyframes myfitPhotoArrive {
+  from {opacity:.25;filter:grayscale(1) blur(16px) contrast(.92)}
+  to {opacity:1;filter:grayscale(.42) blur(0) contrast(1.05)}
+}
