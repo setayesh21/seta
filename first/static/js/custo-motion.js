@@ -7,43 +7,72 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const hero = landing.querySelector("[data-scroll-hero]");
   const heroTrack = landing.querySelector(".custo-hero-track");
+  const heroPhoto = hero && hero.querySelector("[data-hero-photo] img");
   const gallery = landing.querySelector("[data-tilt-gallery]");
   const programs = Array.from(landing.querySelectorAll('[data-tilt-row="programs"] [data-tilt-card]'));
   const experts = Array.from(landing.querySelectorAll('[data-tilt-row="experts"] [data-tilt-card]'));
   const bounded = value => Math.max(0, Math.min(1, value));
   let rafWaiting = false;
 
-  // Accessible fallback — always functional if a third-party CDN is unavailable.
-  function nativeMotionFrame() {
-    rafWaiting = false;
-    if (reduced.matches) return;
-    if (hero && heroTrack && !landing.classList.contains("has-gsap")) {
-      const rect = heroTrack.getBoundingClientRect();
-      const distance = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
-      hero.style.setProperty("--hero-p", bounded(-rect.top / distance).toFixed(4));
+  // The hero scrolls normally. Only the photograph moves at a slightly slower
+  // rate: the user scrolls 100px, the image catches up by roughly 22px.
+  // Interpolating the image transform (not the page scroll) creates the delayed,
+  // weighty feeling while keeping the photograph visually inside its hero frame.
+  let photoTarget = 0;
+  let photoCurrent = 0;
+  let photoAnimating = false;
+  let galleryFramePending = false;
+
+  function drawPhotoLag() {
+    if (!heroPhoto || reduced.matches) {
+      photoAnimating = false;
+      return;
     }
-    if (gallery && !landing.classList.contains("has-gsap")) {
-      const rect = gallery.getBoundingClientRect();
-      const denominator = Math.max(1, rect.height + window.innerHeight);
-      const t = bounded((window.innerHeight - rect.top) / denominator);
-      programs.forEach((card, i) => {
-        const k = t * (i % 2 === 0 ? -1 : 1);
-        card.style.transform = "translate3d(" + (k * 14).toFixed(2) + "px," + (-t * 9).toFixed(2) + "px,0) rotate(" + (k * 4).toFixed(2) + "deg)";
-      });
-      experts.forEach((card, i) => {
-        const k = t * (i % 2 === 0 ? 1 : -1);
-        card.style.transform = "translate3d(" + (k * 12).toFixed(2) + "px," + (t * 7).toFixed(2) + "px,0) rotate(" + (k * 4).toFixed(2) + "deg)";
-      });
+    photoCurrent += (photoTarget - photoCurrent) * 0.10;
+    if (Math.abs(photoTarget - photoCurrent) < 0.12) photoCurrent = photoTarget;
+    heroPhoto.style.setProperty("--photo-lag", photoCurrent.toFixed(2) + "px");
+    if (Math.abs(photoTarget - photoCurrent) > 0.12) {
+      window.requestAnimationFrame(drawPhotoLag);
+    } else {
+      photoAnimating = false;
     }
   }
-  function scheduleFrame() {
-    if (rafWaiting) return;
-    rafWaiting = true;
-    window.requestAnimationFrame(nativeMotionFrame);
+  function syncPhotoTarget() {
+    if (!heroTrack || !heroPhoto || reduced.matches) return;
+    const rect = heroTrack.getBoundingClientRect();
+    const height = Math.max(1, rect.height);
+    // Limit movement to the current image's masked overscan, rather than
+    // extending the hero or artificially pinning the entire section.
+    photoTarget = bounded(-rect.top / height) * height * .22;
+    if (!photoAnimating) {
+      photoAnimating = true;
+      window.requestAnimationFrame(drawPhotoLag);
+    }
   }
-  window.addEventListener("scroll", scheduleFrame, { passive: true });
-  window.addEventListener("resize", scheduleFrame, { passive: true });
-  scheduleFrame();
+  function updateGalleryFallback() {
+    galleryFramePending = false;
+    if (!gallery || reduced.matches || landing.classList.contains("has-gsap")) return;
+    const rect = gallery.getBoundingClientRect();
+    const t = bounded((window.innerHeight - rect.top) / Math.max(1, rect.height + window.innerHeight));
+    programs.forEach((card, i) => {
+      const k = t * (i % 2 === 0 ? -1 : 1);
+      card.style.transform = "translate3d(" + (k * 14).toFixed(2) + "px," + (-t * 9).toFixed(2) + "px,0) rotate(" + (k * 4).toFixed(2) + "deg)";
+    });
+    experts.forEach((card, i) => {
+      const k = t * (i % 2 === 0 ? 1 : -1);
+      card.style.transform = "translate3d(" + (k * 12).toFixed(2) + "px," + (t * 7).toFixed(2) + "px,0) rotate(" + (k * 4).toFixed(2) + "deg)";
+    });
+  }
+  function onScroll() {
+    syncPhotoTarget();
+    if (!galleryFramePending) {
+      galleryFramePending = true;
+      window.requestAnimationFrame(updateGalleryFallback);
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  onScroll();
 
   function fallbackReveal() {
     if (reduced.matches || !("IntersectionObserver" in window)) return;
@@ -76,55 +105,8 @@
   const anyMotion = "(prefers-reduced-motion: no-preference)";
 
   mm.add(desktop, () => {
-    if (!hero || !heroTrack) return;
-    let lenis = null, lenisTicker = null;
-    if (window.Lenis && gsap.ticker) {
-      try {
-        lenis = new window.Lenis({ autoRaf: false, lerp: .11, smoothWheel: true, syncTouch: false, anchors: true, allowNestedScroll: true });
-        lenis.on("scroll", ScrollTrigger.update);
-        lenisTicker = seconds => lenis.raf(seconds * 1000);
-        gsap.ticker.add(lenisTicker);
-        gsap.ticker.lagSmoothing(0);
-      } catch (_) {
-        if (lenis) lenis.destroy();
-        lenis = null;
-        lenisTicker = null;
-      }
-    }
-
-    const photo = hero.querySelector("[data-hero-photo]");
-    const wordmark = hero.querySelector("[data-hero-wordmark]");
-    const intro = hero.querySelectorAll("[data-hero-intro]");
-    const outro = hero.querySelector("[data-hero-outro]");
-    if (photo && wordmark) {
-      gsap.set(wordmark, { xPercent: -50, x: 0, y: 0, scale: 1, transformOrigin: "50% 100%" });
-      gsap.set(photo, { x: 0, yPercent: 0, scale: 1.04 });
-      if (outro) gsap.set(outro, { autoAlpha: 0, y: 65 });
-      const film = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: {
-          id: "myfit-green-film",
-          trigger: heroTrack,
-          start: "top top+=68",
-          end: () => "+=" + Math.round(window.innerHeight * 1.16),
-          pin: hero,
-          pinSpacing: true,
-          scrub: .8,
-          anticipatePin: 1,
-          invalidateOnRefresh: true
-        }
-      });
-      film
-        .to(intro, { y: -100, autoAlpha: 0, duration: .4 }, 0)
-        .to(photo, { yPercent: -12, xPercent: -5, scale: 1.18, duration: .48 }, 0)
-        .to(wordmark, { y: -75, x: -35, scale: 1.25, duration: .48 }, .02)
-        .to(hero, { backgroundColor: "#dceccb", duration: .42 }, .50)
-        .to(photo, { yPercent: -20, scale: .91, autoAlpha: 0, duration: .38 }, .53)
-        .to(wordmark, { y: -165, autoAlpha: 0, duration: .28 }, .55);
-      if (outro) film.to(outro, { y: 0, autoAlpha: 1, duration: .30 }, .65)
-          .to(outro, { y: -30, autoAlpha: 0, duration: .14 }, .94);
-    }
-
+    // Deliberately no GSAP pin or scrub on the hero: photo-only lag is driven
+    // above with a damped requestAnimationFrame loop, even if GSAP is absent.
     // A short two-row tilt, not a long horizontal scrub or hidden first card.
     if (gallery) {
       const all = programs.concat(experts);
@@ -161,22 +143,11 @@
         }, .58);
       });
     }
-    return () => {
-      if (lenisTicker) gsap.ticker.remove(lenisTicker);
-      if (lenis) lenis.destroy();
-      if (hero) hero.style.removeProperty("--hero-p");
-    };
   });
 
   mm.add(touchLayout, () => {
-    // Native touch scrolling; the first item remains at the start of each strip.
-    if (hero && heroTrack) {
-      const photo = hero.querySelector("[data-hero-photo]");
-      if (photo) gsap.fromTo(photo, { yPercent: 0 }, {
-        yPercent: -9, ease: "none",
-        scrollTrigger: { trigger: heroTrack, start: "top top", end: "bottom top", scrub: .5 }
-      });
-    }
+    // The same damped photo-only parallax is active on mobile. Keep touch
+    // scrolling native and leave the existing short gallery tilt intact.
     if (gallery) {
       programs.concat(experts).forEach((card, i) => {
         gsap.fromTo(card, { rotation: 0, y: 0 }, {
