@@ -231,7 +231,6 @@ body:has(.landing-custo) .myfit-mobile-nav{background:#eff7e8}
 .landing-custo{
   background:#e9f3df;
   color:#17211d;
-  isolation:isolate;
   --custo-gunmetal:#7bae3f;--custo-paper:#e9f3df;--custo-graphite:#17211d;
 }
 .landing-custo .custo-hero{background:#7bae3f}
