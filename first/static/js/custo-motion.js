@@ -8,6 +8,14 @@
   const hero = landing.querySelector("[data-scroll-hero]");
   const heroTrack = landing.querySelector(".custo-hero-track");
   const heroPhoto = hero && hero.querySelector("[data-hero-photo] img");
+  // All hero layers follow the same scroll but with distinct depth and damping.
+  // The photographed image keeps its original 0.22 ratio and 0.10 easing.
+  const heroLagLayers = Array.from(landing.querySelectorAll("[data-hero-lag]")).map(element => {
+    const type = element.dataset.heroLag;
+    const speed = { copy: .10, stamp: .14, wordmark: .075, number: .10, scroll: .045 };
+    const ease = { copy: .085, stamp: .065, wordmark: .055, number: .07, scroll: .08 };
+    return { element, speed: speed[type] || .08, ease: ease[type] || .07, target: 0, current: 0 };
+  });
   const gallery = landing.querySelector("[data-tilt-gallery]");
   const programs = Array.from(landing.querySelectorAll('[data-tilt-row="programs"] [data-tilt-card]'));
   const experts = Array.from(landing.querySelectorAll('[data-tilt-row="experts"] [data-tilt-card]'));
@@ -24,26 +32,50 @@
   let galleryFramePending = false;
 
   function drawPhotoLag() {
-    if (!heroPhoto || reduced.matches) {
+    if (reduced.matches) {
       photoAnimating = false;
       return;
     }
-    photoCurrent += (photoTarget - photoCurrent) * 0.10;
-    if (Math.abs(photoTarget - photoCurrent) < 0.12) photoCurrent = photoTarget;
-    heroPhoto.style.setProperty("--photo-lag", photoCurrent.toFixed(2) + "px");
-    if (Math.abs(photoTarget - photoCurrent) > 0.12) {
+    let stillMoving = false;
+    if (heroPhoto) {
+      // Original, user-approved image behaviour: 22% scroll ratio, 10% catch-up.
+      photoCurrent += (photoTarget - photoCurrent) * 0.10;
+      if (Math.abs(photoTarget - photoCurrent) < 0.12) photoCurrent = photoTarget;
+      heroPhoto.style.setProperty("--photo-lag", photoCurrent.toFixed(2) + "px");
+      if (Math.abs(photoTarget - photoCurrent) > 0.12) stillMoving = true;
+    }
+    heroLagLayers.forEach(layer => {
+      layer.current += (layer.target - layer.current) * layer.ease;
+      if (Math.abs(layer.target - layer.current) < 0.12) layer.current = layer.target;
+      layer.element.style.setProperty("--hero-lag-y", layer.current.toFixed(2) + "px");
+      if (Math.abs(layer.target - layer.current) > 0.12) stillMoving = true;
+    });
+    if (stillMoving) {
       window.requestAnimationFrame(drawPhotoLag);
     } else {
       photoAnimating = false;
     }
   }
   function syncPhotoTarget() {
-    if (!heroTrack || !heroPhoto || reduced.matches) return;
+    if (!heroTrack || reduced.matches) return;
     const rect = heroTrack.getBoundingClientRect();
     const height = Math.max(1, rect.height);
-    // Limit movement to the current image's masked overscan, rather than
-    // extending the hero or artificially pinning the entire section.
-    photoTarget = bounded(-rect.top / height) * height * .22;
+    const relativeScroll = bounded(-rect.top / height) * height;
+
+    // The original photographic lag is unchanged on desktop.
+    photoTarget = relativeScroll * .22;
+    // Long mobile hero layouts have a shorter image frame: clamp the
+    // travel within the image's 90%-overscanned, overflow-hidden mask.
+    if (heroPhoto && window.innerWidth <= 760) {
+      const frame = heroPhoto.closest(".custo-hero-photo");
+      if (frame) photoTarget = Math.min(photoTarget, frame.clientHeight * .39);
+    }
+
+    heroLagLayers.forEach(layer => {
+      // All layers lag after the photo in their own depth plane, instead of
+      // pinning the entire hero or blocking document scroll.
+      layer.target = relativeScroll * layer.speed;
+    });
     if (!photoAnimating) {
       photoAnimating = true;
       window.requestAnimationFrame(drawPhotoLag);
