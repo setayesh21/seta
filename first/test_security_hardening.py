@@ -3,6 +3,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from .exercise_views import require_exercise_admin
+from .views import can_review_expert_verification
 from .forms import SignupForm
 from .local_forms import ExerciseTemplateForm
 from .models import PasswordResetCode, User
@@ -29,6 +30,28 @@ class ExerciseAdminPermissionTests(TestCase):
         )
         AdminProfile.objects.create(user=staff, role='programs')
         require_exercise_admin(staff)
+
+
+class ExpertVerificationPrivacyTests(TestCase):
+    def test_staff_without_expert_review_role_cannot_review_identity_documents(self):
+        staff = User.objects.create_user(
+            username='content-staff',
+            password='StrongPass!2026',
+            role='athlete',
+            is_staff=True,
+        )
+        self.assertFalse(can_review_expert_verification(staff))
+
+    def test_expert_review_role_can_review_identity_documents(self):
+        from .models import AdminProfile
+        staff = User.objects.create_user(
+            username='expert-reviewer',
+            password='StrongPass!2026',
+            role='athlete',
+            is_staff=True,
+        )
+        AdminProfile.objects.create(user=staff, role='experts')
+        self.assertTrue(can_review_expert_verification(staff))
 
 
 class AdminPrivilegeBoundaryTests(TestCase):
