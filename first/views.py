@@ -4,6 +4,8 @@ from django.contrib.auth.password_validation import validate_password
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.core.mail import send_mail
+from django.core.cache import cache
+from django.contrib.auth.hashers import make_password, check_password
 from django.conf import settings as dj_settings
 from django.utils import timezone
 from django.db.models import Q
@@ -12,6 +14,7 @@ from django.http import JsonResponse
 import json
 import re
 import logging
+import hashlib
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from .local_forms import AssessmentForm
@@ -386,24 +389,45 @@ def profile_setup_view(request):
 # PASSWORD RESET
 # ==========================================
 
+def _password_reset_rate_limited(request, action, email=''):
+    # Cache keys contain hashes only; never store raw email addresses or IPs.
+    remote_ip = request.META.get('REMOTE_ADDR', 'unknown')
+    digest = hashlib.sha256(f'{remote_ip}:{email.lower()}'.encode()).hexdigest()
+    key = f'password-reset:{action}:{digest}'
+    if cache.add(key, 1, timeout=900):
+        return False
+    try:
+        count = cache.incr(key)
+    except ValueError:
+        cache.set(key, 1, timeout=900)
+        return False
+    return count > (3 if action == 'request' else 10)
+
+
 def forgot_password_view(request):
     if request.method == 'POST':
         email = (request.POST.get("email") or "").strip()
+        request.session['reset_email'] = email
+
+        if _password_reset_rate_limited(request, 'request'):
+            messages.success(request, 'اگه این ایمیل تو سیستم ثبت شده باشه، کد براش ارسال شد.')
+            return redirect('first:reset_password')
+
         try:
-            user = User.objects.get(email__iexact=email.strip())
+            user = User.objects.get(email__iexact=email)
         except User.DoesNotExist:
             user = None
 
         if user:
             code = PasswordResetCode.generate_code()
-            PasswordResetCode.objects.create(user=user, code=code)
+            PasswordResetCode.objects.filter(user=user, is_used=False).update(is_used=True)
+            PasswordResetCode.objects.create(user=user, code=make_password(code))
             send_mail(
                 subject='کد بازیابی رمز عبور MyFit',
-                message=f'کد بازیابی رمز عبورت: {code}\nاین کد تا ۱۰ دقیقه معتبره.',
+                message=f'کد بازیابی رمز عبورت: {code}\\nاین کد تا ۱۰ دقیقه معتبره.',
                 from_email=dj_settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[email],
             )
-            request.session['reset_email'] = email
 
         messages.success(request, 'اگه این ایمیل تو سیستم ثبت شده باشه، کد براش ارسال شد.')
         return redirect('first:reset_password')
@@ -413,26 +437,37 @@ def forgot_password_view(request):
 
 def reset_password_view(request):
     email = request.session.get('reset_email')
-    if not email:
+    if email is None:
         return redirect('first:forgot_password')
 
     if request.method == 'POST':
+        if _password_reset_rate_limited(request, 'verify', email):
+            messages.error(request, 'تعداد تلاش‌ها زیاد است. ۱۵ دقیقه دیگر دوباره امتحان کن.')
+            return render(request, 'accounts/reset_password.html')
+
         entered_code = request.POST.get('code', '').strip()
         password1 = request.POST.get('password1', '')
         password2 = request.POST.get('password2', '')
 
         try:
-            user = User.objects.get(email__iexact=email.strip())
-            reset_code = PasswordResetCode.objects.filter(
-                user=user, code=entered_code, is_used=False
-            ).latest('created_at')
+            user = User.objects.get(email__iexact=email)
+        except User.DoesNotExist:
+            user = None
 
-            if reset_code.is_expired():
-                messages.error(request, 'کد منقضی شده. دوباره درخواست بده.')
-                return redirect('first:forgot_password')
+        reset_code = None
+        if user and entered_code:
+            candidates = PasswordResetCode.objects.filter(
+                user=user,
+                is_used=False,
+                created_at__gte=timezone.now() - timezone.timedelta(minutes=10),
+            ).order_by('-created_at')
+            reset_code = next(
+                (candidate for candidate in candidates if check_password(entered_code, candidate.code)),
+                None,
+            )
 
-        except (User.DoesNotExist, PasswordResetCode.DoesNotExist):
-            messages.error(request, 'کد وارد شده اشتباهه.')
+        if reset_code is None:
+            messages.error(request, 'کد وارد شده اشتباه یا منقضی شده است.')
             return render(request, 'accounts/reset_password.html')
 
         if password1 != password2:
@@ -446,10 +481,8 @@ def reset_password_view(request):
             return render(request, 'accounts/reset_password.html')
 
         user.set_password(password1)
-        user.save()
-
-        reset_code.is_used = True
-        reset_code.save()
+        user.save(update_fields=['password'])
+        PasswordResetCode.objects.filter(user=user, is_used=False).update(is_used=True)
 
         del request.session['reset_email']
         messages.success(request, 'رمز عبورت با موفقیت عوض شد.')
