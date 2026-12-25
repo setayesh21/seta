@@ -627,8 +627,20 @@ def is_staff_user(user):
     return user.is_authenticated and user.is_staff
 
 
+def can_review_expert_verification(user):
+    if not user.is_authenticated:
+        return False
+    return user.is_superuser or (
+        user.is_staff
+        and AdminProfile.objects.filter(
+            user=user,
+            role__in=('senior', 'experts'),
+        ).exists()
+    )
+
+
 @user_passes_test(
-    is_staff_user,
+    can_review_expert_verification,
     login_url='first:login'
 )
 def approve_expert_view(
@@ -666,7 +678,7 @@ def approve_expert_view(
     )
 
 @user_passes_test(
-    is_staff_user,
+    can_review_expert_verification,
     login_url='first:login'
 )
 def reject_expert_view(
@@ -1013,7 +1025,7 @@ from django.contrib.auth.decorators import user_passes_test
 from .models import ExpertVerification
 
 
-@user_passes_test(is_staff_user, login_url='first:login')
+@user_passes_test(can_review_expert_verification, login_url='first:login')
 def admin_expert_verification_action_view(request, verification_id):
 
     if request.method != 'POST':
@@ -1664,7 +1676,7 @@ def toggle_expert_featured_view(request, expert_id):
 
 
 @user_passes_test(is_staff_user, login_url='first:login')
-@user_passes_test(is_staff_user, login_url='first:login')
+@user_passes_test(can_review_expert_verification, login_url='first:login')
 def admin_expert_verification_view(request, expert_id):
 
     expert = get_object_or_404(
@@ -1692,7 +1704,7 @@ def admin_expert_verification_view(request, expert_id):
     )
 
 
-@user_passes_test(is_staff_user, login_url='first:login')
+@user_passes_test(can_review_expert_verification, login_url='first:login')
 def admin_expert_document_view(request, verification_id, document_type):
     verification = get_object_or_404(ExpertVerification, pk=verification_id)
     allowed_fields = {
