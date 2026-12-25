@@ -1938,17 +1938,21 @@ def toggle_user_active_view(
         id=user_id
     )
 
+    # Staff users must not be able to disable superusers or other staff accounts.
+    if target_user.is_superuser or (target_user.is_staff and not request.user.is_superuser):
+        messages.error(
+            request,
+            'اجازه تغییر وضعیت این حساب را نداری.'
+        )
+        return redirect('first:admin_users')
+
     # ادمین نمی‌تواند خودش را غیرفعال کند
     if target_user == request.user:
-
         messages.error(
             request,
             'نمی‌توانی حساب خودت را غیرفعال کنی.'
         )
-
-        return redirect(
-            'first:admin_users'
-        )
+        return redirect('first:admin_users')
 
     target_user.is_active = (
         not target_user.is_active
@@ -2229,7 +2233,7 @@ def admin_users_view(request):
     )
 
 @user_passes_test(
-    is_staff_user,
+    is_superuser,
     login_url='first:login'
 )
 def admin_management_view(request):
@@ -2390,7 +2394,7 @@ def admin_management_view(request):
     )
 
 @user_passes_test(
-    is_staff_user,
+    is_superuser,
     login_url='first:login'
 )
 def toggle_admin_view(request, user_id):
