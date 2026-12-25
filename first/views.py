@@ -2485,6 +2485,13 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.shortcuts import render, redirect
 
 
+def _login_attempt_cache_key(request):
+    remote_ip = request.META.get('REMOTE_ADDR', 'unknown')
+    username = (request.POST.get('username') or '').strip().lower()
+    digest = hashlib.sha256(f'{remote_ip}:{username}'.encode()).hexdigest()
+    return f'login-failures:{digest}'
+
+
 def login_view(request):
 
     if request.user.is_authenticated:
@@ -2505,16 +2512,29 @@ def login_view(request):
 
     if request.method == 'POST':
 
-        form = AuthenticationForm(
-            request,
-            data=request.POST
-        )
+        rate_key = _login_attempt_cache_key(request)
+        if cache.get(rate_key, 0) >= 10:
+            form = AuthenticationForm(request, data=request.POST)
+            form.add_error(None, 'تعداد تلاش‌های ناموفق زیاد است. ۱۵ دقیقه دیگر دوباره امتحان کن.')
+        else:
+            form = AuthenticationForm(
+                request,
+                data=request.POST
+            )
 
         if form.is_valid():
 
+            cache.delete(rate_key)
             user = form.get_user()
 
             login(request, user)
+        else:
+            if cache.get(rate_key, 0) < 10:
+                if not cache.add(rate_key, 1, timeout=900):
+                    try:
+                        cache.incr(rate_key)
+                    except ValueError:
+                        cache.set(rate_key, 1, timeout=900)
 
             # =========================
             # ADMIN
