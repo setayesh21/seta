@@ -2,6 +2,8 @@
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.db import transaction
 
 from .models import (
@@ -69,9 +71,9 @@ class SignupForm(UserCreationForm):
         strip=False,
         widget=forms.PasswordInput(attrs={
             "class": "form-input",
-            "placeholder": "رمز عبور ۴ رقمی",
-            "inputmode": "numeric",
-            "maxlength": "4",
+            "placeholder": "حداقل ۱۲ نویسه؛ ترکیبی از حروف و اعداد",
+            "minlength": "12",
+            "maxlength": "128",
             "autocomplete": "new-password",
         }),
     )
@@ -82,8 +84,8 @@ class SignupForm(UserCreationForm):
         widget=forms.PasswordInput(attrs={
             "class": "form-input",
             "placeholder": "تکرار رمز عبور",
-            "inputmode": "numeric",
-            "maxlength": "4",
+            "minlength": "12",
+            "maxlength": "128",
             "autocomplete": "new-password",
         }),
     )
@@ -111,7 +113,7 @@ class SignupForm(UserCreationForm):
             "autocomplete": "tel",
         })
 
-        # اعتبارسنجی رمز چهاررقمی در متدهای clean انجام می‌شود.
+        # Password strength is checked with Django's configured validators.
         self.fields["password1"].validators = []
         self.fields["password2"].validators = []
 
@@ -165,17 +167,10 @@ class SignupForm(UserCreationForm):
 
     def clean_password1(self):
         password = self.cleaned_data.get("password1", "")
-
-        if not password.isascii() or not password.isdigit():
-            raise forms.ValidationError(
-                "رمز عبور باید فقط شامل اعداد انگلیسی باشد."
-            )
-
-        if len(password) != 4:
-            raise forms.ValidationError(
-                "رمز عبور باید دقیقاً ۴ رقم باشد."
-            )
-
+        try:
+            validate_password(password, self.instance)
+        except ValidationError as error:
+            raise forms.ValidationError(error.messages)
         return password
 
     def clean_password2(self):
@@ -185,16 +180,6 @@ class SignupForm(UserCreationForm):
         if not password2:
             raise forms.ValidationError(
                 "تکرار رمز عبور را وارد کنید."
-            )
-
-        if not password2.isascii() or not password2.isdigit():
-            raise forms.ValidationError(
-                "تکرار رمز عبور باید فقط شامل اعداد انگلیسی باشد."
-            )
-
-        if len(password2) != 4:
-            raise forms.ValidationError(
-                "رمز عبور باید دقیقاً ۴ رقم باشد."
             )
 
         if password1 and password1 != password2:

@@ -59,6 +59,7 @@ urlpatterns = [
     path('dashboard/admin/', views.admin_dashboard_view, name='admin_dashboard'),
     path('dashboard/admin/expert/<int:verification_id>/approve/', views.approve_expert_view, name='approve_expert'),
     path('dashboard/admin/expert/<int:verification_id>/reject/', views.reject_expert_view, name='reject_expert'),
+    path('dashboard/admin/expert-verifications/<int:verification_id>/documents/<str:document_type>/', views.admin_expert_document_view, name='admin_expert_document'),
     path('dashboard/admin/users/', views.admin_users_view, name='admin_users'),
     path('dashboard/admin/users/<int:user_id>/toggle/', views.toggle_user_active_view, name='toggle_user_active'),
     path('dashboard/admin/admins/', views.admin_management_view, name='admin_management'),

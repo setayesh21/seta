@@ -11,7 +11,7 @@ from django.core.exceptions import ValidationError
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from .models import Assessment, Equipment, ExerciseTemplate, Muscle, Program, User
+from .models import AdminProfile, Assessment, Equipment, ExerciseTemplate, Muscle, Program, User
 from .smart_engine.analyzer import FitnessAnalyzer
 from .smart_engine.exercise_selector import ExerciseSelector
 from .smart_engine.workout_generator import WorkoutGenerator
@@ -229,6 +229,7 @@ class LocalWorkoutTests(TestCase):
         self.assertEqual(self.client.get(url).status_code, 403)
         self.user.is_staff = True
         self.user.save()
+        AdminProfile.objects.create(user=self.user, role='programs')
         self.assertEqual(self.client.get(url).status_code, 200)
         animation = BytesIO()
         Image.new('RGB', (8, 8), 'white').save(animation, format='GIF', save_all=True,

@@ -1,16 +1,20 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, logout, get_user_model
+from django.contrib.auth.password_validation import validate_password
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.core.mail import send_mail
+from django.core.cache import cache
+from django.contrib.auth.hashers import make_password, check_password
 from django.conf import settings as dj_settings
 from django.utils import timezone
 from django.db.models import Q
 from django.views.decorators.clickjacking import xframe_options_sameorigin
-from django.http import JsonResponse
+from django.http import JsonResponse, FileResponse, Http404
 import json
 import re
 import logging
+import hashlib
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from .local_forms import AssessmentForm
@@ -385,24 +389,45 @@ def profile_setup_view(request):
 # PASSWORD RESET
 # ==========================================
 
+def _password_reset_rate_limited(request, action, email=''):
+    # Cache keys contain hashes only; never store raw email addresses or IPs.
+    remote_ip = request.META.get('REMOTE_ADDR', 'unknown')
+    digest = hashlib.sha256(f'{remote_ip}:{email.lower()}'.encode()).hexdigest()
+    key = f'password-reset:{action}:{digest}'
+    if cache.add(key, 1, timeout=900):
+        return False
+    try:
+        count = cache.incr(key)
+    except ValueError:
+        cache.set(key, 1, timeout=900)
+        return False
+    return count > (3 if action == 'request' else 10)
+
+
 def forgot_password_view(request):
     if request.method == 'POST':
         email = (request.POST.get("email") or "").strip()
+        request.session['reset_email'] = email
+
+        if _password_reset_rate_limited(request, 'request'):
+            messages.success(request, 'اگه این ایمیل تو سیستم ثبت شده باشه، کد براش ارسال شد.')
+            return redirect('first:reset_password')
+
         try:
-            user = User.objects.get(email__iexact=email.strip())
+            user = User.objects.get(email__iexact=email)
         except User.DoesNotExist:
             user = None
 
         if user:
             code = PasswordResetCode.generate_code()
-            PasswordResetCode.objects.create(user=user, code=code)
+            PasswordResetCode.objects.filter(user=user, is_used=False).update(is_used=True)
+            PasswordResetCode.objects.create(user=user, code=make_password(code))
             send_mail(
                 subject='کد بازیابی رمز عبور MyFit',
-                message=f'کد بازیابی رمز عبورت: {code}\nاین کد تا ۱۰ دقیقه معتبره.',
+                message=f'کد بازیابی رمز عبورت: {code}\\nاین کد تا ۱۰ دقیقه معتبره.',
                 from_email=dj_settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[email],
             )
-            request.session['reset_email'] = email
 
         messages.success(request, 'اگه این ایمیل تو سیستم ثبت شده باشه، کد براش ارسال شد.')
         return redirect('first:reset_password')
@@ -412,41 +437,52 @@ def forgot_password_view(request):
 
 def reset_password_view(request):
     email = request.session.get('reset_email')
-    if not email:
+    if email is None:
         return redirect('first:forgot_password')
 
     if request.method == 'POST':
+        if _password_reset_rate_limited(request, 'verify', email):
+            messages.error(request, 'تعداد تلاش‌ها زیاد است. ۱۵ دقیقه دیگر دوباره امتحان کن.')
+            return render(request, 'accounts/reset_password.html')
+
         entered_code = request.POST.get('code', '').strip()
         password1 = request.POST.get('password1', '')
         password2 = request.POST.get('password2', '')
 
         try:
-            user = User.objects.get(email__iexact=email.strip())
-            reset_code = PasswordResetCode.objects.filter(
-                user=user, code=entered_code, is_used=False
-            ).latest('created_at')
+            user = User.objects.get(email__iexact=email)
+        except User.DoesNotExist:
+            user = None
 
-            if reset_code.is_expired():
-                messages.error(request, 'کد منقضی شده. دوباره درخواست بده.')
-                return redirect('first:forgot_password')
+        reset_code = None
+        if user and entered_code:
+            candidates = PasswordResetCode.objects.filter(
+                user=user,
+                is_used=False,
+                created_at__gte=timezone.now() - timezone.timedelta(minutes=10),
+            ).order_by('-created_at')
+            reset_code = next(
+                (candidate for candidate in candidates if check_password(entered_code, candidate.code)),
+                None,
+            )
 
-        except (User.DoesNotExist, PasswordResetCode.DoesNotExist):
-            messages.error(request, 'کد وارد شده اشتباهه.')
+        if reset_code is None:
+            messages.error(request, 'کد وارد شده اشتباه یا منقضی شده است.')
             return render(request, 'accounts/reset_password.html')
 
         if password1 != password2:
             messages.error(request, 'رمزهای عبور یکسان نیستند.')
             return render(request, 'accounts/reset_password.html')
 
-        if not password1.isdigit() or len(password1) != 4:
-            messages.error(request, 'رمز عبور باید دقیقاً ۴ رقم باشد.')
+        try:
+            validate_password(password1, user)
+        except ValidationError as error:
+            messages.error(request, ' '.join(error.messages))
             return render(request, 'accounts/reset_password.html')
 
         user.set_password(password1)
-        user.save()
-
-        reset_code.is_used = True
-        reset_code.save()
+        user.save(update_fields=['password'])
+        PasswordResetCode.objects.filter(user=user, is_used=False).update(is_used=True)
 
         del request.session['reset_email']
         messages.success(request, 'رمز عبورت با موفقیت عوض شد.')
@@ -591,8 +627,20 @@ def is_staff_user(user):
     return user.is_authenticated and user.is_staff
 
 
+def can_review_expert_verification(user):
+    if not user.is_authenticated:
+        return False
+    return user.is_superuser or (
+        user.is_staff
+        and AdminProfile.objects.filter(
+            user=user,
+            role__in=('senior', 'experts'),
+        ).exists()
+    )
+
+
 @user_passes_test(
-    is_staff_user,
+    can_review_expert_verification,
     login_url='first:login'
 )
 def approve_expert_view(
@@ -630,7 +678,7 @@ def approve_expert_view(
     )
 
 @user_passes_test(
-    is_staff_user,
+    can_review_expert_verification,
     login_url='first:login'
 )
 def reject_expert_view(
@@ -977,7 +1025,7 @@ from django.contrib.auth.decorators import user_passes_test
 from .models import ExpertVerification
 
 
-@user_passes_test(is_staff_user, login_url='first:login')
+@user_passes_test(can_review_expert_verification, login_url='first:login')
 def admin_expert_verification_action_view(request, verification_id):
 
     if request.method != 'POST':
@@ -1628,6 +1676,7 @@ def toggle_expert_featured_view(request, expert_id):
 
 
 @user_passes_test(is_staff_user, login_url='first:login')
+@user_passes_test(can_review_expert_verification, login_url='first:login')
 def admin_expert_verification_view(request, expert_id):
 
     expert = get_object_or_404(
@@ -1653,6 +1702,35 @@ def admin_expert_verification_view(request, expert_id):
             'verification': verification,
         }
     )
+
+
+@user_passes_test(can_review_expert_verification, login_url='first:login')
+def admin_expert_document_view(request, verification_id, document_type):
+    verification = get_object_or_404(ExpertVerification, pk=verification_id)
+    allowed_fields = {
+        'certificate': verification.certificate,
+        'identity': verification.identity_document,
+        'additional': verification.additional_document,
+    }
+    document = allowed_fields.get(document_type)
+    if document is None or not document:
+        raise Http404
+
+    # Only senior admins and expert-review admins may access identity documents.
+    profile = AdminProfile.objects.filter(user=request.user).first()
+    if not request.user.is_superuser and (
+        profile is None or profile.role not in ('senior', 'experts')
+    ):
+        raise Http404
+
+    response = FileResponse(
+        document.open('rb'),
+        as_attachment=True,
+        filename=document.name.rsplit('/', 1)[-1],
+    )
+    response['X-Content-Type-Options'] = 'nosniff'
+    response['Cache-Control'] = 'private, no-store'
+    return response
 
 
 @user_passes_test(is_staff_user, login_url='first:login')
@@ -1938,17 +2016,21 @@ def toggle_user_active_view(
         id=user_id
     )
 
+    # Staff users must not be able to disable superusers or other staff accounts.
+    if target_user.is_superuser or (target_user.is_staff and not request.user.is_superuser):
+        messages.error(
+            request,
+            'اجازه تغییر وضعیت این حساب را نداری.'
+        )
+        return redirect('first:admin_users')
+
     # ادمین نمی‌تواند خودش را غیرفعال کند
     if target_user == request.user:
-
         messages.error(
             request,
             'نمی‌توانی حساب خودت را غیرفعال کنی.'
         )
-
-        return redirect(
-            'first:admin_users'
-        )
+        return redirect('first:admin_users')
 
     target_user.is_active = (
         not target_user.is_active
@@ -2229,7 +2311,7 @@ def admin_users_view(request):
     )
 
 @user_passes_test(
-    is_staff_user,
+    is_superuser,
     login_url='first:login'
 )
 def admin_management_view(request):
@@ -2390,7 +2472,7 @@ def admin_management_view(request):
     )
 
 @user_passes_test(
-    is_staff_user,
+    is_superuser,
     login_url='first:login'
 )
 def toggle_admin_view(request, user_id):
@@ -2445,6 +2527,13 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.shortcuts import render, redirect
 
 
+def _login_attempt_cache_key(request):
+    remote_ip = request.META.get('REMOTE_ADDR', 'unknown')
+    username = (request.POST.get('username') or '').strip().lower()
+    digest = hashlib.sha256(f'{remote_ip}:{username}'.encode()).hexdigest()
+    return f'login-failures:{digest}'
+
+
 def login_view(request):
 
     if request.user.is_authenticated:
@@ -2465,16 +2554,29 @@ def login_view(request):
 
     if request.method == 'POST':
 
-        form = AuthenticationForm(
-            request,
-            data=request.POST
-        )
+        rate_key = _login_attempt_cache_key(request)
+        if cache.get(rate_key, 0) >= 10:
+            form = AuthenticationForm(request, data=request.POST)
+            form.add_error(None, 'تعداد تلاش‌های ناموفق زیاد است. ۱۵ دقیقه دیگر دوباره امتحان کن.')
+        else:
+            form = AuthenticationForm(
+                request,
+                data=request.POST
+            )
 
         if form.is_valid():
 
+            cache.delete(rate_key)
             user = form.get_user()
 
             login(request, user)
+        else:
+            if cache.get(rate_key, 0) < 10:
+                if not cache.add(rate_key, 1, timeout=900):
+                    try:
+                        cache.incr(rate_key)
+                    except ValueError:
+                        cache.set(rate_key, 1, timeout=900)
 
             # =========================
             # ADMIN

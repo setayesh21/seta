@@ -67,7 +67,7 @@ class ExerciseTemplateForm(forms.ModelForm):
         fields = ['name', 'slug', 'description', 'instructions', 'tips', 'primary_muscle',
                   'secondary_muscles', 'equipment', 'movement_pattern', 'restrictions',
                   'difficulty', 'location', 'goals', 'compound', 'unilateral',
-                  'estimated_minutes', 'prescription_type', 'image', 'demo_gif', 'media_attribution', 'is_active']
+                  'estimated_minutes', 'prescription_type', 'image', 'video', 'demo_gif', 'media_attribution', 'is_active']
         labels = {'name': 'نام حرکت', 'slug': 'شناسه انگلیسی یکتا', 'description': 'توضیح',
                   'instructions': 'روش اجرا', 'tips': 'نکات اجرا', 'primary_muscle': 'عضله اصلی',
                   'secondary_muscles': 'عضلات فرعی', 'equipment': 'همه وسایل لازم',

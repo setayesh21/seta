@@ -4,11 +4,12 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.conf import settings
 
-import random
+import secrets
 from datetime import timedelta
 
 from django.utils import timezone
 from django.core.exceptions import ValidationError
+from .private_storage import private_expert_document_storage
 from urllib.parse import urlparse, parse_qs
 import re
 from .smart_engine.policy import default_policy
@@ -257,19 +258,22 @@ class ExpertVerification(models.Model):
     )
 
     certificate = models.FileField(
-        upload_to='expert_documents/certificates/',
+        upload_to='certificates/',
+        storage=private_expert_document_storage,
         null=True,
         blank=True
     )
 
     identity_document = models.FileField(
-        upload_to='expert_documents/identity/',
+        upload_to='identity/',
+        storage=private_expert_document_storage,
         null=True,
         blank=True
     )
 
     additional_document = models.FileField(
-        upload_to='expert_documents/additional/',
+        upload_to='additional/',
+        storage=private_expert_document_storage,
         null=True,
         blank=True
     )
@@ -319,7 +323,7 @@ class PasswordResetCode(models.Model):
     )
 
     code = models.CharField(
-        max_length=5
+        max_length=128
     )
 
     created_at = models.DateTimeField(
@@ -337,7 +341,7 @@ class PasswordResetCode(models.Model):
 
     @staticmethod
     def generate_code():
-        return str(random.randint(10000, 99999))
+        return str(secrets.randbelow(900000) + 100000)
 
 
 # =========================================================

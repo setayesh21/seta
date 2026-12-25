@@ -1,3 +1,15 @@
 /first/static/images/
 # Reproducible generated training samples (model/report/catalog are committed).
 first/smart_engine/data/training_samples.jsonl
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Python bytecode, local databases, and uploaded media
+__pycache__/
+*.py[cod]
+*.sqlite3
+/media/
+private_uploads/
