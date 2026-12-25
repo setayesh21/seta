@@ -320,7 +320,7 @@
                                     {% if verification.certificate %}
 
                                         <a
-                                            href="{{ verification.certificate.url }}"
+                                            href="{% url 'first:admin_expert_document' verification.id 'certificate' %}"
                                             target="_blank"
                                         >
                                             مشاهده مدرک
@@ -355,7 +355,7 @@
                                     {% if verification.identity_document %}
 
                                         <a
-                                            href="{{ verification.identity_document.url }}"
+                                            href="{% url 'first:admin_expert_document' verification.id 'identity' %}"
                                             target="_blank"
                                         >
                                             مشاهده مدرک
@@ -390,7 +390,7 @@
                                     {% if verification.additional_document %}
 
                                         <a
-                                            href="{{ verification.additional_document.url }}"
+                                            href="{% url 'first:admin_expert_document' verification.id 'additional' %}"
                                             target="_blank"
                                         >
                                             مشاهده مدرک
