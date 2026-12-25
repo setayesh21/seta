@@ -6,3 +6,9 @@ first/smart_engine/data/training_samples.jsonl
 .env
 .env.*
 !.env.example
+
+# Python bytecode, local databases, and uploaded media
+__pycache__/
+*.py[cod]
+*.sqlite3
+/media/
