@@ -9,6 +9,7 @@ from datetime import timedelta
 
 from django.utils import timezone
 from django.core.exceptions import ValidationError
+from .private_storage import private_expert_document_storage
 from urllib.parse import urlparse, parse_qs
 import re
 from .smart_engine.policy import default_policy
@@ -257,19 +258,22 @@ class ExpertVerification(models.Model):
     )
 
     certificate = models.FileField(
-        upload_to='expert_documents/certificates/',
+        upload_to='certificates/',
+        storage=private_expert_document_storage,
         null=True,
         blank=True
     )
 
     identity_document = models.FileField(
-        upload_to='expert_documents/identity/',
+        upload_to='identity/',
+        storage=private_expert_document_storage,
         null=True,
         blank=True
     )
 
     additional_document = models.FileField(
-        upload_to='expert_documents/additional/',
+        upload_to='additional/',
+        storage=private_expert_document_storage,
         null=True,
         blank=True
     )
