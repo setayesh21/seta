@@ -10,7 +10,7 @@ from django.conf import settings as dj_settings
 from django.utils import timezone
 from django.db.models import Q
 from django.views.decorators.clickjacking import xframe_options_sameorigin
-from django.http import JsonResponse
+from django.http import JsonResponse, FileResponse, Http404
 import json
 import re
 import logging
@@ -1664,6 +1664,7 @@ def toggle_expert_featured_view(request, expert_id):
 
 
 @user_passes_test(is_staff_user, login_url='first:login')
+@user_passes_test(is_staff_user, login_url='first:login')
 def admin_expert_verification_view(request, expert_id):
 
     expert = get_object_or_404(
@@ -1689,6 +1690,35 @@ def admin_expert_verification_view(request, expert_id):
             'verification': verification,
         }
     )
+
+
+@user_passes_test(is_staff_user, login_url='first:login')
+def admin_expert_document_view(request, verification_id, document_type):
+    verification = get_object_or_404(ExpertVerification, pk=verification_id)
+    allowed_fields = {
+        'certificate': verification.certificate,
+        'identity': verification.identity_document,
+        'additional': verification.additional_document,
+    }
+    document = allowed_fields.get(document_type)
+    if document is None or not document:
+        raise Http404
+
+    # Only senior admins and expert-review admins may access identity documents.
+    profile = AdminProfile.objects.filter(user=request.user).first()
+    if not request.user.is_superuser and (
+        profile is None or profile.role not in ('senior', 'experts')
+    ):
+        raise Http404
+
+    response = FileResponse(
+        document.open('rb'),
+        as_attachment=True,
+        filename=document.name.rsplit('/', 1)[-1],
+    )
+    response['X-Content-Type-Options'] = 'nosniff'
+    response['Cache-Control'] = 'private, no-store'
+    return response
 
 
 @user_passes_test(is_staff_user, login_url='first:login')
