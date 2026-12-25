@@ -18,7 +18,11 @@ from .smart_engine.policy import default_policy
 
 def require_exercise_admin(user):
     profile = AdminProfile.objects.filter(user=user).first()
-    if not user.is_staff or (not user.is_superuser and profile and profile.role not in ('senior', 'programs')):
+    if not user.is_staff:
+        raise PermissionDenied
+    if not user.is_superuser and (
+        profile is None or profile.role not in ('senior', 'programs')
+    ):
         raise PermissionDenied
 
 
