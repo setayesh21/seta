@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, logout, get_user_model
+from django.contrib.auth.password_validation import validate_password
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.core.mail import send_mail
@@ -438,8 +439,10 @@ def reset_password_view(request):
             messages.error(request, 'رمزهای عبور یکسان نیستند.')
             return render(request, 'accounts/reset_password.html')
 
-        if not password1.isdigit() or len(password1) != 4:
-            messages.error(request, 'رمز عبور باید دقیقاً ۴ رقم باشد.')
+        try:
+            validate_password(password1, user)
+        except ValidationError as error:
+            messages.error(request, ' '.join(error.messages))
             return render(request, 'accounts/reset_password.html')
 
         user.set_password(password1)
