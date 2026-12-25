@@ -4,7 +4,7 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.conf import settings
 
-import random
+import secrets
 from datetime import timedelta
 
 from django.utils import timezone
@@ -319,7 +319,7 @@ class PasswordResetCode(models.Model):
     )
 
     code = models.CharField(
-        max_length=5
+        max_length=128
     )
 
     created_at = models.DateTimeField(
@@ -337,7 +337,7 @@ class PasswordResetCode(models.Model):
 
     @staticmethod
     def generate_code():
-        return str(random.randint(10000, 99999))
+        return str(secrets.randbelow(900000) + 100000)
 
 
 # =========================================================
